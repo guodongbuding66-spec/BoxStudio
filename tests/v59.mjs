@@ -1,3 +1,5 @@
+import {NATIVE_LINE_LEGEND_V114,FALLBACK_LINE_LEGEND_V114,lineLegendV114} from '../src/dielineLegendV114.js';
+import {previewSvgForTemplateV48} from '../src/productExperienceV48.js';
 import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -18,6 +20,11 @@ for(const id of ids){const data=templateStudioDataV59(id,{});assert.equal(data.t
 const configured=templateStudioDataV59('fefco-0427',{length:360,width:240,height:95,sizeType:'external',materialId:'corrugated-kraft',flute:'B',thickness:3});assert.ok(configured.summary.external.L>0);assert.equal(Number(configured.summary.thickness),3);
 assert.throws(()=>templateStudioDataV59('missing-template',{}),/V59_UNKNOWN_TEMPLATE/);
 
+assert.deepEqual(NATIVE_LINE_LEGEND_V114.map(x=>[x.kind,x.dash]),[['CUT',''],['CREASE','3 2'],['PERF','2 2'],['GLUE','5 2 1 2']]);
+assert.deepEqual(FALLBACK_LINE_LEGEND_V114.map(x=>x.kind),['BLEED','CUT','CREASE']);
+const fallback=previewSvgForTemplateV48('side-seal-rsc');assert.ok(fallback.includes('class="cut"')&&fallback.includes('class="crease"')&&!fallback.includes('class="bleed"'));
+for(const [native,legend,mode] of [[true,NATIVE_LINE_LEGEND_V114,'native'],[false,FALLBACK_LINE_LEGEND_V114,'fallback']]){const html=lineLegendV114(native);assert.ok(html.includes('data-v114-legend="'+mode+'"'));for(const row of legend)assert.ok(html.includes('data-v114-line="'+row.kind+'"')&&html.includes(row.label+' <b>'+row.kind+'</b>'));}
+assert.ok(lineLegendV114(false).includes('此图未显示')&&lineLegendV114(false).includes('出血参考未绘。'));
 const ui=await readFile(new URL('../src/v59Ui.js',import.meta.url),'utf8');assert.ok(ui.includes('DIELINE PREVIEW'));assert.ok(ui.includes('生成并查看 3D'));assert.ok(ui.includes('data-v59-mode'));assert.ok(ui.includes('data-v59-guided'));assert.ok(ui.includes('data-v59-marks-steps'));
 const css=await readFile(new URL('../src/v59Ui.css',import.meta.url),'utf8');assert.ok(css.includes('v59-template-layout'));assert.ok(css.includes('grid-template-columns:330px'));assert.ok(css.includes('data-v59-mode="simple"'));assert.ok(css.includes('@media(max-width:760px)'));
 const doc=await readFile(new URL('../docs/V0.59-reference-deep-dive.md',import.meta.url),'utf8');for(const needle of ['Pacdora','Packform','live step-by-step browser automation','Real artwork image upload'])assert.ok(doc.includes(needle),`Reference deep dive missing ${needle}`);

@@ -1,0 +1,22 @@
+/* Gallery-only: preserve preview, compare dock and all project state. */
+body[data-v58-studio="true"] .v114-search{min-height:48px;height:auto;box-sizing:border-box;gap:10px;padding:0 4px 0 12px;border-color:#7d8998;border-radius:9px;max-width:100%;color:#526071}
+body[data-v58-studio="true"] .v114-search input{min-width:0;min-height:44px;border:0!important;background:transparent!important;outline:0!important;box-shadow:none!important;padding:0 6px}
+body[data-v58-studio="true"] .v114-search input:focus-visible{outline:0!important;box-shadow:none!important}
+.v114-search:focus-within{outline:2px solid #315cda;outline-offset:2px}
+.v114-search>svg{flex:none}
+.v114-search button,.v114-result-bar button,.v114-empty button{min-width:44px;min-height:44px;border:1px solid #7d8998;background:white;color:#18212f;border-radius:7px;padding:7px 11px;display:inline-flex;align-items:center;justify-content:center;font:600 12px system-ui;cursor:pointer}
+.v114-search button{border:0;padding:0;color:#526071}
+.v114-search button[hidden]{display:none}
+.v114-search-hint{color:#526071;margin:-6px 0 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+body[data-v58-studio="true"] [data-v107-gallery] .v47-cats button{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-color:#7d8998;color:#334154;font-size:12px;font-weight:600}
+body[data-v58-studio="true"] [data-v107-gallery] .v47-cats button.active{color:white;background:#18212f;border-color:#18212f}
+.v114-count{font-variant-numeric:tabular-nums;background:#edf0f4;color:#334154;padding:2px 6px;border-radius:10px;min-width:1.5em;text-align:center}
+.v47-cats button.active .v114-count{color:white;background:#465568}
+.v114-result-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v114-result-bar p{margin:0}
+.v114-result-bar button:disabled{color:#526071;border-color:#d1d6dc;background:#f5f6f8;cursor:default}
+.v114-empty{display:grid;justify-items:center;gap:10px;color:#526071}
+.v114-empty b{color:#18212f;font-size:16px}
+.v114-empty button{color:#2149be;border-color:#315cda}
+[data-v107-gallery] button:focus-visible{outline:2px solid #315cda;outline-offset:2px}
+@media(max-width:760px){.v114-search-hint{font-size:11px}.v114-result-bar{align-items:stretch}.v114-result-bar button{margin-left:auto}.v114-empty{padding:18px 12px}}

@@ -8,7 +8,7 @@ permissions:
 jobs:
   geometry-and-native-files:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,8 +22,11 @@ jobs:
         run: node tests/v77.mjs
       - name: Independent print renderers
         run: |
-          python3 -m pip install --user cairosvg numpy pillow pymupdf
-          python3 tests/v77-files.py
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-venv
+          python3 -m venv /tmp/boxstudio-v77-proof-venv
+          /tmp/boxstudio-v77-proof-venv/bin/python -m pip install --disable-pip-version-check PyMuPDF==1.26.6 numpy==2.3.5 Pillow==13.0.0 CairoSVG==2.8.2
+          /tmp/boxstudio-v77-proof-venv/bin/python tests/v77-files.py
       - name: Actual fold animation and editing interactions
         shell: bash
         run: |
@@ -31,6 +34,7 @@ jobs:
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           node tests/v77-preview.mjs "$CHROME"
           node tests/v77-workbench.mjs "$CHROME"
+          /tmp/boxstudio-v77-proof-venv/bin/python tests/v77-snap-native.py
       - name: Build and production entry integrity
         run: |
           node tests/full-entry.mjs

@@ -17,7 +17,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - name: Install locked runtime and browser-test dependencies
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
@@ -54,28 +54,9 @@ jobs:
           set -euo pipefail
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
           test -n "$CHROME"
-          rm -f /tmp/boxstudio-v60-started /tmp/boxstudio-v60-pass /tmp/boxstudio-v60-fail
-          python3 tests/v60_e2e_server.py >/tmp/boxstudio-v60-http.log 2>&1 &
-          SERVER_PID=$!
-          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
-          for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:8790/tests/v60-browser-e2e.html >/dev/null; then break; fi
-            sleep 0.1
-          done
-          timeout 120s "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --window-size=1280,900 --virtual-time-budget=70000 --dump-dom http://127.0.0.1:8790/tests/v60-browser-e2e.html >/tmp/boxstudio-v60-dom.log 2>/tmp/boxstudio-v60-chrome.log || true
-          if test -f /tmp/boxstudio-v60-pass; then
-            echo 'Desktop V0.60:'; cat /tmp/boxstudio-v60-pass
-          elif test -f /tmp/boxstudio-v60-fail; then
-            cat /tmp/boxstudio-v60-fail; cat /tmp/boxstudio-v60-chrome.log || true; cat /tmp/boxstudio-v60-dom.log || true; exit 1
-          else
-            echo 'V0.60 desktop browser E2E ended without PASS/FAIL signal.'; cat /tmp/boxstudio-v60-http.log || true; cat /tmp/boxstudio-v60-chrome.log || true; cat /tmp/boxstudio-v60-dom.log || true; exit 1
-          fi
-          rm -f /tmp/boxstudio-v60-pass /tmp/boxstudio-v60-fail
-          timeout 120s "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --window-size=390,844 --virtual-time-budget=70000 --dump-dom http://127.0.0.1:8790/tests/v60-browser-e2e.html >/tmp/boxstudio-v60-mobile-dom.log 2>/tmp/boxstudio-v60-mobile-chrome.log || true
-          if test -f /tmp/boxstudio-v60-pass; then
-            echo 'Mobile V0.60:'; cat /tmp/boxstudio-v60-pass
-          elif test -f /tmp/boxstudio-v60-fail; then
-            cat /tmp/boxstudio-v60-fail; cat /tmp/boxstudio-v60-mobile-chrome.log || true; cat /tmp/boxstudio-v60-mobile-dom.log || true; exit 1
-          else
-            echo 'V0.60 mobile browser E2E ended without PASS/FAIL signal.'; cat /tmp/boxstudio-v60-http.log || true; cat /tmp/boxstudio-v60-mobile-chrome.log || true; cat /tmp/boxstudio-v60-mobile-dom.log || true; exit 1
-          fi
+          node tests/v114-legacy-art-browser.mjs 60 "$CHROME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boxstudio-legacy-artwork-v60
+          path: artifacts/v114-receiver-legacy/v60/

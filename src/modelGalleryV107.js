@@ -1,3 +1,4 @@
+import {gallerySearchQueryV114,gallerySearchRankV114} from './gallerySearchV114.js';
 import {orderMailerDisplayV108} from './mailerFoldV108.js';
 // Original previews use the existing physical structure and fold engines, never a
 // sample asset or a competitor's graphic. Default validation is not factory approval.
@@ -53,8 +54,8 @@ export function readModelGalleryPrefsV107(storage=globalThis.localStorage){
 }
 export function writeModelGalleryPrefsV107(storage,p){storage?.setItem(MODEL_GALLERY_PREFS_V107,JSON.stringify(p));storage?.setItem('boxstudio-v75-box-favorites',JSON.stringify(p.favorites));}
 export function modelGalleryFilterV107(rows,{q='',category='all',material='all',status='all',favorites=false,sort='default',prefs={favorites:[],recent:[]}}={}){
- q=String(q).trim().toLowerCase();const rs=rows.filter(t=>(category==='all'||category===t.category)&&(material==='all'||material===t.materialFamily)&&(status==='all'||(status==='native')===t.nativeOk)&&(!favorites||prefs.favorites.includes(t.id))&&(!q||[t.id,t.name,t.nameZh,t.code,t.standard,t.materialLabel,...(t.tags||[])].join(' ').toLowerCase().includes(q)));
+ const parsed=gallerySearchQueryV114(q),ranks=new Map();const rs=rows.filter(t=>{if(!((category==='all'||category===t.category)&&(material==='all'||material===t.materialFamily)&&(status==='all'||(status==='native')===t.nativeOk)&&(!favorites||prefs.favorites.includes(t.id))))return false;const rank=gallerySearchRankV114(t,parsed);ranks.set(t.id,rank);return rank>=0;});
  if(sort==='name')rs.sort((a,b)=>(a.nameZh||a.name).localeCompare(b.nameZh||b.name,'zh-CN')||a.index-b.index);
  if(sort==='code')rs.sort((a,b)=>a.code.localeCompare(b.code,'zh-CN',{numeric:true})||a.index-b.index);
- if(sort==='recent')rs.sort((a,b)=>{const i=prefs.recent.indexOf(a.id),j=prefs.recent.indexOf(b.id);return (i<0?1000:i)-(j<0?1000:j)||a.index-b.index;});return rs;
+ if(sort==='recent')rs.sort((a,b)=>{const i=prefs.recent.indexOf(a.id),j=prefs.recent.indexOf(b.id);return (i<0?1000:i)-(j<0?1000:j)||a.index-b.index;});else if(parsed.raw)rs.sort((a,b)=>ranks.get(b.id)-ranks.get(a.id)||a.index-b.index);return rs;
 }

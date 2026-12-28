@@ -60,20 +60,6 @@ jobs:
             if curl -fsS http://127.0.0.1:8779/tests/v49-browser-e2e.html >/dev/null; then break; fi
             sleep 0.1
           done
-          timeout 90s "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --window-size=1280,900 --virtual-time-budget=65000 --dump-dom http://127.0.0.1:8779/tests/v49-browser-e2e.html >/tmp/boxstudio-v49-dom.log 2>/tmp/boxstudio-v49-chrome.log || true
-          if test -f /tmp/boxstudio-v49-pass; then
-            echo 'Desktop linked workspace:'; cat /tmp/boxstudio-v49-pass
-          elif test -f /tmp/boxstudio-v49-fail; then
-            cat /tmp/boxstudio-v49-fail; cat /tmp/boxstudio-v49-chrome.log || true; cat /tmp/boxstudio-v49-dom.log || true; exit 1
-          else
-            echo 'V0.49 desktop browser E2E ended without PASS/FAIL signal.'; cat /tmp/boxstudio-v49-http.log || true; cat /tmp/boxstudio-v49-chrome.log || true; cat /tmp/boxstudio-v49-dom.log || true; exit 1
-          fi
+          node tests/v114-structure-browser-runner.mjs v49 desktop "$CHROME" /tmp/boxstudio-v49-desktop-dom.html
           rm -f /tmp/boxstudio-v49-pass /tmp/boxstudio-v49-fail
-          timeout 90s "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --window-size=390,844 --virtual-time-budget=65000 --dump-dom http://127.0.0.1:8779/tests/v49-browser-e2e.html >/tmp/boxstudio-v49-mobile-dom.log 2>/tmp/boxstudio-v49-mobile-chrome.log || true
-          if test -f /tmp/boxstudio-v49-pass; then
-            echo 'Mobile linked workspace:'; cat /tmp/boxstudio-v49-pass
-          elif test -f /tmp/boxstudio-v49-fail; then
-            cat /tmp/boxstudio-v49-fail; cat /tmp/boxstudio-v49-mobile-chrome.log || true; cat /tmp/boxstudio-v49-mobile-dom.log || true; exit 1
-          else
-            echo 'V0.49 mobile browser E2E ended without PASS/FAIL signal.'; cat /tmp/boxstudio-v49-http.log || true; cat /tmp/boxstudio-v49-mobile-chrome.log || true; cat /tmp/boxstudio-v49-mobile-dom.log || true; exit 1
-          fi
+          node tests/v114-structure-browser-runner.mjs v49 mobile "$CHROME" /tmp/boxstudio-v49-mobile-dom.html

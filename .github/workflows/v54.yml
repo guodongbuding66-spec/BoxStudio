@@ -37,7 +37,7 @@ jobs:
         run: node tests/v39.mjs
       - name: V0.54 wiring
         run: |
-          grep -Eq '"version": "0\.(5[4-9]|[6-9][0-9])\.' package.json
+          node tests/release-version-gate.mjs 0.54.0
           grep -q '"test:v54"' package.json
           grep -q 'v54Ui.css' index.html
           grep -q 'v54Ui.js' index.html

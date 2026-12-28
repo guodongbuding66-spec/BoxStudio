@@ -61,20 +61,6 @@ jobs:
             if curl -fsS http://127.0.0.1:8789/tests/v59-browser-e2e.html >/dev/null; then break; fi
             sleep 0.1
           done
-          timeout 180s "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --window-size=1280,900 --virtual-time-budget=120000 --dump-dom http://127.0.0.1:8789/tests/v59-browser-e2e.html >/tmp/boxstudio-v59-dom.log 2>/tmp/boxstudio-v59-chrome.log || true
-          if test -f /tmp/boxstudio-v59-pass; then
-            echo 'Desktop V0.59:'; cat /tmp/boxstudio-v59-pass
-          elif test -f /tmp/boxstudio-v59-fail; then
-            cat /tmp/boxstudio-v59-fail; cat /tmp/boxstudio-v59-chrome.log || true; cat /tmp/boxstudio-v59-dom.log || true; exit 1
-          else
-            echo 'V0.59 desktop browser E2E ended without PASS/FAIL signal.'; cat /tmp/boxstudio-v59-http.log || true; cat /tmp/boxstudio-v59-chrome.log || true; cat /tmp/boxstudio-v59-dom.log || true; exit 1
-          fi
+          node tests/v114-structure-browser-runner.mjs v59 desktop "$CHROME" /tmp/boxstudio-v59-desktop-dom.html
           rm -f /tmp/boxstudio-v59-pass /tmp/boxstudio-v59-fail
-          timeout 180s "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --disable-background-networking --no-first-run --window-size=390,844 --virtual-time-budget=120000 --dump-dom http://127.0.0.1:8789/tests/v59-browser-e2e.html >/tmp/boxstudio-v59-mobile-dom.log 2>/tmp/boxstudio-v59-mobile-chrome.log || true
-          if test -f /tmp/boxstudio-v59-pass; then
-            echo 'Mobile V0.59:'; cat /tmp/boxstudio-v59-pass
-          elif test -f /tmp/boxstudio-v59-fail; then
-            cat /tmp/boxstudio-v59-fail; cat /tmp/boxstudio-v59-mobile-chrome.log || true; cat /tmp/boxstudio-v59-mobile-dom.log || true; exit 1
-          else
-            echo 'V0.59 mobile browser E2E ended without PASS/FAIL signal.'; cat /tmp/boxstudio-v59-http.log || true; cat /tmp/boxstudio-v59-mobile-chrome.log || true; cat /tmp/boxstudio-v59-mobile-dom.log || true; exit 1
-          fi
+          node tests/v114-structure-browser-runner.mjs v59 mobile "$CHROME" /tmp/boxstudio-v59-mobile-dom.html

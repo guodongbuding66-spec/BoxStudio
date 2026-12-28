@@ -1,3 +1,4 @@
+import {requireLegacyReceiverRefusalR33,registeredArtworkR33,ordinaryImageOrFillR33} from './receiver-legacy-export-r33.js';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const waitFor=async(fn,label,timeout=45000)=>{const end=Date.now()+timeout;while(Date.now()<end){try{const v=fn();if(v)return v}catch{}await sleep(50)}throw new Error(`Timeout: ${label}`)};
 const signal=async(kind,text)=>{try{await fetch(`/__v61_${kind}__`,{method:'POST',body:text})}catch{}};
@@ -20,7 +21,10 @@ try{
     api.setView('2d');await waitFor(()=>document.body.dataset.v61ArtworkView==='2d','2D view mode');const mini=document.querySelector('[data-v58-mini3d]');if(mini&&!mini.hidden&&getComputedStyle(mini).display!=='none')throw new Error('Mini 3D should be hidden in 2D mode.');api.setView('split');await waitFor(()=>document.body.dataset.v61ArtworkView==='split','split mode');await waitFor(()=>document.querySelector('[data-v58-mini3d]'),'split live 3D');
     if(!document.querySelector('[data-v61-tool="image"]')||!document.querySelector('#v60ArtworkFile'))throw new Error('Logo/Image handoff to V0.60 missing.');
     document.querySelector('[data-v61-tool="marks"]')?.click();await waitFor(()=>document.querySelector('[data-v58-marks-studio]'),'Shipping Mark Studio shortcut');state=api.getState();if(state.elements.filter(e=>e.v61PanelFill).length!==expected)throw new Error('Panel colors were lost when switching to Marks.');document.querySelector('.tabbar [data-tab="Design"]')?.click();await waitFor(()=>document.querySelector('[data-v61-studio]'),'return to Artwork Workspace');if(api.getStats().styledPanels!==expected)throw new Error('Panel colors were lost after returning from Marks.');
-    const pdf=buildProductionPdf(api.getState());if(pdf.length<1000)throw new Error('Production PDF failed after Artwork Workspace edits.');
-    const isMobile=window.innerWidth<=500;if(isMobile&&document.documentElement.scrollWidth>window.innerWidth+4)throw new Error(`Mobile overflow ${document.documentElement.scrollWidth}>${window.innerWidth}`);const text=`PASS V0.61 panel styling through 2D/3D/production, live core state, Artwork Workspace quick tools, 2D+3D views and Marks handoff, mobile=${isMobile} panels=${expected}`;document.body.dataset.pass=text;await signal('pass',text);
+    const active=api.getState(),fills=active.elements.filter(e=>e.v61PanelFill);
+    requireLegacyReceiverRefusalR33(active);
+    const native=await registeredArtworkR33(active,fills);if(native.report.resources.vectors<fills.length||!native.svg.includes('#1d4ed8'))throw new Error('The real panel-color edits must reach registered vector SVG/PDF.');
+    const pdf=ordinaryImageOrFillR33(active,fills[0]);if(pdf.length<1000)throw new Error('Supported no-hole combined PDF failed after Artwork Workspace edits.');
+    const isMobile=window.innerWidth<=500;if(isMobile&&document.documentElement.scrollWidth>window.innerWidth+4)throw new Error(`Mobile overflow ${document.documentElement.scrollWidth}>${window.innerWidth}`);const text=`PASS V0.61 panel styling through 2D/3D/production, live core state, Artwork Workspace quick tools, 2D+3D views, Marks handoff, explicit old 0427 refusal, registered native vector RGB/SVG + structure DXF, no-hole combined PDF, mobile=${isMobile} panels=${expected}`;document.body.dataset.pass=text;await signal('pass',text);
   }
 }catch(error){const text=`FAIL ${error?.stack||error}`;document.body.dataset.fail=text;await signal('fail',text);throw error;}

@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for round in $(seq 1 32); do npm run "test:parity-round${round}"; done
+          for round in $(seq 1 33); do npm run "test:parity-round${round}"; done
       - run: node tests/full-entry.mjs
       - run: npm run build
       - name: Actual user-entry browsers
@@ -29,6 +29,10 @@ jobs:
           set -euo pipefail
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           node tests/v112-public-release-browser.mjs "$CHROME" dist
+          node tests/v114-gallery-search-browser.mjs "$CHROME" dist
+          node tests/v114-dieline-legend-browser.mjs "$CHROME" dist
+          node tests/v114-perf-legend.mjs "$CHROME" dist
+          node tests/v114-receiver-legacy-browser.mjs "$CHROME" dist
           node tests/v113-sheet-grid-browser.mjs "$CHROME" dist
           node tests/v112-preglue-browser.mjs "$CHROME" dist
           node tests/v113-preglue-font-fallback.mjs "$CHROME" dist
@@ -50,10 +54,15 @@ jobs:
           /tmp/boxstudio-proof-venv/bin/python tests/v77-files.py
           /tmp/boxstudio-proof-venv/bin/python tests/v113-sheet-grid-proof.py
           /tmp/boxstudio-proof-venv/bin/python tests/v113-0427-template-artwork-independent.py
+          /tmp/boxstudio-proof-venv/bin/python tests/v114-receiver-legacy-native.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: boxstudio-release-browser-r32
+          name: boxstudio-release-browser-r33
           path: |
             artifacts/v112-*/
             artifacts/v113-*/
+            artifacts/v61-receiver-registered/
+            artifacts/v77/file-results.json
+            artifacts/v77/proofs/
+            artifacts/v114-*/
