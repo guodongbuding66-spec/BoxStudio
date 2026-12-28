@@ -1,0 +1,100 @@
+/* V88: original compact command shelf, desktop and touch. Old commands remain DOM controls. */
+.v88-workbench{--v88-line:#dfe5ed;--v88-muted:#53647b;--v88-active:#254fbf;min-width:0;flex:none;background:#fff;color:#25354c;box-sizing:border-box}
+.v88-workbench.v84-box-tools{padding:6px 8px 5px;gap:4px}
+.v88-workbench .v88-scope{gap:4px;align-items:center;padding-bottom:3px;border-bottom:1px solid #edf0f4}
+.v88-scope .v84-box-scope-mode{gap:0;flex-wrap:nowrap;border:1px solid #d8e1ed;padding:2px;border-radius:6px;background:#f4f6f9}
+.v88-workbench .v88-scope .v84-box-scope-mode button{border:1px solid transparent;border-radius:4px;background:transparent;min-height:25px;padding:3px 7px}
+.v88-workbench .v88-scope .v84-box-scope-mode button[aria-pressed=true]{background:#fff;color:#254fbf;border-color:#b9c9e8;box-shadow:0 1px 2px #20304c0f}
+.v88-workbench [data-box-scope-label]{margin-left:3px;color:#394e6c;font-weight:600;min-width:0;flex:1;font-size:11px}
+.v88-shelf-head{display:flex;min-width:0;max-width:100%;gap:4px;align-items:center;justify-content:space-between}
+.v88-shelf-head nav{display:flex;align-items:center;gap:2px;min-width:0;overflow:auto;scrollbar-width:none}
+.v88-shelf-head nav::-webkit-scrollbar{display:none}
+.v88-shelf-head button,.v88-shelf-arrows button{display:flex;flex:none;align-items:center;justify-content:center;gap:4px;white-space:nowrap;background:transparent;border:1px solid transparent;border-radius:5px;color:#55647a;font:600 11px/1 system-ui,'Microsoft YaHei',sans-serif;padding:4px 7px;min-height:26px;cursor:pointer}
+.v88-shelf-head button:hover:not(:disabled){background:#f4f7fc;color:#254fbf}
+.v88-shelf-head button[aria-pressed=true]{background:#eaf0ff;border-color:#c7d5f3;color:var(--v88-active)}
+.v88-shelf-head button:disabled{opacity:.35;cursor:default}
+.v88-shelf-arrows{display:flex;flex:none;gap:2px;margin-left:auto}
+.v88-shelf-arrows button{padding:2px 5px;min-width:25px}
+.v88-command-track{display:flex;flex-direction:row;align-items:stretch;gap:0;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#c1ccda transparent;overscroll-behavior-inline:contain;scroll-behavior:auto;border:1px solid #e1e6ed;border-radius:6px;background:#fafbfd}
+.v88-command-track>[data-v88-group]{flex:0 0 auto;width:max-content;min-width:max-content;padding:4px 7px;gap:4px;display:flex;align-items:center;flex-wrap:nowrap;border:0;border-right:1px solid #dfe5ed;background:transparent}
+.v88-command-track>[data-v88-group]:last-child{border-right:0;padding-right:12px}
+.v88-command-track [data-v85-count],.v88-command-track [data-v86-status],.v88-command-track [data-v87-mode-hint]{white-space:nowrap;font-size:10px;color:#50637b;margin-left:4px}
+.v88-workbench .v84-box-tool-row button,.v88-command-track .v84-box-tool-row button{min-height:30px;padding:5px 7px;display:inline-flex;gap:4px;align-items:center;justify-content:center;font-size:11px;background:#fff;border-color:#d9e2ee;color:#364a65}
+.v88-workbench .v84-box-tool-row button[aria-pressed=true]{color:#254fbf;background:#eaf0ff;border-color:#b8c9f4}
+.v88-workbench button:focus-visible,.v88-viewport-controls button:focus-visible{outline:2px solid #315cda;outline-offset:-2px}
+.v88-workbench [data-box-scope-status]{font-size:10px;color:#52657d;line-height:1.4;min-height:14px;margin:0 1px}
+.v88-mark-shelf{border-bottom:1px solid var(--v88-line);padding:5px 10px;display:flex;flex-direction:column;gap:4px}
+.v88-mark-shelf .v67-size-chip{margin-left:auto;font-weight:600;color:#53647b;background:#f1f4f8;padding:5px 8px;white-space:nowrap}
+.v88-mark-shelf .v88-shelf-arrows{margin-left:0}
+.v88-mark-shelf .v88-command-track .v67-canvas-toolbar,.v88-mark-shelf .v88-command-track .v83-view-tools{height:auto;min-height:0;border-bottom:0;border-top:0;padding:4px 7px;gap:4px;flex-wrap:nowrap;min-width:max-content;width:max-content;background:transparent}
+.v88-mark-shelf .v88-command-track button{height:31px;min-height:31px;padding:5px 7px;border:1px solid #dae3ed;background:#fff;border-radius:5px;color:#415775;white-space:nowrap;font:500 11px/1.1 system-ui,sans-serif;width:auto;gap:4px;flex:none}
+.v88-mark-shelf .v88-command-track button[aria-pressed=true]{background:#eaf0ff;color:#254fbf;border-color:#b8c9f4}
+.v88-mark-shelf .v88-command-track button:hover:not(:disabled){background:#eaf0ff;color:#254fbf}
+.v88-mark-shelf .v67-tool-group{gap:3px}
+.v88-mark-shelf .v88-command-track button .v67-icon{width:17px;height:17px}
+.v88-mark-shelf .v88-command-track .v67-divider{margin:0 3px}
+.v67-mark-workspace .v83-stage-frame .v67-mark-stage{padding:24px}
+body[data-v67=true] .status[data-v88-status]{height:36px;min-height:36px;padding:0 8px;gap:8px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin}
+body[data-v67=true] .status[data-v88-status] .right{flex:none;gap:8px}
+.v88-viewport-controls{display:flex;flex:none;gap:2px;align-items:center}
+.v88-viewport-controls button{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid transparent;color:#4d5f78;background:transparent;border-radius:5px;padding:4px;cursor:pointer}
+.v88-viewport-controls button:hover,.v88-viewport-controls button[aria-pressed=true]{background:#eaf0ff;color:#254fbf;border-color:#c7d5f3}
+.v88-view-divider{height:18px;width:1px;background:#dce2ec;margin:0 2px}
+body .canvas-shell[data-v88-pan=true],body .canvas-shell[data-v88-pan=true] *,body #designSvg[data-box-pick-face=true] .canvas-shell[data-v88-pan=true] *{cursor:grab!important;touch-action:none}
+body .canvas-shell[data-v88-dragging=true],body .canvas-shell[data-v88-dragging=true] *{cursor:grabbing!important;user-select:none}
+.v88-shortcut-dialog header small{font-size:10px;color:#697d97;letter-spacing:.08em;font-weight:650}
+.v88-shortcut-dialog dl{margin:10px 0 0}
+.v88-shortcut-dialog dl>div{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e4eaf0;padding:8px 2px}
+.v88-shortcut-dialog dt{flex:1;font-size:12px;color:#314765;font-weight:600}
+.v88-shortcut-dialog dt small{display:block;font-weight:400;color:#62748a;margin-top:3px;font-size:10px}
+.v88-shortcut-dialog dd{margin:0;text-align:right;max-width:48%}
+.v88-shortcut-dialog kbd{display:inline-block;font:500 11px/1.5 system-ui,sans-serif;background:#f1f4f8;color:#344966;border:1px solid #dae3ed;border-bottom-width:2px;border-radius:4px;padding:3px 5px}
+@media(min-width:901px){
+ body[data-v67=true] .workspace[data-v88-stacked=true]>.rightpanel{display:flex;flex-direction:column;overflow:hidden;padding:0}
+ .workspace[data-v88-stacked=true] [data-v83-pane=preview]{order:-1;flex:0 0 auto;max-height:min(49dvh,480px);overflow:auto;overscroll-behavior:contain;border-bottom:1px solid #dfe5ec}
+ .workspace[data-v88-stacked=true] [data-v83-pane=inspector]{flex:1 1 auto;overflow:auto;min-height:0;overscroll-behavior:contain}
+}
+@media(max-width:760px){
+ .v88-workbench.v84-box-tools{padding:4px 5px;gap:3px}
+ .v88-workbench .v88-scope .v84-box-scope-mode button{font-size:10px;padding:3px 5px;min-height:26px}
+ .v88-workbench .v88-scope>button{font-size:10px;padding:4px 5px;min-height:30px}
+ .v88-workbench [data-box-scope-label]{font-size:10px;flex:1 0 100%;margin:0;padding:1px 2px}
+ .v88-shelf-head{gap:2px}
+ .v88-shelf-head nav{gap:0}
+ .v88-shelf-head button{padding:4px 5px;font-size:10px;min-height:34px;gap:3px}
+ .v88-shelf-head button .v67-icon{width:13px;height:13px}
+ .v88-shelf-arrows button{min-width:25px}
+ .v88-command-track>[data-v88-group]{padding:3px 5px;gap:3px}
+ .v88-workbench .v88-command-track button{min-height:34px;font-size:11px;padding:5px 7px}
+ .v88-workbench [data-box-scope-status]{line-height:1.35;font-size:10px}
+ .v88-mark-shelf{padding:4px 6px;gap:3px}
+ .v88-mark-shelf .v88-command-track .v67-canvas-toolbar,.v88-mark-shelf .v88-command-track .v83-view-tools{padding:3px 5px;gap:4px;border-bottom:0}
+ .v88-mark-shelf .v88-command-track button{min-width:34px;height:34px;font-size:11px;padding:5px 6px}
+ .v88-mark-shelf .v67-size-chip{font-size:10px}
+ .v67-mark-workspace .v83-stage-frame .v67-mark-stage{padding:16px}
+ body[data-v67=true] .workspace[data-v67-library=true]>.main:has(.v88-workbench){height:max(548px,calc(100dvh - 236px))}
+ body[data-v67=true] .status[data-v88-status]{padding:0 5px;gap:4px;min-height:38px;height:38px}
+ body[data-v67=true] .status[data-v88-status] .right{gap:6px}
+ .v88-viewport-controls{gap:1px}.v88-viewport-controls button{width:30px;height:32px}
+ .v88-view-divider{margin:0 1px}
+}
+/* Keep physical zoom readout next to zoom controls, even in narrow status bars. */
+body[data-v67=true] .status[data-v88-status] .zoomctl{order:1;flex:none;font-weight:600;color:#405673}
+body[data-v67=true] .status[data-v88-status] .v88-viewport-controls{order:0}
+body[data-v67=true] .status[data-v88-status] .right>label:not(.zoomctl){order:2}
+.v88-mark-shelf .v88-shelf-head [data-mark-fit]{color:#375579;border-color:#dce4ef;background:#fff;gap:5px}
+.v88-mark-shelf .v88-shelf-head [data-mark-fit] .v67-icon{width:16px;height:16px}
+@media(max-width:760px){.v88-mark-shelf .v88-shelf-head [data-mark-fit]>span{display:none}.v88-mark-shelf .v88-shelf-head [data-mark-fit]{min-width:32px}.v88-mark-shelf .v88-shelf-head [data-mark-fit] .v67-icon{width:18px;height:18px}}
+@media(min-width:901px) and (max-width:1520px){
+ .workspace[data-v83-split-mode=true] [data-v83-layout-controls] button{min-width:29px;padding-inline:5px!important}
+ .workspace[data-v83-split-mode=true] [data-v83-layout-controls] button:not([data-v88-stack]) span{display:none}
+ body[data-v67=true] .workspace[data-v83-split-mode=true] .tabbar>button{white-space:nowrap;flex:none}
+}
+
+/* Rail highlighting follows the actual temporary hand state. */
+body[data-v67=true] .workspace:has(.canvas-shell[data-v88-pan=true]) .toolbar .tool.active{background:transparent;color:#60728a}
+/* Palette occupies its own full-height scroll pane, not the old inline-card height cap. */
+@media(min-width:901px){
+ body[data-v67=true] .v67-carton-library .v61-artwork-studio,body[data-v67=true] .v67-carton-library .v58-marks-studio{max-height:none;overflow:visible}
+ body[data-v67=true] .v67-carton-library{overflow-y:auto;overscroll-behavior-y:contain}
+}

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+const base=process.argv[2]?resolve(process.argv[2]):resolve('.'),out=resolve(process.argv[3]||'artifacts/v96-icon-native-atlas');
+await mkdir(out,{recursive:true});
+const from=f=>import(pathToFileURL(resolve(base,'src',f)).href);
+const {HANDLING_SYMBOLS_V72,handlingSvgV72,handlingPdfV72,handlingParamsV72}=await from('handlingSymbolsV72.js');
+const {createMarkDocumentV67,setMarkArtboardV67,buildMarkSvgV67,buildMarkPdfV67,markPreflightV67,validateMarkDocumentV67}=await from('standaloneMarksV67.js');
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const symbols=HANDLING_SYMBOLS_V72;
+assert.ok(symbols.length===75);assert.equal(new Set(symbols.map(x=>x.id)).size,symbols.length);
+const cols=8,pitch=40,size=30,margin=10,width=cols*pitch+margin*2,height=Math.ceil(symbols.length/cols)*pitch+margin*2;
+const doc=setMarkArtboardV67(createMarkDocumentV67('blank'),width,height);
+doc.projectId='v96-native-icon-atlas';doc.projectName='BoxStudio icon atlas';doc.elements=[];doc.selectedId='';const roster=[];
+for(let i=0;i<symbols.length;i++){const t=symbols[i],e={id:'atlas-'+t.id,type:'icon',group:'marks',panelId:'label',icon:t.id,x:margin+(i%cols)*pitch,y:margin+Math.floor(i/cols)*pitch,w:size,h:size,r:0};
+ Object.assign(e,handlingParamsV72(e));doc.elements.push(e);const single=handlingSvgV72({...e,x:0,y:0});const native=handlingPdfV72({...e,x:0,y:0},0,0,50,72/25.4).join('\n');assert.ok(single.includes('<path')&&native.length>30, t.id);
+ roster.push({...t,x:e.x,y:e.y,w:e.w,h:e.h,svgSha:hash(single),pdfOpsSha:hash(native)});
+}
+validateMarkDocumentV67(doc);assert.ok(markPreflightV67(doc,{pdf:true}).ok);
+const svg=buildMarkSvgV67(doc,{ui:false}),pdf=Buffer.from(buildMarkPdfV67(doc));assert.equal((svg.match(/data-mark-object=/g)||[]).length,symbols.length);assert.ok(!svg.includes('<image')&&!svg.includes('<text'));
+await writeFile(resolve(out,'atlas.svg'),svg);await writeFile(resolve(out,'atlas.pdf'),pdf);await writeFile(resolve(out,'roster.json'),JSON.stringify({width,height,cols,pitch,size,margin,svgSha:hash(svg),pdfSha:hash(pdf),symbols:roster},null,2));
+console.log('PASS real native vector atlas',symbols.length,'symbols',width,height,hash(svg),hash(pdf));

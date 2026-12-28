@@ -81,12 +81,19 @@ function mailerGraph(geo) {
   add('front-left-tab',H,H,pose([-L/2+H/2,0,W/2-H/2],[0,-PI/2,0]),{role:'tab',opacity:.5});
   add('front-right-tab',H,H,pose([L/2-H/2,0,W/2-H/2],[0,PI/2,0]),{role:'tab',opacity:.5});
 
+  // Printed side of the flat sheet is +Z. Fold towards -Z around each
+  // actual oriented crease. Fold left/right scores with opposite signs to
+  // the old Euler thumbnails; the parent transform carries each child.
   const edges=[
-    ['base','back','BASE/BACK',90],['base','front','BASE/FRONT',-90],['base','left','BASE/LEFT',90],['base','right','BASE/RIGHT',-90],
-    ['back','lid','BACK/LID',90],['lid','lid-tuck','LID/TUCK',90],['left','left-wing','LEFT/LOCK',90],['right','right-wing','RIGHT/LOCK',-90],
-    ['lid','lid-left','LID/LEFT FLAP',90],['lid','lid-right','LID/RIGHT FLAP',-90],
-    ['back','back-left-tab','BACK/L TAB',90],['back','back-right-tab','BACK/R TAB',-90],['front','front-left-tab','FRONT/L TAB',90],['front','front-right-tab','FRONT/R TAB',-90]
-  ].map(([from,to,label,angle])=>({from,to,label,angle}));
+    ['base','back','BASE/BACK',90],['base','front','BASE/FRONT',-90],['base','left','BASE/LEFT',-90],['base','right','BASE/RIGHT',90],
+    ['back','lid','BACK/LID',90],['lid','lid-tuck','LID/TUCK',90],['left','left-wing','LEFT/LOCK',-90],['right','right-wing','RIGHT/LOCK',90],
+    ['lid','lid-left','LID/LEFT FLAP',-90],['lid','lid-right','LID/RIGHT FLAP',90],
+    ['back','back-left-tab','BACK/L TAB',-90],['back','back-right-tab','BACK/R TAB',90],['front','front-left-tab','FRONT/L TAB',-90],['front','front-right-tab','FRONT/R TAB',90]
+  ].map(([from,to,label,angle])=>{
+    const hinge=exactSharedHinge(p[from],p[to]);
+    if(!hinge||!geo.creaseLines.some(l=>near(l.x1,hinge.x1)&&near(l.y1,hinge.y1)&&near(l.x2,hinge.x2)&&near(l.y2,hinge.y2)))throw Error('150010 缺少实际压痕：'+label);
+    return {from,to,label,angle,hinge,source:'exact-mailer-score',confirmed:true};
+  });
   return {template:'mailer-150010',root:'base',nodes,edges};
 }
 
@@ -154,8 +161,9 @@ function semanticParametricGraph(geo){
 }
 function componentGraphV71(geo){
  const panels=geo.panels, roots=geo.components.map(c=>c.root), edges=[];
- const nodes=panels.map(p=>node(p.id,p.label,p.w,p.h,flatPoseFromPanel(p,geo),flatPoseFromPanel(p,geo),{role:p.role,artPanel:p.id,kind:p.kind}));
- for(const p of panels){if(!p.parent)continue;const parent=geo.panelMap[p.parent],hinge=exactSharedHinge(parent,p);if(!hinge)throw new Error('Missing physical hinge: '+p.id);edges.push({from:p.parent,to:p.id,label:p.parent+'/'+p.id,angle:p.foldAngleV78??foldAngle(parent,p,hinge)*(/return$/.test(p.id)?2:1),hinge,confirmed:true,source:'component-parent'});}
+ const nodes=panels.map(p=>node(p.id,p.label,p.w,p.h,flatPoseFromPanel(p,geo),flatPoseFromPanel(p,geo),{role:p.role,artPanel:p.id,kind:p.kind,...(geo.taperedTrayV93?{points:structuredClone(p.points)}:{})}));
+ for(const p of panels){if(!p.parent)continue;const parent=geo.panelMap[p.parent],explicit=geo.taperedTrayV93?p.hingeV93:null,hinge=explicit?{...explicit,orientation:Math.abs(explicit.x2-explicit.x1)<1e-7?'vertical':Math.abs(explicit.y2-explicit.y1)<1e-7?'horizontal':'diagonal'}:exactSharedHinge(parent,p);if(!hinge)throw new Error('Missing physical hinge: '+p.id);if(explicit){const on=(points,q)=>points.some((a,i)=>{const b=points[(i+1)%points.length],dx=b[0]-a[0],dy=b[1]-a[1],t=((q[0]-a[0])*dx+(q[1]-a[1])*dy)/(dx*dx+dy*dy);return t>=-1e-7&&t<=1+1e-7&&Math.hypot(q[0]-a[0]-t*dx,q[1]-a[1]-t*dy)<1e-6;});const a=[hinge.x1,hinge.y1],b=[hinge.x2,hinge.y2];if(![parent,p].every(x=>on(x.points,a)&&on(x.points,b))||!geo.creaseLines.some(l=>Math.hypot(l.x1-a[0],l.y1-a[1],l.x2-b[0],l.y2-b[1])<1e-6))throw Error('斜壁托盘实际压痕连接无效：'+p.id);}
+ edges.push({from:p.parent,to:p.id,label:p.parent+'/'+p.id,angle:p.foldAngleV78??foldAngle(parent,p,hinge)*(/return$/.test(p.id)?2:1),hinge,confirmed:true,source:'component-parent'});}
  return{template:geo.template,root:roots[0],roots,nodes,edges,components:structuredClone(geo.components),unreached:[],semantic:true};
 }
 function attachHinges(graph,geo){
@@ -170,7 +178,7 @@ export function buildFoldGraph(input) {
     : geo.template === 'mailer-150010' ? mailerGraph(geo)
     : geo.template === 'side-seal-rsc' ? rscGraph(geo)
     : semanticParametricGraph(geo);
-  return attachHinges(graph,geo);
+  return attachHinges(geo.corrugatedV101?{...graph,corrugatedRevisionV101:1}:graph,geo);
 }
 
 export function graphStats(graph){

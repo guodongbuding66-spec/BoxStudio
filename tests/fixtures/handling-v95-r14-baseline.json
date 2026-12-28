@@ -1,0 +1,2432 @@
+{
+  "baseline": "bc0c24f",
+  "rows": [
+    {
+      "id": "up",
+      "primitives": "93e7a63a8d2db815dd857156b60dc4d7b3c4f06038f178d463b1e47f8d0a422d",
+      "samples": [
+        {
+          "element": {
+            "icon": "up",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "e088079cc8ae7410bc9544e64a608a8fc27caaaa516467dd340c0b09e647625d",
+          "pdf": "dcdaacc257991e1cf1a7385ff61a63bbd56b1ae252e60216e10276c275f442d9"
+        },
+        {
+          "element": {
+            "icon": "up",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "af2c338329c9d710b979fb02fd8564fbdfcc46502344e05f5b1d1f5c867c24fd",
+          "pdf": "0e716f46870edb7d380cccaaec0f2d341f127899249be36611697968aaca995c"
+        },
+        {
+          "element": {
+            "icon": "up",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "1936e95fe645150b0088efdf4bdf8cfe39d9f98dc8b14cdd77008185d966401b",
+          "pdf": "d999804ef3ccddbaa5acf6397a161a56c6c91e8fab53bb2d474174036dfc54ce"
+        }
+      ]
+    },
+    {
+      "id": "fragile",
+      "primitives": "966f5768307c1fa80728ec33a6403a416fdd729bc4078b86cf6b8d06670bda09",
+      "samples": [
+        {
+          "element": {
+            "icon": "fragile",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "ef19ae3a579d6d5395ef9fb2f472f07e01ea906028716289e68b43cfc3e2d284",
+          "pdf": "87c89339d93e0fd3265489b839ef8b0ae389b760ce88515331593c22aef60559"
+        },
+        {
+          "element": {
+            "icon": "fragile",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "ea867c336fc70b1e29777cedb151df3177dcf4568155eb9256a1ac499f7447f7",
+          "pdf": "eba75e092c1fd8908833ede696d8392a42a3cd2fb9f06c512f66f416204ee0d3"
+        },
+        {
+          "element": {
+            "icon": "fragile",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "cd10f12777b3f1f015daea8f52e84802a13d19d1ea7de865098395bf1b75fd2d",
+          "pdf": "babc563c4c8d2b7aeeed362b695ff4ad5e75a884ad92eec55827414185b4bdf7"
+        }
+      ]
+    },
+    {
+      "id": "dry",
+      "primitives": "05a65afd42b17e1a489e043b42a5686ecada1e4fe4af46a712142502eaf498e2",
+      "samples": [
+        {
+          "element": {
+            "icon": "dry",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "582df8b2c0c3046bbdcb1684267fd33dbcfeaa39da238945c4fa40e8f5847cad",
+          "pdf": "b7487522f82af521f64dc26a1e88722dc44b4b3a257e3e278a496ee4f521e4db"
+        },
+        {
+          "element": {
+            "icon": "dry",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "e58d3bedd7d6e424cf0319ffa2189aac98b1a7320d15f521513a6cd87c2def91",
+          "pdf": "9e65cd1c471f4f0f454c0a9740f305aad428fd264b6ddb64f869cf6007ba11ac"
+        },
+        {
+          "element": {
+            "icon": "dry",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "ca17db255cf72525e292585712551c8f62779e02782440d5f2780409bec92f92",
+          "pdf": "9f0eedb84b3a27344f69b80ad9fbca8dd83e21fed076ccac7fbadcc8e865850e"
+        }
+      ]
+    },
+    {
+      "id": "stackLimit",
+      "primitives": "67548280eb2e54db3de2383ef527028ab2592181dc1d65244340105c2c6c0cd0",
+      "samples": [
+        {
+          "element": {
+            "icon": "stackLimit",
+            "w": 40,
+            "h": 40,
+            "r": 0,
+            "stackLimit": 12
+          },
+          "svg": "b722ab7468dbcca745b81d618fe6ac95a96d541047eb5a649544159cb12b381e",
+          "pdf": "d321ee6a89d559a59be356e2b2828955903744d625482dd976b4c7e2bc9a6cc9"
+        },
+        {
+          "element": {
+            "icon": "stackLimit",
+            "w": 46,
+            "h": 31,
+            "r": 33,
+            "stackLimit": 12
+          },
+          "svg": "5eeb974ddace9ea7f1a043d5d217073db4f81830633809e92a18955c5b473f6e",
+          "pdf": "8290c210312b45bd8ec829c76beda4a641faf3200439614345383f12c2a59612"
+        },
+        {
+          "element": {
+            "icon": "stackLimit",
+            "w": 27,
+            "h": 53,
+            "r": 180,
+            "stackLimit": 12
+          },
+          "svg": "f13094e82839325144006979f491cbef6c565e22915d681a0b3685397974bb82",
+          "pdf": "73a6c1d2bea52afa79a58050cd1c8447bc096cdd9d81aa85d8d43b7e8689174d"
+        }
+      ]
+    },
+    {
+      "id": "stackHeight",
+      "primitives": "60052d857ca90f67cdc15e3064096fcfd458114e18f605d871fa18d58bbfd05a",
+      "samples": [
+        {
+          "element": {
+            "icon": "stackHeight",
+            "w": 40,
+            "h": 40,
+            "r": 0,
+            "stackHeight": 2.7
+          },
+          "svg": "8bc6444795b8d363a7915f0f97832b24a3a2de31d2c76b60d1957f80a393b48d",
+          "pdf": "9b93ba70650ea70207ff2b6be334e5024354d4a30350fdf3124b955eb37217f5"
+        },
+        {
+          "element": {
+            "icon": "stackHeight",
+            "w": 46,
+            "h": 31,
+            "r": 33,
+            "stackHeight": 2.7
+          },
+          "svg": "f17ec5ea9e36d96a7cc3495861356d620a580909d75b8ce1441a3d3fbeb851cb",
+          "pdf": "afecaf558f16607bf8f3f22f0d474f2f2f42ab08f716ee8a879b590f54815daa"
+        },
+        {
+          "element": {
+            "icon": "stackHeight",
+            "w": 27,
+            "h": 53,
+            "r": 180,
+            "stackHeight": 2.7
+          },
+          "svg": "430146c7cc1411ec69bb1dd618e08ba71544236d575cc86fbd2b9b8cd5a2edb9",
+          "pdf": "9927b0c3bfa8a0e2af511630e41a40e32a05825c2805d4a83ac2942c932dfd0c"
+        }
+      ]
+    },
+    {
+      "id": "stackWeight",
+      "primitives": "6e99fa5497515a1904ef2812554b724cc54b969b17609ca15bd865d76b022573",
+      "samples": [
+        {
+          "element": {
+            "icon": "stackWeight",
+            "w": 40,
+            "h": 40,
+            "r": 0,
+            "stackWeight": 830
+          },
+          "svg": "26a356b8edea99945ee1b15170f293fd213fc8d1e8042ba14351bd5c110e1925",
+          "pdf": "2738b48e0228dac000fef7d22645c281e3dcbfc4496ac8b70d26caab5df90c7f"
+        },
+        {
+          "element": {
+            "icon": "stackWeight",
+            "w": 46,
+            "h": 31,
+            "r": 33,
+            "stackWeight": 830
+          },
+          "svg": "238aa3f9a7c53b8de5777f07677233eb43c124c4c4e40b3c91aeb0388f91df0b",
+          "pdf": "45f7ece9ea9609335dae62d5c254d8555326f01308e43bf199fd0e1204a48a03"
+        },
+        {
+          "element": {
+            "icon": "stackWeight",
+            "w": 27,
+            "h": 53,
+            "r": 180,
+            "stackWeight": 830
+          },
+          "svg": "38a861466167c04455d3e90f0940dfaa2be666fb6d0a696ff9f009846e280d37",
+          "pdf": "05c3fddf04cc7ff8a6b6a9da8f46d4fd77a3c6c12dd3844f71d97638d1ae44b6"
+        }
+      ]
+    },
+    {
+      "id": "noStack",
+      "primitives": "9c65ce9a26bd3da60b83baebf0070b7445add702924fe2f3afa37400a50d520c",
+      "samples": [
+        {
+          "element": {
+            "icon": "noStack",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "afa879ccba1b04aded0f8e84432d42d0195b3d2c57a8ba8d08786dba5081cacd",
+          "pdf": "092c4e700bbfefcefccac11adfad37269552a09a5714d338ad8f5c63a4442db6"
+        },
+        {
+          "element": {
+            "icon": "noStack",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "52e6d8114ea963f6c92fb925b4ad44a58d0e62d90d0dfd47a5744c5aadc63722",
+          "pdf": "5676bcfa1502e298373dc37f34fcd1ad11cf3e980a53e03a1336c3cd912d2f9e"
+        },
+        {
+          "element": {
+            "icon": "noStack",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "510359c6f6316d1546b282fe798f652e8ec3679b8b4d4149b73fb33cfed2bcb9",
+          "pdf": "9056a6eb525554ec4d9c1d6f30ccfc741fde6db52c5fa7d5ea566a86d2cb5725"
+        }
+      ]
+    },
+    {
+      "id": "noHooks",
+      "primitives": "5580902a915ef114ae00399830bb0c487bb8251c3f3cdf0ae8161749cc0b8ba6",
+      "samples": [
+        {
+          "element": {
+            "icon": "noHooks",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "f5ddfd9e650aee521a51faf799af613225892cf32a28dd18de2c6a4d1531828b",
+          "pdf": "24bad5a0e572687c0fe3c688be7d79dee8c8c3f366f7dcc43e0b1d69eddcca08"
+        },
+        {
+          "element": {
+            "icon": "noHooks",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "25b3f75733ffc6b1bd2da69092f8a4eefd2714673e6337b95bcfc512a0468d4e",
+          "pdf": "51181a124e1def7378f82f67a97752b63ced8fce3a92096180729afc6826af3a"
+        },
+        {
+          "element": {
+            "icon": "noHooks",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "b2899d84632ed3833bcd3ac7d7dba2f275170cc55109752031e5e6a8adee474d",
+          "pdf": "3d332f9321b5c53d66f6350497749819e96673ba16a9246e101b6522f78f0d2a"
+        }
+      ]
+    },
+    {
+      "id": "noClamp",
+      "primitives": "688b6fcbcaa29cedb63c76bf2a5e9aa424bb19119b74990ec9109e32583454b6",
+      "samples": [
+        {
+          "element": {
+            "icon": "noClamp",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "c0a96bd40b01c03fb6da81610fd01feadc0859e30065cc80a780515a076fe766",
+          "pdf": "f2a203763f24e758826105243e22fd9a0cba4e799d7872c34a609a0d48a5891d"
+        },
+        {
+          "element": {
+            "icon": "noClamp",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "bd99722f5157964847f388162acecde685151b3733989f81706001a58586de56",
+          "pdf": "b5d9702fcbe169a5a645af91765eec2ee0d81eca22d3a6873963eff5195f7c30"
+        },
+        {
+          "element": {
+            "icon": "noClamp",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "9e6e4d9a7ad8d7fe474ff59c686c3b05c3cc6da767bca6e17ddacf7bb512545d",
+          "pdf": "b99861e004c790ad8acf345e0a5f7484e3d2a146c8ebded3056691ccc555e4a2"
+        }
+      ]
+    },
+    {
+      "id": "clampHere",
+      "primitives": "553b2d16d7a84368d6f9d11a1964a75d12ecfdd4e18cb6f0703959660cecd790",
+      "samples": [
+        {
+          "element": {
+            "icon": "clampHere",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "5231e7201dbcd7f0afb7e88bfafc23d2d6bbf1fc89fdc052bd7a822bc8735ed4",
+          "pdf": "a9a1454ceb7468d9bd1ec738879a0cbad0f5aa76dfb6b8aad083a9f149ff2b0e"
+        },
+        {
+          "element": {
+            "icon": "clampHere",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "bf03df0d26b453f011eb2f3c4df268bb845cd93d3968757a2eeba06e3eb465ba",
+          "pdf": "de14cb8ee6d77b3d7063b4b22be97b75b32a5b3c2f3fcf80d484ceccbb01258e"
+        },
+        {
+          "element": {
+            "icon": "clampHere",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "c83327e1bfb7f381e8109aeec5d52eba0b46c3a9ff72a29ff4fb9b6d32992b4d",
+          "pdf": "319e28689e713244f0414f51ce3a66db22cb4b26baabaf8fa3b2b9b3467885dd"
+        }
+      ]
+    },
+    {
+      "id": "slingHere",
+      "primitives": "91fc19033dd68e7804330f156679d8abe73a792902d46eead1f4cded0ee95d05",
+      "samples": [
+        {
+          "element": {
+            "icon": "slingHere",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "e1ff5a2161ae9ec142c460cdb1c39264dde674ebcf87224adeecf5f2169678b9",
+          "pdf": "7c35b4f615c04d5811eba22f30b90894c1cf601ead099171db0ab8a8295a19f8"
+        },
+        {
+          "element": {
+            "icon": "slingHere",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "85ed7b00b2b1c46f2b7e3df129bcae1c6e4202804750f2cdf59301a5d2a5c529",
+          "pdf": "52d05da3e7aa58a682f6244a2aecad80f193001c965f852b4bf9a52ac8959077"
+        },
+        {
+          "element": {
+            "icon": "slingHere",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "d7d8465eb8f56ca16e6048a2f8299586315c0630ff8f00f9327b6e59008665a3",
+          "pdf": "1305fb657908b27b2fef6f6cc2186af69adf7ea31cf630ec427f9bf9f2a10090"
+        }
+      ]
+    },
+    {
+      "id": "centerGravity",
+      "primitives": "8d7c56d3a20e52ba01a7d38aa1a34f575eb333428ebec9dfaad4cc949e143e77",
+      "samples": [
+        {
+          "element": {
+            "icon": "centerGravity",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "ae45eef48e51274155de72c195dfedb5535fb653287d9fc8da07d4e349be06ca",
+          "pdf": "7ee987744da59d086142f760f69e459b884abc4243ab8ff170e0778e2451266e"
+        },
+        {
+          "element": {
+            "icon": "centerGravity",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "4fa484349bea9a3847d8a761501de3fb5e71acdc3fdab3007126c4baf0565b0b",
+          "pdf": "dc861fb43c310567a88ee42c11418b25383353dc5c69593e9462c34675457b4c"
+        },
+        {
+          "element": {
+            "icon": "centerGravity",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "06da905693a8d0614b52af86b8b9b34a3376f87f5851c34f9ba8e49d744cac2d",
+          "pdf": "ce385734417fe7390f9a4b459489abb4a7533f8a02f2d23862897691aaa467de"
+        }
+      ]
+    },
+    {
+      "id": "protectHeat",
+      "primitives": "3460c62502aa93cdb541de7352bed708931574509b65f76396fc1bb182d7287d",
+      "samples": [
+        {
+          "element": {
+            "icon": "protectHeat",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "71677e7888d9c24c83f5f6663d9270527bbb833048bdc3822843232edfcc5628",
+          "pdf": "149108aa9703a0353a52eafedbea881f0d9ac85f6b87b1b9481f778e97fc500a"
+        },
+        {
+          "element": {
+            "icon": "protectHeat",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "4fb3e4c0287ccd7e04dc7885d1b683c8944bf3dfe5df43998e61f2f878c8f650",
+          "pdf": "b5493711f7b3311209a2380f52748d16c544205e4b0f51749e2e2e1847364beb"
+        },
+        {
+          "element": {
+            "icon": "protectHeat",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "ddc7a61ae7f70cb9f21557ee1a1980bfa3e8f74e3a42198b96b98ea637468d54",
+          "pdf": "99b869c13eef7a85b725d9f0d20ebea4b94ca67f547d89eb0513554eecf1d8b3"
+        }
+      ]
+    },
+    {
+      "id": "temperature",
+      "primitives": "ddac5a7a57e1cb1be5c4276773b1e69be8dfaafbce2202ac2f8a999655303129",
+      "samples": [
+        {
+          "element": {
+            "icon": "temperature",
+            "w": 40,
+            "h": 40,
+            "r": 0,
+            "temperatureMin": -15,
+            "temperatureMax": 48
+          },
+          "svg": "53eba26569e43d37ac4b19ee3d0455064829b8f767bdbd4ee1e2ebc9f3803b57",
+          "pdf": "4db0c9486a20e1c6a0b082fd33809c34d6275e0db93ebe4818805d480622c013"
+        },
+        {
+          "element": {
+            "icon": "temperature",
+            "w": 46,
+            "h": 31,
+            "r": 33,
+            "temperatureMin": -15,
+            "temperatureMax": 48
+          },
+          "svg": "ab4f068cefbae44e7a39d119e1e3b5e8243ea92de403e2f427871e1953c692f0",
+          "pdf": "aaceaa2a04ea72515252f02dfcc9c59255ebcadc3de2e888e084f72744eb9225"
+        },
+        {
+          "element": {
+            "icon": "temperature",
+            "w": 27,
+            "h": 53,
+            "r": 180,
+            "temperatureMin": -15,
+            "temperatureMax": 48
+          },
+          "svg": "27211e0161e64f7c73c729bbd1c520b93b26722271fc116bf41525a181fbb5d4",
+          "pdf": "dc8f4e8a2bcbed6c5340fa78f63b721b2419cc70bb4d6621a79eff1ecda38b55"
+        }
+      ]
+    },
+    {
+      "id": "noRoll",
+      "primitives": "aa3cb85c2bdefcd445a45a2260a266f2673e68320ce142e74cb7e595dedcf7ad",
+      "samples": [
+        {
+          "element": {
+            "icon": "noRoll",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "00b52cfbd6bf0b9c674c686655d2a483de027fc4154cfafc627121aa973cf80f",
+          "pdf": "7ca3ab90d49e184112ef28bb17a13bd0b394a7e9737eee006647b0f07e397e58"
+        },
+        {
+          "element": {
+            "icon": "noRoll",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "e2423aacc0fc7e1859f5ecc2b9026aa946ac92b6c5077541654f36b0627a5fca",
+          "pdf": "86ececef999adfb6481e22fccddb8e26f496004a393c2f5b90b1e7e3bbe9a510"
+        },
+        {
+          "element": {
+            "icon": "noRoll",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "3f992b7cc364caeaeb1bc1f89c72aaf11181584b7c0b4528d28ae0cdf685731f",
+          "pdf": "3211144198f548114908382c1eb18d9ce3b99a381bfaaa8f80f23e6e802082e4"
+        }
+      ]
+    },
+    {
+      "id": "noHandTruck",
+      "primitives": "e8dba17934d27931f1e7e7aafdc3da6ce1a2f5b20c0f626fae7b2d413bb4b5c2",
+      "samples": [
+        {
+          "element": {
+            "icon": "noHandTruck",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "5c9e50e06264e2c0817c0db01810e13cca5aa0bed36d36c3ce8cfe9463f9ea65",
+          "pdf": "34e51c7cbe57218d17909fac9e026af0bc385cb416f1bdbab73c8109aea37246"
+        },
+        {
+          "element": {
+            "icon": "noHandTruck",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "c1793ecd4ee7885500a7c4ab58a747663c163253f114a7883c08f63514459731",
+          "pdf": "99e717549c32a7d692ef35dde789e533678f5f600846298224242aefc26fe289"
+        },
+        {
+          "element": {
+            "icon": "noHandTruck",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "c74f08c8edb06e816ef557b08c3262e4a975ced2c08de0bb564d7ba046e61696",
+          "pdf": "1561f245c65b29fc611f6f785b38ccff21514dc7dd703d7a117f7cee793ad470"
+        }
+      ]
+    },
+    {
+      "id": "recycle",
+      "primitives": "3fb762bd23d3784c3edd1aa946c299d4aa5e455e3dc49439c1f603a1f0f7bf50",
+      "samples": [
+        {
+          "element": {
+            "icon": "recycle",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "4e8fd8164a2758559d0002907d8cb5741dcab50a9bf679d68c7915b6770410fb",
+          "pdf": "1e8fa74d6f226449416eda741b90feafdeb17a7bac48070224ba3a37535e06b9"
+        },
+        {
+          "element": {
+            "icon": "recycle",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "a439c6bfc2135a119780c306873319327ef976d660b3a49ae4849f45a10d2194",
+          "pdf": "cd7424697d806a69343eef632fd7c4cfc79b21cb3c9904ec150195c1ca0dab6d"
+        },
+        {
+          "element": {
+            "icon": "recycle",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "9c8c7bd9423214ac33dd7dc0083a51a0f57f88711f0345352caa5ef655e05a77",
+          "pdf": "d4065a45d57ced94a712e9fbbaa3e25258658336aec486673b4f89280c23de76"
+        }
+      ]
+    },
+    {
+      "id": "v95-keep-level",
+      "primitives": "eebfb938fc03b3d8882086c3d34c1db2540df17ecf13bd3311693bfeefcb51cc",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-keep-level",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "737f461a80ddf0c9900e589cfeca605da74b63e59ebc074f91f69c7a0918ff73",
+          "pdf": "1c638a0cf7ede43eabc03a0fb3b9b68d1f5cfc38e3d6afe53b6f9f3fd5660166"
+        },
+        {
+          "element": {
+            "icon": "v95-keep-level",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "7039e7cc1207b918870a55b55fef96a901597b79ea2c4a884d54ee51d5ab4e66",
+          "pdf": "4f9fbc6e15e9bdd7b65dd9af800aba57c067ad4bbe5c184590bb8d59415f4528"
+        },
+        {
+          "element": {
+            "icon": "v95-keep-level",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "f87ca725d4987e5d6c9227ecc503a71de28b4acd5d0f1b27fb348735449c4606",
+          "pdf": "0375f2b8810b46fc7c96ee72db1cf746c2c3958ddffda9f7c5d4be24e8729c9c"
+        }
+      ]
+    },
+    {
+      "id": "v95-no-drop",
+      "primitives": "79f87134d215f1281d8e794cb276b405c3763e7b86fb88c8aa340427774ea82c",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-no-drop",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "536ee1ccc1d7e3ad4cbe258572750e430eb522964248c4ee814109a0b4e0f47d",
+          "pdf": "ac9c6eaad1d4b81c80944e119f92f9a7cd3590ed98c6964992412a3c042724aa"
+        },
+        {
+          "element": {
+            "icon": "v95-no-drop",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "2612851f7dc6993f2e0f3cf93f0f5ec54efdfcac90829aab2056e143e6fee3ca",
+          "pdf": "2c826927eca4818424a88dbaccf783cd3ee2b7c669cda29bca83c6f7bd300a88"
+        },
+        {
+          "element": {
+            "icon": "v95-no-drop",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "502b5dc6a681c0073b0485ad7b346b3c9d6e75b3b7d2f3ec2a16048069023683",
+          "pdf": "95d42d3bba1f9c450801e08f4972c42d15cf16e391d9cc95dfbc570dbc587eec"
+        }
+      ]
+    },
+    {
+      "id": "v95-anti-vibration",
+      "primitives": "113f88158311d4865a95e79edcd693946d4e2a6926920d49cb2dcc8470bdee0d",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-anti-vibration",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "e51e7fc7efc0e2e5de5253ffa6af95ff1404b1db11cc7f682fb90448302bb8f5",
+          "pdf": "67c88c7e745642dd8208affeddcc6ccc2a75389c3adb0e4df9928c12ef9a0da1"
+        },
+        {
+          "element": {
+            "icon": "v95-anti-vibration",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "b3c7315b76482b58c82fa3f1a87198366d585769556b4fb80494c83bd91859dc",
+          "pdf": "4427d2ab078c0584c481ad80b8394e39d1be139373f52a762fa666370bce8de8"
+        },
+        {
+          "element": {
+            "icon": "v95-anti-vibration",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "98b9b6040ddd5582307a74d389c723ac9b461b4cd7ca7e4dd8875feac02eac22",
+          "pdf": "c18a57c9934946fe9c111267ed4c3d9a9a2d7f7ac8c55af8cc52f4a1bf1628f4"
+        }
+      ]
+    },
+    {
+      "id": "v95-protect-puncture",
+      "primitives": "728fc2450632a5bcd30cf118d3880ce920843764527fddbd7bbb1e82c4aa7dc4",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-protect-puncture",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "e7c6ba12d9184ac1f7afdd45d78fe73b6f0e1a104c65f7334fab82acee1ee733",
+          "pdf": "7e74bfe48ad3826db72d38e6e8b80b0d03f8a85c33c1202c6b0ef0430ea5151a"
+        },
+        {
+          "element": {
+            "icon": "v95-protect-puncture",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "bf0a8cb5e3feee15714ef581a4596a79090c254ed78281c7805842e965d24577",
+          "pdf": "d3b253b6fa6f23dacc5a28d147f0682247db9cfeb70c5e623c36f6ed98a63087"
+        },
+        {
+          "element": {
+            "icon": "v95-protect-puncture",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "4b2e241b88b4ddcc09cb78659528eee7fb00558e0d1b59a6a0d9e14c09ec9e86",
+          "pdf": "858404270b959513348144e1afac2303dc150fa18bbc947d9accc5bfaafbe34e"
+        }
+      ]
+    },
+    {
+      "id": "v95-protect-scratch",
+      "primitives": "56b154f7428353b848814d005acea187c14d68ea32b369176335f8fef51de7fe",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-protect-scratch",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "569e6ee87b0e5a3628fb905f8fe3b0185c08f39516f550cbb937575fcb3ae45a",
+          "pdf": "cc7a628bfa8525573d7bb00187ffdc48ea31faea445d2c47e35afc00b103debb"
+        },
+        {
+          "element": {
+            "icon": "v95-protect-scratch",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "2b201202e792ac07e69161467c63adb701e2819129d34266bb86225f0520bf92",
+          "pdf": "926231f7645726641fa34ff2fc2f9d91051cdbb5573ff6250db30b9844190a0e"
+        },
+        {
+          "element": {
+            "icon": "v95-protect-scratch",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "bb96b743995031dc4d3aa5a898946ee677f3e57439b6c2bdc897b2121203d802",
+          "pdf": "3b8786680ce10d26c5fa187527cee892688b67c2c26267c122d42090baa0ad97"
+        }
+      ]
+    },
+    {
+      "id": "v95-dust-protect",
+      "primitives": "24d24f73a330be6104b7d50d8e852e8d89924fa0888b63ae24fa70c3dfb2156f",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-dust-protect",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "8f040b4673220132f54d8c70258401bf25b3b3f126631bcb91d8ad801f01ef37",
+          "pdf": "dfc4a18c5b08259ce50947b2af74bed48f001e078a350564ed60ffa2e90f9bae"
+        },
+        {
+          "element": {
+            "icon": "v95-dust-protect",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "5cd6a76842efd4849c1f8e8d52c8299ca067344ef8c7d8c0bc8372db5839174f",
+          "pdf": "7d90973806e11029661eab20c4ddb9060dc300b198d83e9487d595327ecf8fd8"
+        },
+        {
+          "element": {
+            "icon": "v95-dust-protect",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "48cdbbc5acf88dad4077bdfb6376f6b8da0eb579be7e301335cc99936ca0fb16",
+          "pdf": "2ebf6cb27c9a10a3161826031696d2f6de38c1a8e13ca4d3ca3541fcf607b3b6"
+        }
+      ]
+    },
+    {
+      "id": "v95-no-freeze",
+      "primitives": "2db29525d74eaf67d41f6649e876d5c5e560cd4e17e0eb549ac3b008cf84afea",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-no-freeze",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "e5bd19a47ed571581c9c36fa47a8d6deb5ec9bf44b53c4d930c4bccba121eea8",
+          "pdf": "d2e769f29cea22cb560f2e4f846994c155889aad97ce5da3d7834a3895c05333"
+        },
+        {
+          "element": {
+            "icon": "v95-no-freeze",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "b44c50945a2168109c50040df6c1bd4fc8227883d437beb499875a4916388742",
+          "pdf": "4f104815b104be04bb41d3d6085421d9af2d42d755db003613fbeebeaa1b61fc"
+        },
+        {
+          "element": {
+            "icon": "v95-no-freeze",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "acad0973cba8170dde82bb680d9216eff6f49a012b330ec69e645ffd3ba61631",
+          "pdf": "f59923c01ee91459ebc522cf6e3a8b3e231b4aafdd4a2cda99e3d5aa4a2fc046"
+        }
+      ]
+    },
+    {
+      "id": "v95-cold-storage",
+      "primitives": "85647d944420d763ccb5a0a08c3e403543df96bb038cdcda7c116b98a3abcf83",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-cold-storage",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "0b45ad7953b30e3506013bde0c7ddecd04375c3033e3606f1e8b539ed0a78486",
+          "pdf": "7e06f460ec51fa3373ada4cec65852d0d4b382be10c5b10df2521be1d6b6ee51"
+        },
+        {
+          "element": {
+            "icon": "v95-cold-storage",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "5db212b0ff720cf1ce484fcc44894ba324d62221019cc4a8246e20a4e46c181c",
+          "pdf": "11c9cd8c1a23b949d231aaa206058c96084a4faec6f74c91fc51a7b6944c2702"
+        },
+        {
+          "element": {
+            "icon": "v95-cold-storage",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "ec4404b930b400088131afb0ae30fb5fc34cfa9a0b3c41df7fec3c2e748e1010",
+          "pdf": "73c8ff3f891c223b10bea87b3457eb9bdba34f8ae48b2b0a0460332222d151d3"
+        }
+      ]
+    },
+    {
+      "id": "v95-avoid-magnet",
+      "primitives": "fb304a79acc6be608abe3a2d76034dccb7c7692246aacbf9ca56e6c775b1b118",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-avoid-magnet",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "7deedccb99363db3b690ba7b9bb446a652bc0eb5b3790958bed3581aa4a6e6cf",
+          "pdf": "c7b8f842cd654570e58acbc20048aeea96ac13304e55d7da2c7fa1265de36945"
+        },
+        {
+          "element": {
+            "icon": "v95-avoid-magnet",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "1c395b92fb890738bc7fe50388f6320c38f33bb7cd5fedc6db5cca3ae3e08d65",
+          "pdf": "2f58a1c90d87e8eeb2e683a46ac0c90c7d5a481ce3968d28541fdb5b96fc8c19"
+        },
+        {
+          "element": {
+            "icon": "v95-avoid-magnet",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "05f76e014fb874af8b39a4210473dbbe6a40ceb457a00ad4a1ec6094c8b22f50",
+          "pdf": "52b695be048f512224f0bce31a45876e4395d6366e13f0ed60c86d38d15ed0a8"
+        }
+      ]
+    },
+    {
+      "id": "v95-two-person-lift",
+      "primitives": "55bb50cce9d8fa6838b1ff38d24606a9aa61fba782ebf4a254c7b2816c7b81e8",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-two-person-lift",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "9a44feff4d1622ff72744902d9d510bc22c85210fdf7bdfa1e1b19e17fb28c62",
+          "pdf": "d3f8a3ca097114d23791f3f62997423638b567b87f6fb6bd1c5b5b11cd56de56"
+        },
+        {
+          "element": {
+            "icon": "v95-two-person-lift",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "3c00a4fdd50b75e8dc7ba625d125da6fb737ce3fa27bf59d7bef4135192992a6",
+          "pdf": "de1c437f36b098784f1d13629b2bba30e53790fcc4a4dfa825e955792e7148fc"
+        },
+        {
+          "element": {
+            "icon": "v95-two-person-lift",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "154f1712f24a3192850c140217ea30fb96a86209f8c15b914fa3824198c23f9b",
+          "pdf": "4d56410ae4346b0fe47cd717061958c9cafedeb7e2e83216d8f1a0420793f485"
+        }
+      ]
+    },
+    {
+      "id": "v95-support-base",
+      "primitives": "a3f1bc187f3414df121062b3190c30fc153a5c5ba84a5b8ae60adeec3f7c86df",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-support-base",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "e7aa96b8846276257b8977353fbc4d2e7ab385d89d9bbc921512b53a96dea1b9",
+          "pdf": "8612c5e7ae1cd22c6bb6dc910393e0294c13a3eeb7586023154ac67562618fa8"
+        },
+        {
+          "element": {
+            "icon": "v95-support-base",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "cb879bb5842203d0a749c625df7039046c8e06927a46754ab574d4caa938e702",
+          "pdf": "2a8c2ef6961a3c820350ab77fadfd101565ae94b8383852ce7e57384ed437585"
+        },
+        {
+          "element": {
+            "icon": "v95-support-base",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "b3a807587503371a59d551f680b9da829ab2efa0baee7e470ce6efee19606b8a",
+          "pdf": "4920b0d15455003865f51e0eaeb1220e4591ffc14cf833baeaf034883775f531"
+        }
+      ]
+    },
+    {
+      "id": "v95-hand-truck",
+      "primitives": "97f583febb2b2bd9b9a565bb7de212ec88e99f98bda938921769fa7f9fa499ce",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-hand-truck",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "1598f3224a59b562b00884db4ba7fe6b6b25e78b7c65eaafdab2d424416ade2f",
+          "pdf": "cd2801f92c990e4e7b547916b28cefe3518ee93a4078bf3a7d63b3e19a9fa342"
+        },
+        {
+          "element": {
+            "icon": "v95-hand-truck",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "c87d5afea102cb47fb4b94b3725eecc992247cb0561c4c165ef7de28d19255c9",
+          "pdf": "3c24e503a7294bf1119dea1d9757c68d4b2eb7abc56a240ecb93a38e7fce2cfd"
+        },
+        {
+          "element": {
+            "icon": "v95-hand-truck",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "37fb4b93d911e734d49f3c465352de4267dc674dc58474b1f66b3457f33e7bd0",
+          "pdf": "afff66b442d49f6db9c663ce74dce1400f100353eccbaa5015b3da9bb43910b0"
+        }
+      ]
+    },
+    {
+      "id": "v95-forklift",
+      "primitives": "855f66ba97348da0446754eb11e9c1363544986577b1626732582096a84df4ef",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-forklift",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "79310d2c004af3ce5d520af56a337917a585e04267b154af99569e8fabcc7b17",
+          "pdf": "eaac1a9eeef4bd139ef206f06e822ef15ef5f681f6c3caac35dc8a90c4cc65ef"
+        },
+        {
+          "element": {
+            "icon": "v95-forklift",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "877b5018939dd1bf4f102663576e6dde1e33ead42e42af4c75704210396228e2",
+          "pdf": "7ef04cd224b92af63dd8957163ae121675575a91a8ffdcb9f2b789534031d855"
+        },
+        {
+          "element": {
+            "icon": "v95-forklift",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "33cf0bd3e8d50cccbd281b9986e2f5b5c1c0cf094d89d13e81b6e72a5bca2509",
+          "pdf": "fc7f44ab0a8b29e8166a11c8df5331495c29fd1c53585d25fd103362d81206a6"
+        }
+      ]
+    },
+    {
+      "id": "v95-pallet-jack",
+      "primitives": "926abe40fee06ea6397e77fb2eed24ed20a4dc4f7e0b97e226a5af8fef7fe09f",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-pallet-jack",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "25da5dff8179b2ec6a4a62bfac4ed2d7817ecf5ead04d3e07f6d121c44622366",
+          "pdf": "5e7cd60fa002094e82600a906b5f4abbca5124ec721a0137673206fe415a40b9"
+        },
+        {
+          "element": {
+            "icon": "v95-pallet-jack",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "fb9b578e89dcd167488d5f6f3290f3607a168ca864b6f7a7f400e939a61479f9",
+          "pdf": "f8b1675fe7d44da8f577390f663f7ef23d42defa8c27b4ed357b4aaf2f722f10"
+        },
+        {
+          "element": {
+            "icon": "v95-pallet-jack",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "a551a0acf44325921168bf7e331b7b1f15f98696b366843cf05e2f3a11027414",
+          "pdf": "b2de3577ffd4c339619c1a111b58a0439fc4f0d710e24d1ae487dcb562a25f23"
+        }
+      ]
+    },
+    {
+      "id": "v95-no-forklift",
+      "primitives": "53efd0f71ba353c291c5445715c61c3920b460c8dc92e540b76ba7f91733474c",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-no-forklift",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "72b8f98740128a61eb97aec1939693e5b50e8b8cd0e546f7db4b912d90f023a4",
+          "pdf": "33bfb7230a091c4b17af5c02639ab845ecda6cb81134909e4239adfedc28bf2b"
+        },
+        {
+          "element": {
+            "icon": "v95-no-forklift",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "899f91401adc12fd17f8933d7c210cf72d42abe8cbd761f9e7615ee3d4bd9f41",
+          "pdf": "844431514c45505532c631bdc921e80363dbb9bea658b7305c9731fae83b4553"
+        },
+        {
+          "element": {
+            "icon": "v95-no-forklift",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "128fc72399254252110b5e25b58ec37ee202ff424eb3a310603ba90565bd53ff",
+          "pdf": "efc853263da691f5c949c359773bb745b15413732eb0f67ed0f45ee8e2cb7ba1"
+        }
+      ]
+    },
+    {
+      "id": "v95-no-drag",
+      "primitives": "eb280bcc065accd093241ab21ca1f36ee9c43db1440d272d1afe6ed26e598993",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-no-drag",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "16347745c9306392372282a26832ce470750e968aabc4f8017a0c365fe12494e",
+          "pdf": "2d7c2afced748fe9aa053d8bf0a3925cb627553fa4a328b7b0b57a5301b86956"
+        },
+        {
+          "element": {
+            "icon": "v95-no-drag",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "9dc4d43bb5d910a578b64277933823106fbe3335a1e580f915d29aa7a1e7f6a2",
+          "pdf": "275c1bc4c0116846f3941a9b058892339a5efe56eb958925dbe52a715e9f21d5"
+        },
+        {
+          "element": {
+            "icon": "v95-no-drag",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "d5e96b28d8a5d1c77757ae3a75234d65844e155e5068ffc1f4494026974f1202",
+          "pdf": "f89d3a227ee6e26931159322c320be7365493e1c9dba45f6d35c2e5e4b397561"
+        }
+      ]
+    },
+    {
+      "id": "v95-no-step",
+      "primitives": "d3215a044f4beb59a97b91970d915572c7ce621db566edde82f649c768dc83c6",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-no-step",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "017dbe6f838cae50c1b58ac424f602817a0649a63257943488971c09a09b3517",
+          "pdf": "ab723388aa7bb9f8950d7f8665669573fc108e2b1f03e8ea24ebc6a9e56582dd"
+        },
+        {
+          "element": {
+            "icon": "v95-no-step",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "249d5cba003f47322c6b18e151bd849ed126b8a435175526286fef1717102e94",
+          "pdf": "a1e68835975a4ab5a1bd633d9246adc7eb01664ccfbf561be0a654a6475a2b23"
+        },
+        {
+          "element": {
+            "icon": "v95-no-step",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "17148e6e0af8e878913b2875d3343cc284142334501ac0f8db75d8cf70634cfb",
+          "pdf": "d70b1cf335323ec75d7c7d50ec2a83b229ea19f46f19a09fcaca6855a8af18ee"
+        }
+      ]
+    },
+    {
+      "id": "v95-column-stack",
+      "primitives": "54226411702bd62dcc305185141edd6ad1342e46c1bb7883da7241f3e66766e6",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-column-stack",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "02656dc6f91d2aab5cdc93eead128a73b19a02ca169bb686a50e17d7e6f41fd2",
+          "pdf": "61ab320328c1842b80cf02f2932fe9e20f1a9ce7cd3dd3d548038f8bf93a7628"
+        },
+        {
+          "element": {
+            "icon": "v95-column-stack",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "00ab35c583c2cd7da61a8eab8d34c895de74536488d1d0afe15f53abd854f5de",
+          "pdf": "ba7ebe45b8a16b9b21233a1c02cd07d76123e0d564f11d0916ec0c44f515bc7b"
+        },
+        {
+          "element": {
+            "icon": "v95-column-stack",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "96dc0e01257dec644f2ff7cd7de2b55fe73ef4cd24160143f5cdba65fd614380",
+          "pdf": "9f55b6203eb6b9482142e56ce83b66a2f4f758b9626f943b96ec761f3994374e"
+        }
+      ]
+    },
+    {
+      "id": "v95-interlock-stack",
+      "primitives": "dfac2b4faf8364a0390ef2add29cef34a563c134003ed5dbace1c65f05f0c2ba",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-interlock-stack",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "0a94e6577967394f1ceb802deca2a0be2dd068e949de2ffad0a0a03379622d2d",
+          "pdf": "7458ee6e4726744211cef14330371efec2003218477a17c144139cd9b5f77e79"
+        },
+        {
+          "element": {
+            "icon": "v95-interlock-stack",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "81582750563e5777440d8aaff92bc0ec17f2cc53eca7eb705353113c7dd49f43",
+          "pdf": "9e21f596389eeb6d28f57805ff0fb4bda81642da3270aace1e2f72acdd10e6b3"
+        },
+        {
+          "element": {
+            "icon": "v95-interlock-stack",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "e95a98b3b037ab4451f3e5991d6f5c16b72a84e52f90ca041220f2afbfbd506b",
+          "pdf": "3e170ea2f65e0903f664800d1a318428dc1d226ab9ef6755f9a24a7f631d8732"
+        }
+      ]
+    },
+    {
+      "id": "v95-no-overhang",
+      "primitives": "4f5c861f9548bcfb836de75ec05557bc7efc71d55a5ae1e5107e1952c7e4a2aa",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-no-overhang",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "6fc1726438efac5acb1c6ccd8a06c6c5d241a8e0817e96e71568823f83201ec3",
+          "pdf": "9e4ac1f7db855f3c2dfbe4d4dc7bf31b5e12d926543a29d107a07f207f349d01"
+        },
+        {
+          "element": {
+            "icon": "v95-no-overhang",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "ce511c1c9884e335e5a0d93dee1d814e2bdeb9c691f9feb0a623f15f2d958d09",
+          "pdf": "cb4c146ca5347cbefad7dc91ef798bf5f9f61415ad4c69d851871edfc745fdd5"
+        },
+        {
+          "element": {
+            "icon": "v95-no-overhang",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "7ef60927c4de74dae903c50dc3332c8db19d76ef9d38ef50e6e9137ee6ba0f3b",
+          "pdf": "2a987adbfc9d4de185a5c64b8aa146f70f93c7e114ba386dbaf59e5737a78c50"
+        }
+      ]
+    },
+    {
+      "id": "v95-heavy-bottom",
+      "primitives": "bcbc891b1342fe5b21477d0451d38b51241ebf19b6b7ddbbfab59aa23cd8c8bf",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-heavy-bottom",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "ab300509fa2a0a451aa15679a2d796de3878f36d183393ffbcb1ca9ebccc00e9",
+          "pdf": "3779ef6955059005c46b3f1887fcd52987aa4d7321455d73b6384cd1a4b6e1b2"
+        },
+        {
+          "element": {
+            "icon": "v95-heavy-bottom",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "11def635fb336e5ea0f581df143ae7b2003b79a8d23e3cc214ef6976c1f9eeaa",
+          "pdf": "0c0bbf3ba72284a7a467a61fbb6a3a54247e82ab87ad7eb173d4e67b67f961a5"
+        },
+        {
+          "element": {
+            "icon": "v95-heavy-bottom",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "2b6e0eb6a8bee30e1c433965d2eab7293fc9722a340aba5299009705f620c5e3",
+          "pdf": "75cdd744b3d21e36ce419e7ecae514e719ef12ddf9d34fd6015fb47ec6bf95f6"
+        }
+      ]
+    },
+    {
+      "id": "v95-layer-divider",
+      "primitives": "3e8d6e2439d7e00a0a9430a644fb86cdeebc597331e9fe9163402750021dd4d2",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-layer-divider",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "9a1736e89a58461eb28c483f7d77fadcca3aad63317c120f5a79893f562a0aee",
+          "pdf": "90998fc5f48e8a2b49d921ff0ecc5303537051ab44bccc29615a98791a141fa7"
+        },
+        {
+          "element": {
+            "icon": "v95-layer-divider",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "05fc083c5c3ef9bf123b92e783728d69f633635ba18743090590c8ca15b4af0a",
+          "pdf": "308ce7d5d1a36abe5140bc9e7183f9b4c645e37ef31e01c85800450505ba2d10"
+        },
+        {
+          "element": {
+            "icon": "v95-layer-divider",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "49c7a53d5e0c5cd550d5d966a4004173386f30b86b8089830cc9dec19b21f00f",
+          "pdf": "a756ee337b683c61107e40fbad1fb72e34e883aedef0177fdd164d885e991475"
+        }
+      ]
+    },
+    {
+      "id": "v95-level-top",
+      "primitives": "b0c947c787762824a7b5ff6b0ff49a5c7c23b1088fec12dba1711fdf3c6e12c8",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-level-top",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "308e82c386848b2f8e5590e7bb3154cb4eaf5e1d5cef24f01437e53a58d7565b",
+          "pdf": "42b25de5355870b5f0c9db00665b49b139fcaced9b2d18d0f4bd4631250a2b1f"
+        },
+        {
+          "element": {
+            "icon": "v95-level-top",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "b978249dfeea6e9b62de73906e03c11c025b3c3640646616b293e8dada686829",
+          "pdf": "60de4e7ec618079a614a87797f6d4492c0386330a0c1adc96227ace2ebd9de7a"
+        },
+        {
+          "element": {
+            "icon": "v95-level-top",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "47e4f11c1267c6da1530c336e842617e84c7c355c34c1a5a2096c747f680baab",
+          "pdf": "2dddbf17ce03a009a93189bb17e58a64ee0bbd959d254527726db72adf8a4c99"
+        }
+      ]
+    },
+    {
+      "id": "v95-tape-h",
+      "primitives": "e70370ccf45a84b7037fbe062e833607f8b795593e2e15da8e084459bed3cbd0",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-tape-h",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "bbf457a14f9cbd91f224df41a5d6cd4facce5ad0aa39352f2607c964dd383474",
+          "pdf": "fc6ddc58819cbf8f252d081f33e2d7e67be51050787b7ac6ae8ba70057438061"
+        },
+        {
+          "element": {
+            "icon": "v95-tape-h",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "6f92717947cddfe5cd7cc00b24d65c3340e9a309112ce65110129c4d4de4c986",
+          "pdf": "8d9afabc41bcebef0054b8318129a27f45e434102dd88eb5328185d58d6fb40d"
+        },
+        {
+          "element": {
+            "icon": "v95-tape-h",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "19248c3ab3003295b9a03a8d239d36b8f18a8c57de9059323a505b7f25c1c2f8",
+          "pdf": "5f3c74cdb7c5f2ebea8513bba3087d0fc066a6a73b01d5725639bc2b14db4c69"
+        }
+      ]
+    },
+    {
+      "id": "v95-double-box",
+      "primitives": "c33314b610c6c5e8ec23e5216da15124c103f5c1f8f25bbd5879cac6fc020000",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-double-box",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "a1737dc39c88a215e7edd7622de228f8aba2173c48af09ed9981e7ed9f44f9cb",
+          "pdf": "898b4a2a8f81e8141908ce2015c0a3d74006bd26216ebe4a1782c5f1d8b950a6"
+        },
+        {
+          "element": {
+            "icon": "v95-double-box",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "05ffece04b148a40d785a948f7af29ab504314c5cad9f0cecc33e829eb432c68",
+          "pdf": "6c3628ab97d2becf15cc5f18af113af3c8fcc279d23902139f2838e2ee2ef48f"
+        },
+        {
+          "element": {
+            "icon": "v95-double-box",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "b85b4aec1c5c17085fe0864d6e31e5a94a6194e3c8f3fe63616dbbeec9571b3e",
+          "pdf": "512b2bbd589361aea91bb3db8c4ecbfee49e64cc86a2c74a39b25aabf18e6036"
+        }
+      ]
+    },
+    {
+      "id": "v95-corner-guards",
+      "primitives": "9f385b5fa95e4333fccbca7ab5ff708da142d6e6ef56b197c8a69d9744bf1b6b",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-corner-guards",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "d2d8aa905a8e55cb7e27210d598aad64bb6a21bd1d08184d0d62bb102e0105b6",
+          "pdf": "e358096c61bfa2a70883046b2843b3a23cfc8a17f7c87eefd2b994ba8c71355b"
+        },
+        {
+          "element": {
+            "icon": "v95-corner-guards",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "e290c9e6dd10060c989b9f591f8b55e752a6f9b6f745db32d69e0f9232232412",
+          "pdf": "5aa42a0684ef63fcac4e7569fc2f1b7b7156c5e9b56227f2f960316bdefd7f59"
+        },
+        {
+          "element": {
+            "icon": "v95-corner-guards",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "a6dda53a6f1877aeed6c012d0ff7ef522e9daf042dcc125e498c54135e5da64a",
+          "pdf": "cdcb5070df107f9033327971336f07804d7cd64de232b64da1b05bacb72332ca"
+        }
+      ]
+    },
+    {
+      "id": "v95-void-fill",
+      "primitives": "4aef10ebbd3358ba1b099e9cbd57d466ffc7e46cda4ee0a49cccb392644cfb10",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-void-fill",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "9515ae47a9c35062ff32dc4cf3b0fb82ac0a159bc4011b51fdef4ca3ee1be4b1",
+          "pdf": "89696e98aff47f497310a2e025972d8088aac09c60442e85c1137ea2aef70a9d"
+        },
+        {
+          "element": {
+            "icon": "v95-void-fill",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "1f59a24c9b43ccd05dbc06f13eec04d6d163189b38a3acc575658a081554cb59",
+          "pdf": "f655cbdfa00f43c0c4eaf5421d7e0c4393b9cb4e737aeee99c3727659112641e"
+        },
+        {
+          "element": {
+            "icon": "v95-void-fill",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "c6b9debf1c6e329d5ffdac344e53257fc1ef0a33a2f777d0a1da1736a2460805",
+          "pdf": "1c7da7be71985df6630ba3bf3c3a89aa0270b4fc4eb4a956c9257b0a1a7704f8"
+        }
+      ]
+    },
+    {
+      "id": "v95-individual-wrap",
+      "primitives": "1c5d800c70ef81147fc7776a572dd662f945e7a37ff6914d5658a6cdb3bb6614",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-individual-wrap",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "ff03362161573d76cf4d969d687a117a54e9087a07543e53318df572af866671",
+          "pdf": "e894517144b20e20d9fbac1e313be242454998784bb9d802dbccf56f7a2979cc"
+        },
+        {
+          "element": {
+            "icon": "v95-individual-wrap",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "2e19643be4470027942c1ca43bad55bf0c3159b1e06fdde8142845309aef6953",
+          "pdf": "a156e2270b59238fab34e7879508ce7b50aff3fd290c0571c767363ac71719e9"
+        },
+        {
+          "element": {
+            "icon": "v95-individual-wrap",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "55b1b80dffe50d03d83bcbc2e31cb4f6d2b51ae10c8675403b0af4c5fd446c90",
+          "pdf": "55ef4ae732816ee93c6d06048625897c2ccefc88d62b25fac3ee777ede4a2d53"
+        }
+      ]
+    },
+    {
+      "id": "v95-banding",
+      "primitives": "e8b9f3ac20da8dd3ba4aa6d15a3a57b3aa10681496004d131bc711ee9d0d1608",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-banding",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "d097c2ffb4cb352d253a0e39a15349589cd225ced4a35a4c26036756ce94af8c",
+          "pdf": "6b17832b2500f24b225f57a1d11e4ea5e2ee8953a7d445619f34526eecd1bac1"
+        },
+        {
+          "element": {
+            "icon": "v95-banding",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "8ed6460d889da80dcd37db3b4138be87a0ce623c3bd7d31cf69ef605db21d830",
+          "pdf": "8031f3a6cb43d6eb1823464d5f0d2ba8201734fc56d531f3207050ef71f233c2"
+        },
+        {
+          "element": {
+            "icon": "v95-banding",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "ad503913c1761ac3651ff1b7ef1e2cbebc6861ef7ae2db4a7c5016a725db7b79",
+          "pdf": "5e0d7896d6b29d69b79d2deefed0030f3ce1dd11da7ec003b96b7897e48af5c8"
+        }
+      ]
+    },
+    {
+      "id": "v95-stretch-film",
+      "primitives": "62ba779afe7f4516728330681eee09e186647fa9a393d2cf59ea07a1aa8b5526",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-stretch-film",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "4ac8835660b827907ad21eb7eb4a0ad83a3159781527e3e3e317468f0717ff59",
+          "pdf": "6cdbec40047f50427d8ad1fe085bfc3c901ec2831dd003272a19e3359a30cc6d"
+        },
+        {
+          "element": {
+            "icon": "v95-stretch-film",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "b4a92174fb2c1794632e19390f03b20b5ee843253e824ef56bd3771fe6661adb",
+          "pdf": "c7db604a5d88a900dc975fbe70c8af9fb0b003583993c6362e32a0f65ea2c6b7"
+        },
+        {
+          "element": {
+            "icon": "v95-stretch-film",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "717fe718e4e6625f138881d6af6f377fcbc036b553fdbf1a1793cb7b3ab117e5",
+          "pdf": "8486539583bba0a7e7e9d930801095e4f7232583c3dea6133e245caf6a76c0d7"
+        }
+      ]
+    },
+    {
+      "id": "v95-spill-bag",
+      "primitives": "472c11d0bfae70b853fbefebc770e7f67dd377370617f1f7c12d882a6818ff6c",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-spill-bag",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "754a5acceafbd1a5f0c0c522a644fbc37083566ba16cf768b0777616169eb663",
+          "pdf": "6b37bf4f392539221b496c847d2bb0c85326b59855b47ff6c26a49e75feac804"
+        },
+        {
+          "element": {
+            "icon": "v95-spill-bag",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "ec19b9999c9df14487a08d6e9d6572c1a40e35bf069ead65f86e75ab57f9ef7e",
+          "pdf": "fd79133061589dc020b82c41141395c6f5bd84b36366353e0f0b42ee593dd36f"
+        },
+        {
+          "element": {
+            "icon": "v95-spill-bag",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "2334f4291f8253f50b24a565eb84b17f8c203bdc7e0763538f5d46c7a2644fae",
+          "pdf": "0ea01f2cba0cdae55525d91fdd2e85fb1edd456bf5ce4e8c6a49b978d9ea6837"
+        }
+      ]
+    },
+    {
+      "id": "v95-keep-off-floor",
+      "primitives": "361cf4a8b2a2ab36290b0956e14c960ac9651587ef9e577f5ccd5a652718bb4b",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-keep-off-floor",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "8ae6db98ebd7b555074be299f48985960c3c8e05973536109ef261613869756f",
+          "pdf": "6a17fa8daa8b509ff559cb63f866c1861a110a04a45136cccef9cd5612ffaa6a"
+        },
+        {
+          "element": {
+            "icon": "v95-keep-off-floor",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "215123461a65fd05dd963fddf37f489f9091971c1ea189b3ab3c5f2fb6672ef0",
+          "pdf": "e9aa9a5eb124adbe52063be13bba4441927cd95a2e274e0da3303a1ca8a357eb"
+        },
+        {
+          "element": {
+            "icon": "v95-keep-off-floor",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "7c75a13d62ee71ca88a5aaf758f5040fac85ebebd7aa0f2b96d2d163c4d0cca7",
+          "pdf": "6160c4f30f4c2b43dbc870dc05dd95b539b5f0e628179f37a3550c13df1eeec6"
+        }
+      ]
+    },
+    {
+      "id": "v95-ventilated-storage",
+      "primitives": "5730d38f2dccf571c7bb4188cfa6c701762d33ba2d06b7aab6ac2e71338f917b",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-ventilated-storage",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "7c54f4cf485f7a02ab49f03813edb04879b3428e396ec47a472df7d1820e1b79",
+          "pdf": "69386f1adff5b1e5a0f21952dfa3665b45fd1704adc9629be22e2a07659b6a96"
+        },
+        {
+          "element": {
+            "icon": "v95-ventilated-storage",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "b42b0147c563e9a1d0bb05792ddfb61aa357bbab3b3dee84d4899917e0c5913b",
+          "pdf": "161225c227a22ed7579b2584277de9c9fb909176e5ec4c6d268dc69f43a4470b"
+        },
+        {
+          "element": {
+            "icon": "v95-ventilated-storage",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "2417513f92fcc3098b71dfa4f4b1d427b7568b7f924cbd09c78d9c3e76dbc0ec",
+          "pdf": "c7fa3e88986ef10e51e3935ccfeef4a413c90bc52d2ff66dcef2e797729c3f60"
+        }
+      ]
+    },
+    {
+      "id": "v95-fifo",
+      "primitives": "feeb5e512371d9f0274dfec51e6567076990225e70421368a7e249420dde0d30",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-fifo",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "77bc7a8590783636d8616b22536754d2bbdb714c96c209e218b076f6afef4968",
+          "pdf": "8d3f7154a8dc7b9dd4ce966ba5401be1b54f1e7a67eecd4333447721f240bc48"
+        },
+        {
+          "element": {
+            "icon": "v95-fifo",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "9d5937a41bc947f28657fc1123173918e150fccc210e0538169c082a4fbe9f15",
+          "pdf": "5c18f9f9fe0f349e8c3db6a6a16a1b7d5d576500aa15e169a875816deb22a94a"
+        },
+        {
+          "element": {
+            "icon": "v95-fifo",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "3a940a7d80ba672515ca1ebd54f312eff24a7345ba0a597eff627b1656485acc",
+          "pdf": "8145a256bf56be0ec667a237e91da57a69aedfba3de3a879084c6192aa6ab9fd"
+        }
+      ]
+    },
+    {
+      "id": "v95-road-freight",
+      "primitives": "50b0aa4982c6a650a9907ef549b06ce03c8f6cc30cdee0d22544ea85de1c2e1a",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-road-freight",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "0c828154beedc4f6d79f360c57db313c34198f267ca10cca7883897e1e2e43bc",
+          "pdf": "8f48c5b94033420de397f4fea18408c45bec2acd44fdf3937032c09bfde8af7b"
+        },
+        {
+          "element": {
+            "icon": "v95-road-freight",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "9d46f8ed870235b30c6b4ef00f4ac4dc420ad4c2d8cce8d36df5028df80a5139",
+          "pdf": "d6fd86e5be7a49af742e576ba8b29f86ef200fbaa32abda645b9522b80168cec"
+        },
+        {
+          "element": {
+            "icon": "v95-road-freight",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "8f2d2dfd568a00356ab7ce25bc1a0e243d92c85d750098fc3acd88ee7ab608e2",
+          "pdf": "ac4288172b34e071f0c5e686aaf31877d7633eac7c1d6426b5835a03deafdc4c"
+        }
+      ]
+    },
+    {
+      "id": "v95-air-freight",
+      "primitives": "eee29ea95f75b8602aed5f93fc7a9fed79badef2e38b092fbe0be33848503128",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-air-freight",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "700e6cbf25fe929e336d062c7600f56f50320262fe4c1591eb852980b3c3570c",
+          "pdf": "c9a52c1e68235e421460e04aec7163e2c63dc2d3f6769febd53ab8ce871bad9f"
+        },
+        {
+          "element": {
+            "icon": "v95-air-freight",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "4da42123e478cd773c58869f04f9f5a4e0ed9b9220fe6c5dae835d723c760273",
+          "pdf": "d8c55cefdfa18bd91b9b04a290ea93c1406396ebda1e50b7cbb5dfe7206a92f0"
+        },
+        {
+          "element": {
+            "icon": "v95-air-freight",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "f8be1f5144fe320e192661d966ca2994b59991f7a84bbe777b435205a7616307",
+          "pdf": "a661e785a51aa44f571a189382cda5ca6665f8576c8a0aa93c082fbd3d5e31cf"
+        }
+      ]
+    },
+    {
+      "id": "v95-sea-freight",
+      "primitives": "87c3ba3d0168336657e424fe114fd4aaed15e5662692d1e271830779c4497bfe",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-sea-freight",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "1462f31270b7c9f456c8ffc616ab9594db04fce45bac140b3977917f4a8c7a9a",
+          "pdf": "cf5670d0b720a7a724534588a40a857cbb0f47da1f69e401b8aa9c602afc51b0"
+        },
+        {
+          "element": {
+            "icon": "v95-sea-freight",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "d8f65aea5b182f0cd9fa3d5cd39b7f1d2d8edaf71d3c7a9d0d6a42d008581b72",
+          "pdf": "5b58a0a6a56d55168e02d414ea5acc754cebbb5eba12ebb22eea5f57191aa9dc"
+        },
+        {
+          "element": {
+            "icon": "v95-sea-freight",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "6cb1ed93aa600f8bdc221ee1bc8cc9eaed363a3ab72ad72bc66dd9012e9b4bad",
+          "pdf": "ba5aaaffa4cb4d47fad96a83f137f3829e7d2afab5122282bf70e8023b0ecf47"
+        }
+      ]
+    },
+    {
+      "id": "v95-rail-freight",
+      "primitives": "01caac28efc8774d35c2a3cd722a9c1ee41e1699add72482a3cb1c79c0803073",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-rail-freight",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "5af0e05af2b08449464f20b16cd1294eca975d642a4018d2180cfd510a23a909",
+          "pdf": "4c279ca9779bfaae6dd08ede4a11cfc0d1905e2a45c36403978e0a7d08509e45"
+        },
+        {
+          "element": {
+            "icon": "v95-rail-freight",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "b717dd2723c1907a0d52ef7f918d3685b1c480af34d94ff9f38db46220e770b9",
+          "pdf": "98ba6d28ff98a5b0acbca41e74ddfb092b0202917a15d1695e07e25d79f2a271"
+        },
+        {
+          "element": {
+            "icon": "v95-rail-freight",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "c2bbc961e8d105f5726e3391954a827d26eadb2744de7d3971eb2b0f71c7cd45",
+          "pdf": "5b5ff235c43f73ff7a6f0fe15680eb0c4bbf4b40e1c33c5afc4281aed1d77031"
+        }
+      ]
+    },
+    {
+      "id": "v95-secure-load",
+      "primitives": "55111a998a1be958f7f382c4a027fec6e8680ec6700c95c92d538157a5fdcb81",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-secure-load",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "275defe0f2c5ef60bdfe744825878a2e4edab7886bcc6d30f41723b6c8a75acc",
+          "pdf": "3049642b3960dcad5270af4669e8059d32525447fb5348e3539e288563bda9d3"
+        },
+        {
+          "element": {
+            "icon": "v95-secure-load",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "31c727a5a0926b78a37691f152b89d3e7afaf5456a2768e40bc670a536befabe",
+          "pdf": "d999485e4b0c1f7e1a67fdc2b58cda931761ad45ca12929875320772ee57bb7f"
+        },
+        {
+          "element": {
+            "icon": "v95-secure-load",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "9e4fd1ff3e596061b852658cfd0eda93b4d4772c79e6ecd923bd8dbcc248c743",
+          "pdf": "3f952aa0414d9295fbff801aa3e1dde6e920c61bdcb718cd32fe4c179fe99037"
+        }
+      ]
+    },
+    {
+      "id": "v95-open-seam",
+      "primitives": "ffa3a87f86199d873ab1f67f2d2404adaf6070f32e09498d684f6b3e5341b95e",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-open-seam",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "b2043b125923350a127cc6fb0f88d68e72fe8372d029f643608439bd0ddcdd60",
+          "pdf": "ab16c06dd1c0bbbc77eba84f03b65266847827a1ede3c8111f3c6198cb09838a"
+        },
+        {
+          "element": {
+            "icon": "v95-open-seam",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "8ed4fc2e84d7e6c055b70640c17775459ed9eb7ac9daf2ddca4a9f0a6bf4bb42",
+          "pdf": "a2bc35be1513ba64c2b73b878987b91b417eb2446ab15106c1ae6fac28b0a646"
+        },
+        {
+          "element": {
+            "icon": "v95-open-seam",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "2969a5d08f73369f5fea3b6e6e158863b5bfa1fc6e2f93c920f1e3a27a6aa2b1",
+          "pdf": "c5e3ef19c0cf3d26c29e1a47d904972ca59f4f308a09fd9685ffae44b0eed242"
+        }
+      ]
+    },
+    {
+      "id": "v95-no-blade",
+      "primitives": "ee7d1e4c5951f868fd1d5f7d60dfc36e9d2ad7ff8e1c1c0e3140ad3fbe81437c",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-no-blade",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "48951d3495ac4c726776d365aadd22bbd6a39a34497f1fc6ddbae2a71a66c90c",
+          "pdf": "12953742acf036af132e701ada45fbb4a5044997e78bbcd313880b421c59a0fe"
+        },
+        {
+          "element": {
+            "icon": "v95-no-blade",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "854e5acdd2871e5e53afdc0e60b1ea74691c6d1a54937e1d1ad927ec893d296c",
+          "pdf": "50895ff3e5f23dc9910af7d6a30ab593e1fde7f58d59c6b8eff6a037cccad724"
+        },
+        {
+          "element": {
+            "icon": "v95-no-blade",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "6f1b1279e7fe50d3034ef71c71bd32e9dffcfaf17a5bfb608743544a07aba2d3",
+          "pdf": "92b76672a05fffff9aa683491d9db9ede656a760368a6e43f2d0a1827c282f6f"
+        }
+      ]
+    },
+    {
+      "id": "v95-remove-straps",
+      "primitives": "8df9f7a0b27ee0b5cdeb4f7e4a2aa751e56fc791269f630a29123ad4cae485d3",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-remove-straps",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "7cbff497af10e5c8aa6a5c8530b89d9a0abe63b6ba9c7efc3e176176fdbaba7a",
+          "pdf": "ded59e5e5ab1fbc757593c720a78b65eff3c1246b682ead235167e2ce739b7be"
+        },
+        {
+          "element": {
+            "icon": "v95-remove-straps",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "32d17fe9570706ec8cae4e412a84d945fd469f7dc43bb85b9f315705cc7fbce6",
+          "pdf": "b84742ee80d79cd9261c85a68ab4b7cf6c50f625561ed6d7c41ce9c6897c2037"
+        },
+        {
+          "element": {
+            "icon": "v95-remove-straps",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "e8d688602bc4b426b05f3b75493e7c174da8aecc830221058b81f37e37313b85",
+          "pdf": "2f938301acfecfff9a58fe7b4cc341a52658dea7f189122af613d87b315dc283"
+        }
+      ]
+    },
+    {
+      "id": "v95-inspect-damage",
+      "primitives": "6c3d32290e54c155f690e58bdb0f8596598f15c25efbdbc326cbc1fa49409960",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-inspect-damage",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "8d6f06efc843666eb9f43e2e9249624fd469f19611da697a9e980904c33c0e64",
+          "pdf": "473bf8774e40dff5fbf4001040f992c91a63eb011ec1dcedd87b197824b20bd5"
+        },
+        {
+          "element": {
+            "icon": "v95-inspect-damage",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "d35fa26170c1ab3e4b62aebdc4a7a4de8fe9c4c0ced2be598c3d84b78b35ed8b",
+          "pdf": "a40ee304d336415f552169fe80acab94fc61158fec15e22ea908dfeb73c0e3b0"
+        },
+        {
+          "element": {
+            "icon": "v95-inspect-damage",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "35789fc14c041bfbe38409b38c439dafe96cd65c457ad27e824cba3a248b682e",
+          "pdf": "07f4574842dd3effc9fd8a045e6a267ef518f5a02d586719f31f62958217e818"
+        }
+      ]
+    },
+    {
+      "id": "v95-flatten-carton",
+      "primitives": "a877dd04cd033ec9768a5edf68342862525867734131624857ea7090918086dc",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-flatten-carton",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "db775417c32b06f8951822a1ad439e713f0b3e9c9bdb01142ee1038eeea41d92",
+          "pdf": "652dd43162b56723e570ecd05c7e29e6e08328938ffdce89778854afcdec241a"
+        },
+        {
+          "element": {
+            "icon": "v95-flatten-carton",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "9f5f67e3db8976c7832c5038f9219fc7529271e8342ec368f179f181358a4221",
+          "pdf": "096ef6a6bd0fe5a671111d61b44f9954bfbe05437fa4045ba33af8ea435f9469"
+        },
+        {
+          "element": {
+            "icon": "v95-flatten-carton",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "888b88a9ecc2ef5b41e2cf22f586f625c09b4315d989c64ad43932374972d346",
+          "pdf": "345cdb5a41253ed03fc54e267789238821ef172635268dc4bbe4343f73ea262a"
+        }
+      ]
+    },
+    {
+      "id": "v95-separate-materials",
+      "primitives": "514ba0e86d8f7aec5c2eddf3238eff299be83ad223ddffc0fae09f9fcb39c67c",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-separate-materials",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "b8b32632a86e361aa554e964f85a378fc83501d5d0219e3aee683f8c17cd0c7c",
+          "pdf": "2f5a0e2712b282738806568b8405cb253fa6eae69e804aea8733e8b4ba104d88"
+        },
+        {
+          "element": {
+            "icon": "v95-separate-materials",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "775d11074e448774c96618994243e70c9b8da87c61d2fa2dd5db7bf9c5f5e4cb",
+          "pdf": "ef9da3f35c5df8da8ed1b1d9d1877c9fda63a7b564587a06ea9efd25abd0be39"
+        },
+        {
+          "element": {
+            "icon": "v95-separate-materials",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "6c4d040e55f1e43fdfb0bbd110052229849f463305a68822c7504faccc91c6ea",
+          "pdf": "6f5a257b90604c0f449b796df9539bf8be7e77ce9153e927f352fa0853a013e9"
+        }
+      ]
+    },
+    {
+      "id": "v95-reuse-pack",
+      "primitives": "4ff2bf3e19f28c891bf8da728b29acf45f05fa098d6f12437ace4325a0e6a285",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-reuse-pack",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "9951017647d9229f654b41b6d31b4cb0254f17f2d13345978421e762a780f887",
+          "pdf": "a74a6fc4b19629880bfddf5e157a8ada1c67b1d2f77f4572ee2fc33b9f6d5f84"
+        },
+        {
+          "element": {
+            "icon": "v95-reuse-pack",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "dd47d521d0c9cd46ae3a1b36ae9e281a3be4b5b20fce1f6077454dece9b334a2",
+          "pdf": "72031c891d5430b03dd44f182507de486939a2b1863725fa9bbac293b1c45d0d"
+        },
+        {
+          "element": {
+            "icon": "v95-reuse-pack",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "af50397dc6e3aea49571c01d105c3ba2f0a2a54cc26e7ebfc4f4a40542e869cc",
+          "pdf": "b75249806cbc0e56b28b7e9747cb783f8b56a875458681013fc3ab36a1871121"
+        }
+      ]
+    },
+    {
+      "id": "v95-empty-container",
+      "primitives": "ec133766d4cfcbd62e2d3178aa809a5fa90947bfa39430d4843b0ac43f839453",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-empty-container",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "5d4ddbd40f0062f743cd1e18789409c3e197c0d4414d62a75d90d1d435715b3a",
+          "pdf": "a457d8a3c9de9ef98586e9d7327bd728e2cd6ab99e0d31de8eb48b607f892dbc"
+        },
+        {
+          "element": {
+            "icon": "v95-empty-container",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "390c085775745e05675b480c6ea2d6e760758a0fe630ac1908ed9fd492c3b706",
+          "pdf": "55a8aeec6e586524ae803d9f91b1211e79a69838e1ac5b3086a2774b62d39df6"
+        },
+        {
+          "element": {
+            "icon": "v95-empty-container",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "e1789a87b466ea14e72fdce647ebd5547103a104c8b9a49b6551603a9a5fdeb9",
+          "pdf": "1d4e9436505b4673428974cf0aaa9207652e4ad192c0a75ea76ec13cd384d247"
+        }
+      ]
+    },
+    {
+      "id": "v95-film-separate",
+      "primitives": "7a3880522ff02d6fc14618ae2d8935cdf6c45905754a3cf783d3c514b5690dca",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-film-separate",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "56cb98bad7fdb7ba90bb93513a4f534fb2a36f1a31d12c9d84e7b33a84f2f608",
+          "pdf": "fcc1e1a9ca8bab40165e21b6699db8406f40d6960accc0c7592b7386d3f80baf"
+        },
+        {
+          "element": {
+            "icon": "v95-film-separate",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "893020bbcc2b6068d8d94fa00ea927d1fca945ea9f63181f9ee11b43484a4c7d",
+          "pdf": "e0d520a2d030c8999e214c30cfb3bce9a61484e3ca644dc5261bbc933f9092f0"
+        },
+        {
+          "element": {
+            "icon": "v95-film-separate",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "205e1f00888d3f7c0e5de326cc86c9155ea10016def7abdf2a49d39c78e805b7",
+          "pdf": "4c5f692053be8883abca91b1edfe21e36eb7402359e6bc6d517b845f1b1686ac"
+        }
+      ]
+    },
+    {
+      "id": "v95-paperboard-info",
+      "primitives": "670fb4fa24fd12e73423f84c1b52aa34bc13edaded095320f5c62e767f90da20",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-paperboard-info",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "43720340fa19dfb89389a305a8705f2d3dc22bf0a19543bd58000962551db4bb",
+          "pdf": "a40ed2e56adf99d58095a8454281df4be82ad80ac635b7cdfad2b888c91bd8be"
+        },
+        {
+          "element": {
+            "icon": "v95-paperboard-info",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "6b56fab216955b84e2d0d859111deac0be7a19fa0f00dc2da19049bd31d45e88",
+          "pdf": "98137b7d3b16b9d9145fe204fe2d9f98dad438a0dfd416b87f49d1e5436d6333"
+        },
+        {
+          "element": {
+            "icon": "v95-paperboard-info",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "e03eeac774c4f504deb0f3409ab7f4928c5a41f7a709a581feb0764420cf0324",
+          "pdf": "3d019ab184080df8c9c1d55aced59c275219db38dadcc1cb5afaded3b48a958f"
+        }
+      ]
+    },
+    {
+      "id": "v95-film-info",
+      "primitives": "f8bda225115d6d9cb187efe443cac0355704e90ab44de56531a287033239ec57",
+      "samples": [
+        {
+          "element": {
+            "icon": "v95-film-info",
+            "w": 40,
+            "h": 40,
+            "r": 0
+          },
+          "svg": "7dc3fb7b3bc033d389ecb3c6e32c4a9b06f9c4e43dab921746722da461c952fe",
+          "pdf": "168af7377abf6b82b0953f7e5e9723157c507db7114447a29696b1f7e226528b"
+        },
+        {
+          "element": {
+            "icon": "v95-film-info",
+            "w": 46,
+            "h": 31,
+            "r": 33
+          },
+          "svg": "8e895e1a830c4c287446305abd857f70355e1802935eaf6555135336bba672a7",
+          "pdf": "04c6bf3cc6f60402c7e021bf49166270d760c622c83d5c55c08a42d9d7adf7fd"
+        },
+        {
+          "element": {
+            "icon": "v95-film-info",
+            "w": 27,
+            "h": 53,
+            "r": 180
+          },
+          "svg": "ec69e4ac0b8f0feeaad43d32a83e84bfea4efcaa1bd66b2e028a6cb0979b6f0c",
+          "pdf": "44421ab455f2a5d37e9adb9badbe3ead2b7abca3c9330b19b98b7b73b9fd9f95"
+        }
+      ]
+    }
+  ]
+}

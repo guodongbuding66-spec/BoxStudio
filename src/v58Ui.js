@@ -1,12 +1,12 @@
 import {mountFoldPlayerV78} from './foldPlayerV78.js';
-import {mountSymbolLibraryV73} from './symbolLibraryV73.js';
+import {mountSymbolLibraryV73,openSymbolGalleryV95,rememberSymbolV95} from './symbolLibraryV73.js';
 import {handlingSvgV72} from './handlingSymbolsV72.js';
 import {iconV67} from './uiIconsV67.js';
 import { STORAGE_KEY, defaultState, cloneState } from './model.js';
 import { mountArtworkProof } from './threeArtworkProof.js';
 import { buildLinkedWorkspaceModelV49 } from './linkedWorkspaceV49.js';
 import { V58_PRODUCT_VERSION, V58_FREE_POLICY, V58_STUDIO_FLOW, V58_MARK_GROUPS, V58_MARK_PRESETS, V58_PRINT_ADVISORIES, addMarkPresetV58, markPanelOptionsV58, studioSummaryV58, productAcceptanceV58 } from './productExperienceV58.js';
-import { addMarkPresetV66 } from './shippingMarkLayoutV66.js';
+import { addMarkPresetV66,addPersonalHandlingV96 } from './shippingMarkLayoutV66.js';
 import {dropBoxSymbolV73} from './symbolPlacementV73.js';
 
 const esc=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -49,8 +49,8 @@ let miniMotion=null;
 function disposeMini(){miniMotion?.dispose();miniMotion=null;if(miniProof){try{miniProof.dispose?.()}catch{}miniProof=null}miniHost=null}
 function mountMiniPreview(){
   const tab=currentTab(),right=document.querySelector('.rightpanel');if(!right||!['Design','Marks','Structure'].includes(tab)){disposeMini();return}if(right.querySelector('[data-v58-mini3d]'))return;
-  disposeMini();const card=document.createElement('section');card.className='v58-mini3d-card';card.dataset.v58Mini3d='true';card.innerHTML=`<div class="v58-mini3d-head"><div><span>LIVE 3D</span><b>实时成型预览</b></div><button data-v58-open3d>展开</button></div><div class="v58-mini3d-host" data-v58-mini3d-host></div><div class="v77-mini-fold"><span>展开</span><input aria-label="侧栏开合进度" data-v77-mini-fold type="range" min="0" max="100" value="100"><span>闭合</span><button data-v77-mini-play aria-label="侧栏开合动画">▶</button></div><div class="v58-mini3d-foot"><span data-v58-mini3d-status>Preparing…</span><small>拖动旋转 · 滚轮缩放</small></div>`;right.prepend(card);card.querySelector('[data-v58-open3d]').onclick=()=>go('editor','3D');miniHost=card.querySelector('[data-v58-mini3d-host]');
-  try{const s=readState(),model=buildLinkedWorkspaceModelV49(s);miniProof=mountArtworkProof(miniHost,s,model.review.geo,model.review.graph,{selectedPanelId:s.markEditorPanelId||model.selected?.panelId||null,materialStyle:model.review.material,onStatus:st=>{const e=card.querySelector('[data-v58-mini3d-status]');if(e){const text=`${st.panels} panels · ${st.texturedPanels} artwork`;if(e.textContent!==text)e.textContent=text}}});miniProof?.setProgress?.(100);card.querySelector('.v77-mini-fold').remove();miniMotion=mountFoldPlayerV78(card,{graph:model.review.graph,proof:()=>miniProof,progress:100,mini:true});}catch(error){miniHost.innerHTML=`<div class="v58-mini3d-error">3D preview unavailable<br><small>${esc(error?.message||error)}</small></div>`}
+  disposeMini();const card=document.createElement('section');card.className='v58-mini3d-card';card.dataset.v58Mini3d='true';card.innerHTML=`<div class="v58-mini3d-head"><div><span>LIVE 3D</span><b>实时成型预览</b></div><button type="button" data-v58-open3d aria-label="进入完整 3D 工作台" title="进入完整 3D 工作台">${iconV67('focus',16)} 3D</button></div><div class="v58-mini3d-host" data-v58-mini3d-host></div><div class="v77-mini-fold"><span>展开</span><input aria-label="侧栏开合进度" data-v77-mini-fold type="range" min="0" max="100" value="100"><span>闭合</span><button data-v77-mini-play aria-label="侧栏开合动画">▶</button></div><div class="v58-mini3d-foot"><span data-v58-mini3d-status>Preparing…</span><small>拖动旋转 · 滚轮缩放</small></div>`;right.prepend(card);card.querySelector('[data-v58-open3d]').onclick=()=>go('editor','3D');miniHost=card.querySelector('[data-v58-mini3d-host]');
+  try{const s=readState(),model=buildLinkedWorkspaceModelV49(s);miniProof=mountArtworkProof(miniHost,s,model.review.geo,model.review.graph,{selectedPanelId:s.markEditorPanelId||model.selected?.panelId||null,materialStyle:model.review.material,onStatus:st=>{const e=card.querySelector('[data-v58-mini3d-status]');if(e){const text=`${st.panels} panels · ${st.texturedPanels} artwork`;if(e.textContent!==text)e.textContent=text}}});const progress=Math.max(0,Math.min(100,Number.isFinite(Number(s.foldProgress))?Number(s.foldProgress):100));miniProof?.setProgress?.(progress);card.querySelector('.v77-mini-fold').remove();miniMotion=mountFoldPlayerV78(card,{graph:model.review.graph,proof:()=>miniProof,progress,mini:true,onFrame:v=>window.BoxStudioEditor?.setFoldViewProgress?.(v,{save:false}),onCommit:v=>window.BoxStudioEditor?.setFoldViewProgress?.(v)});card.append(card.querySelector('.v58-mini3d-foot'));}catch(error){miniHost.innerHTML=`<div class="v58-mini3d-error">3D preview unavailable<br><small>${esc(error?.message||error)}</small></div>`}
 }
 
 function markButton(id){const p=V58_MARK_PRESETS[id];return `<button data-v58-mark="${esc(id)}"><span>${p.kind==='icon'?`<svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">${handlingSvgV72({icon:p.icon,w:40,h:40})}</svg>`:iconV67(p.kind==='barcode-qr-group'?'barcode':'text',20)}</span><b>${esc(p.label)}</b></button>`}
@@ -60,10 +60,38 @@ function marksPalette(){
 }
 function enhanceMarks(){
   const main=document.querySelector('.workspace .main');if(!main||currentTab()!=='Marks'||document.querySelector('[data-v58-marks-studio]'))return;const canvas=main.querySelector('.canvas-shell');if(!canvas)return;canvas.insertAdjacentHTML('beforebegin',marksPalette());const studio=main.querySelector('[data-v58-marks-studio]'),panel=studio.querySelector('[data-v58-mark-panel]');
-  studio.querySelectorAll('[data-v58-mark]').forEach(b=>b.onclick=()=>{try{const result=addMarkPresetV66(readState(),b.dataset.v58Mark,{panelId:panel.value});saveState(result.state);if(window.BoxStudioEditor?.reloadFromStorage)window.BoxStudioEditor.reloadFromStorage();else location.reload()}catch(error){let message=studio.querySelector('[data-mark-error]');if(!message){message=document.createElement('p');message.dataset.markError='true';message.setAttribute('role','alert');studio.appendChild(message)}message.textContent=error?.message||String(error);studio.dataset.error=message.textContent}});
-  mountSymbolLibraryV73(studio.querySelector('[data-v73-box-symbols]'),{onInsert:(id,params)=>{const result=addMarkPresetV66(readState(),id,{panelId:panel.value});if(params)Object.assign(result.element,params);saveState(result.state);window.BoxStudioEditor.reloadFromStorage();}});
+  studio.querySelectorAll('[data-v58-mark]').forEach(b=>b.onclick=()=>{try{const result=addMarkPresetV66(readState(),b.dataset.v58Mark,{panelId:panel.value});if(window.BoxStudioEditor?.commitState)window.BoxStudioEditor.commitState(result.state,{snapInsertion:true});else{saveState(result.state);location.reload()}}catch(error){let message=studio.querySelector('[data-mark-error]');if(!message){message=document.createElement('p');message.dataset.markError='true';message.setAttribute('role','alert');studio.appendChild(message)}message.textContent=error?.message||String(error);studio.dataset.error=message.textContent}});
+  const symbolTargetLabel=()=>panel.selectedOptions[0]?.textContent||'当前印刷面';
+  const insertSymbol=(id,params,targetId=panel.value)=>{
+   const current=readState();if(current.page!=='editor'||current.editorTab!=='Marks'||!markPanelOptionsV58(current).some(p=>p.id===targetId))throw new Error('目标印刷面已改变，请重新选择。');
+   const owner=studio.closest('dialog[open]'),result=addMarkPresetV66(current,id,{panelId:targetId});if(params)Object.assign(result.element,params);
+   // The mark placer already checked clearance, aspect ratio and free space.
+   // Icon library insertion deliberately obeys the one explicit target, not
+   // the independent multi-face artwork scope/snap instruction.
+   window.BoxStudioEditor.commitState(result.state);if(owner?.isConnected)owner.querySelector('[data-close]')?.click();return true;
+  };
+  const insertPersonal=(record,targetId=panel.value)=>{
+   const current=readState();if(current.page!=='editor'||current.editorTab!=='Marks'||!markPanelOptionsV58(current).some(p=>p.id===targetId))throw new Error('目标印刷面已改变，请重新选择。');
+   const owner=studio.closest('dialog[open]'),result=addPersonalHandlingV96(current,record,{panelId:targetId});
+   // Safe one-face placement is already determined by the actual physical panel.
+   // Never let independent multi-scope repeat a private mark unintentionally.
+   window.BoxStudioEditor.commitState(result.state);if(owner?.isConnected)owner.querySelector('[data-close]')?.click();return true;
+  };
+  const openGallery=options=>{
+   const current=readState(),targets=markPanelOptionsV58(current).map(p=>({id:p.id,label:p.label+' · '+p.w.toFixed(1)+' × '+p.h.toFixed(1)+' mm'})),targetId=panel.value,owner=studio.closest('dialog[open]');
+   if(owner)owner.querySelector('[data-close]')?.click();
+   if(!targets.length)throw new Error('没有可放置标识的印刷面。');
+   openSymbolGalleryV95({...options,targets,targetId:targets.some(t=>t.id===targetId)?targetId:targets[0].id,
+    getContext:()=>{const s=readState();return JSON.stringify([s.page,s.editorTab,s.projectId||s.projectName,s.structure]);},onInsert:insertSymbol,onInsertPersonal:insertPersonal,
+    onClose:issued=>{if(issued)requestAnimationFrame(()=>document.querySelector('#designSvg')?.focus({preventScroll:true}));}});
+  };
+  mountSymbolLibraryV73(studio.querySelector('[data-v73-box-symbols]'),{onInsert:insertSymbol,getTargetLabel:symbolTargetLabel,openGallery});
+  // Expose the real gallery in the existing horizontally scrollable insertion
+  // shelf as well as the mark resource pane; no second insertion implementation.
+  const cmd=main.querySelector('[data-v88-group=insert]');if(cmd){const b=document.createElement('button');b.type='button';b.dataset.v95BoxSymbolGallery='true';b.innerHTML=iconV67('mark',16)+'全部标识';b.title='打开全部运输与包装标识库';b.setAttribute('aria-label','全部运输与包装标识');cmd.prepend(b);b.onclick=()=>{try{openGallery({anchor:b});}catch(e){studio.querySelector('[data-symbol-error]').textContent=e.message;}};}
+
   const svg=main.querySelector('#designSvg');
-  if(svg){svg.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('application/boxstudio-mark')){e.preventDefault();e.dataTransfer.dropEffect='copy';}});svg.addEventListener('drop',e=>{const id=e.dataTransfer.getData('application/boxstudio-mark');if(!id)return;e.preventDefault();try{const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const local=point.matrixTransform(svg.getScreenCTM().inverse());window.BoxStudioEditor.commitState(dropBoxSymbolV73(readState(),id,local));}catch(error){studio.querySelector('[data-symbol-error]').textContent=error.message;}});}
+  if(svg){svg.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('application/boxstudio-mark')){e.preventDefault();e.dataTransfer.dropEffect='copy';}});svg.addEventListener('drop',e=>{const id=e.dataTransfer.getData('application/boxstudio-mark');if(!id)return;e.preventDefault();try{const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const local=point.matrixTransform(svg.getScreenCTM().inverse());window.BoxStudioEditor.commitState(dropBoxSymbolV73(readState(),id,local));rememberSymbolV95(id);}catch(error){studio.querySelector('[data-symbol-error]').textContent=error.message;}});}
   studio.querySelector('[data-v58-batch-focus]').onclick=()=>{const file=document.querySelector('#batchFile')?.closest('.panel-section');file?.scrollIntoView({behavior:'smooth',block:'start'});document.querySelector('#batchFile')?.closest('.file-drop')?.classList.add('v58-pulse')};
 }
 

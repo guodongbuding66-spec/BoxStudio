@@ -1,0 +1,22 @@
+BoxStudio 原创品牌视觉素材 / Original Brand Artwork V86
+========================================================
+8 assets: brand-ridge, brand-seed, brand-veil, brand-petal,
+brand-module, brand-register, brand-orbit, brand-aster.
+
+Source: src/brandArtworkV86.js (original geometric path data).
+Author: BoxStudio original geometric artwork.
+Usage: freely usable and modifiable in your packaging design.
+No third-party image or trademark was imported or traced.
+These are non-exclusive sample identities; availability of
+a trademark or design registration has not been assessed.
+
+字体 / Fonts:
+Noto Sans SC, Noto Serif SC — SIL Open Font License 1.1.
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+https://github.com/google/fonts/tree/main/ofl/notoserifsc
+Local license files:
+  /assets/fonts-v79/noto-sc-full-OFL.txt
+  /assets/fonts-v79/noto-serif-full-OFL.txt
+
+Native vector SVG paths are generated from the above local
+source. File metadata and PDF comments include provenance.

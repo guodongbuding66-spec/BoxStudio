@@ -1,0 +1,51 @@
+name: BoxStudio cumulative release regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cumulative-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run prepare
+      - name: All cumulative model rounds
+        shell: bash
+        run: |
+          set -euo pipefail
+          for round in $(seq 1 31); do npm run "test:parity-round${round}"; done
+      - run: node tests/full-entry.mjs
+      - run: npm run build
+      - name: Actual user-entry browsers
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          node tests/v112-public-release-browser.mjs "$CHROME" dist
+          node tests/v112-preglue-browser.mjs "$CHROME" dist
+          node tests/v112-carton-qr-browser.mjs "$CHROME" dist
+          node tests/v112-carton-qr-portable.mjs "$CHROME" dist
+          node tests/v112-anchor-image-browser.mjs "$CHROME" dist
+      - name: Independent native proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends inkscape python3-venv
+          python3 -m venv /tmp/boxstudio-proof-venv
+          /tmp/boxstudio-proof-venv/bin/pip install PyMuPDF==1.26.6 numpy==2.3.5 Pillow==13.0.0
+          /tmp/boxstudio-proof-venv/bin/python tests/v112-carton-qr-native.py artifacts/v112-carton-qr
+          /tmp/boxstudio-proof-venv/bin/python tests/v112-anchor-image-proof.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boxstudio-release-browser-r31
+          path: |
+            artifacts/v112-*/

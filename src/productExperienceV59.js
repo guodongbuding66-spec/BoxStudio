@@ -34,7 +34,7 @@ export const V59_REFERENCE_PRINCIPLES=[
 export function normalizeUiModeV59(value){return value==='professional'?'professional':'simple'}
 export function templateStudioDataV59(templateId,config={}){
   const template=searchTemplatesV47({}).find(x=>x.id===templateId);if(!template)throw new Error(`V59_UNKNOWN_TEMPLATE:${templateId}`);
-  return{template,presets:presetsForTemplateV48(templateId),summary:dimensionSummaryV48(templateId,config),sizeModes:V59_SIZE_MODES,outputs:V59_OUTPUT_FORMATS};
+  return{template,presets:presetsForTemplateV48(templateId),summary:dimensionSummaryV48(templateId,config),sizeModes:templateId==='tapered-glue-tray'?[{id:'manufacturing',label:'底折线 / 垂直高'}]:V59_SIZE_MODES,outputs:V59_OUTPUT_FORMATS};
 }
 export function productAcceptanceV59(){
   const templates=searchTemplatesV47({});

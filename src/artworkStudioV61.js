@@ -30,7 +30,7 @@ export function clearPanelFillsV61(state){const next=structuredClone(state||{});
 export function applyAllPanelFillsV61(state,geo,color){let next=structuredClone(state||{});for(const p of printablePanelsV61(geo))next=upsertPanelFillV61(next,geo,p.id,color);return next}
 export function syncPanelFillsV61(state,geo){
   const next=structuredClone(state||{}),existing=(next.elements||[]).filter(e=>e?.v61PanelFill===true),others=(next.elements||[]).filter(e=>e?.v61PanelFill!==true),fills=[];
-  for(const e of existing){const p=geo?.panelMap?.[e.panelId];if(p)fills.push(createPanelFillV61(p,e.fillColor))}next.elements=[...others,...fills];return next;
+  for(const e of existing){const p=geo?.panelMap?.[e.panelId];if(p){const fill=createPanelFillV61(p,e.fillColor);if(e.brandMasterV86){fill.brandMasterV86=e.brandMasterV86;fill.brandRoleV86=e.brandRoleV86;if(p.points)fill.points=p.points.map(([x,y])=>[x-p.x,y-p.y]);}fills.push(fill)}}next.elements=[...others,...fills];return next;
 }
 export function artworkStatsV61(state,geo){
   const elements=state?.elements||[],fills=elements.filter(e=>e?.v61PanelFill===true),images=elements.filter(e=>e?.type==='image'),marks=elements.filter(e=>e?.group==='marks'),texts=elements.filter(e=>(e?.type==='text'||e?.type==='notice')&&e?.v61PanelFill!==true);

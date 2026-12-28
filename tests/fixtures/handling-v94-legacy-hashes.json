@@ -1,0 +1,77 @@
+{
+  "baseline": "9ddb6a1",
+  "dimensionsMm": {
+    "w": 40,
+    "h": 40
+  },
+  "entries": {
+    "up": [
+      "e088079cc8ae7410bc9544e64a608a8fc27caaaa516467dd340c0b09e647625d",
+      "9f2f694757e572f1f4cfb28b8b402ba4dfba3257da6dbcbc0c639c79d0fad54d"
+    ],
+    "fragile": [
+      "ef19ae3a579d6d5395ef9fb2f472f07e01ea906028716289e68b43cfc3e2d284",
+      "f03fe5a28fee90f5b5ccbb65b40b45136f7586cc2135a81c1e3446c54182256e"
+    ],
+    "dry": [
+      "582df8b2c0c3046bbdcb1684267fd33dbcfeaa39da238945c4fa40e8f5847cad",
+      "4142fb10c97f0aaf5874671b6bb56ff00db1addda065a8aaba07307b20ecb510"
+    ],
+    "stackLimit": [
+      "3b7bff2fdb3b7aa3ea1bdddfe945a7a78e789ea3a301afdd0abd6ff61f1617b2",
+      "c49b93d6b29a4e9e3114353fcd699164201ed5444ebaaaae42414acb72bfc61b"
+    ],
+    "stackHeight": [
+      "612fe472ddb58f9d65500706b7879cca694e37716ae647ed0ce86e547e568032",
+      "73a4eceeec4416b7bb70d77ef7cfae834581778cde39a1813fca72e400d06d66"
+    ],
+    "stackWeight": [
+      "5bc6cbac587a6b1a5925e4df0d15fb2c1779b0193c14909e47778317adb8a23a",
+      "8ab6b9730a3d0643f1373c9d7acbf5db24415abdf942ace9c746c3c254ef94d0"
+    ],
+    "noStack": [
+      "afa879ccba1b04aded0f8e84432d42d0195b3d2c57a8ba8d08786dba5081cacd",
+      "b3a5e235f979d5f88780db7926f31b0e232f7bb915a220370801c376f5c168c9"
+    ],
+    "noHooks": [
+      "f5ddfd9e650aee521a51faf799af613225892cf32a28dd18de2c6a4d1531828b",
+      "12d2960431b93a8433535babb8a5e8bc685aa6d985d6cb0a232c9fbd5b971e46"
+    ],
+    "noClamp": [
+      "c0a96bd40b01c03fb6da81610fd01feadc0859e30065cc80a780515a076fe766",
+      "64a4c1ef03338225f8e8958d0470e7b874015b0648ec577615cb6282b7e51ae7"
+    ],
+    "clampHere": [
+      "5231e7201dbcd7f0afb7e88bfafc23d2d6bbf1fc89fdc052bd7a822bc8735ed4",
+      "c6270ec9f63ada522f0d5826f963fb1402912d711a9119742d685c77631b35ea"
+    ],
+    "slingHere": [
+      "e1ff5a2161ae9ec142c460cdb1c39264dde674ebcf87224adeecf5f2169678b9",
+      "15419df43faad48b1fb0ca144ad410bc713801991e608c4e8a2d9b807696608e"
+    ],
+    "centerGravity": [
+      "ae45eef48e51274155de72c195dfedb5535fb653287d9fc8da07d4e349be06ca",
+      "5e26eef4704ea931cac205076b33d628f014e2d236c0b8fe05d45c592cb99c21"
+    ],
+    "protectHeat": [
+      "71677e7888d9c24c83f5f6663d9270527bbb833048bdc3822843232edfcc5628",
+      "e462bb35ab20e48a2ce63d105f90537f24ede0d63f4b16267950661942243bb2"
+    ],
+    "temperature": [
+      "b0514a0b9af45a770a76a327cc1bf6d7a530856ab5926d2fd603364f62e530df",
+      "2a9fb99078ce66090fecb3ddd145b994bff32b8a3ea73d94811a0439a91b071c"
+    ],
+    "noRoll": [
+      "00b52cfbd6bf0b9c674c686655d2a483de027fc4154cfafc627121aa973cf80f",
+      "42ec7c474f9cc09a25f47a4d395e738fb58c6a5d8beada7700bd43b508e55171"
+    ],
+    "noHandTruck": [
+      "5c9e50e06264e2c0817c0db01810e13cca5aa0bed36d36c3ce8cfe9463f9ea65",
+      "de0fe1953e1ee8814fa504ebdc6b65f95c688bb3318781e31eb6dcf59fcbd4fa"
+    ],
+    "recycle": [
+      "4e8fd8164a2758559d0002907d8cb5741dcab50a9bf679d68c7915b6770410fb",
+      "a1a5fe0001d2424853947ddf2da104c4efc1cb5ea8e7f6ec736bd417cc6ada68"
+    ]
+  }
+}

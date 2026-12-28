@@ -1,0 +1,33 @@
+dialog[data-operation-stamps]{box-sizing:border-box;width:min(890px,calc(100% - 24px));max-height:88dvh;margin:auto;padding:0;border:1px solid #bbc4cf;border-radius:16px;background:#fff;color:#18212f;font:14px/1.45 system-ui,sans-serif;box-shadow:0 20px 80px #18212f33;overflow:auto}
+dialog[data-operation-stamps]::backdrop{background:#15223575}
+[data-operation-stamps] *{box-sizing:border-box}
+[data-operation-stamps] header,[data-operation-stamps] footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px}
+[data-operation-stamps] header{border-bottom:1px solid #dde1e7}
+[data-operation-stamps] h2,[data-operation-stamps] h3,[data-operation-stamps] p{margin:0}
+[data-operation-stamps] h2{font-size:22px;letter-spacing:-.025em}
+[data-operation-stamps] small,[data-os-count],[data-os-preserve],[data-operation-stamps] header p{color:#526071;font-size:12px}
+[data-operation-stamps] header small,.os-specimen small{font-size:11px;font-weight:650;letter-spacing:.075em}
+[data-operation-stamps] button,[data-operation-stamps] select,[data-operation-stamps] input{font:inherit;min-height:44px;color:#18212f;background:#fff;border:1px solid #85909f;border-radius:7px}
+[data-operation-stamps] button{cursor:pointer;padding:6px 12px}
+[data-operation-stamps] button:focus-visible,[data-operation-stamps] input:focus-visible,[data-operation-stamps] select:focus-visible{outline:3px solid #315cda;outline-offset:2px}
+[data-os-close]{min-width:44px;font-size:23px!important}
+.os-body{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.os-body>section{padding:16px 20px;min-width:0}
+.os-settings{border-left:1px solid #dde1e7;display:grid;gap:12px;align-content:start}
+.os-search,.os-paints,.os-placement{display:grid;gap:8px}.os-search{grid-template-columns:minmax(0,1fr) 84px}
+.os-paints{grid-template-columns:1fr 1fr}.os-placement{grid-template-columns:repeat(3,minmax(0,1fr))}.os-placement[hidden]{display:none}
+.os-settings label{display:grid;gap:4px;font-size:12px;font-weight:600}
+.os-settings input,.os-settings select,.os-search input,.os-search select{min-width:0;width:100%;padding:5px 8px;font-variant-numeric:tabular-nums}
+[data-os-count]{margin:8px 0!important}.os-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.os-grid button{min-width:0;padding:5px 2px;border-color:#c8cfd8;border-radius:8px;display:grid;justify-items:center;align-content:start;gap:2px}
+.os-grid button[aria-pressed=true]{background:#edf2ff;border:2px solid #315cda;padding:4px 1px}.os-grid strong{font-size:12px}
+.os-grid svg{width:45px;height:45px;display:block}
+.os-specimen{display:flex;gap:12px;align-items:center;background:#f5f6f8;padding:9px;border-radius:8px}.os-specimen svg{width:67px;height:67px;display:block}.os-specimen p{font-size:12px;color:#526071}
+[data-operation-stamps] footer{border-top:1px solid #dde1e7}.os-settings small{line-height:1.5}[data-os-status]{font-size:12px;max-width:65%;color:#39495e}[data-os-status][data-error=true]{color:#91331d}
+[data-operation-stamps] [data-os-apply]{background:#294fb9;border-color:#294fb9;color:white;font-weight:650;white-space:nowrap}
+[data-operation-stamps] button:disabled{cursor:not-allowed;opacity:.55}
+@media(max-width:650px){dialog[data-operation-stamps]{width:calc(100% - 16px);max-height:92dvh}.os-body{grid-template-columns:minmax(0,1fr)}.os-body>section,[data-operation-stamps] header,[data-operation-stamps] footer{padding:12px}.os-settings{border-left:0;border-top:1px solid #dde1e7}.os-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.os-grid svg{width:37px;height:37px}.os-specimen svg{width:44px;height:44px}[data-operation-stamps] footer{position:sticky;bottom:0;background:#fff}}
+[data-os-comparison]{background:#f5f6f8;border-radius:8px;padding:7px 10px}[data-os-comparison]>strong{font-size:12px}[data-os-comparison]>div{display:flex;gap:8px;align-items:center}[data-os-comparison] svg{height:34px;width:34px}[data-os-comparison]>div>small{margin-left:auto;letter-spacing:0;font-variant-numeric:tabular-nums}
+body[data-v67=true][data-v94-system] dialog[data-operation-stamps][open] :is(button,select,input)[data-v94-control]{min-height:44px}
+body[data-v67=true][data-v94-system] dialog[data-operation-stamps][open] [data-os-key][aria-pressed=true]{color:#173eaf;background:#edf2ff;border:2px solid #315cda}
+body[data-v67=true][data-v94-system] dialog[data-operation-stamps][open] [data-os-apply][data-v94-control]{color:white;background:#294fb9;border-color:#294fb9;min-height:44px}

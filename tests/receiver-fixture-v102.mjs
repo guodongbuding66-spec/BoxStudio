@@ -1,0 +1,5 @@
+import {defaultState} from '../src/model.js';import {generateGeometry,defaultsForTemplate} from '../src/geometry.js';
+export function fixtureV102(options={}){
+ const s=structuredClone(defaultState);s.projectName='0427 · 四孔印版核验';s.projectId='synthetic-receivers';s.structure={...defaultsForTemplate('fefco-0427'),...options};const g=generateGeometry(s.structure),p=g.panelMap.base;
+ s.dielineV38=null;s.hiddenGroups={};s.selectedId=null;s.elements=[{id:'blue',type:'production-polygon',panelId:'base',group:'artwork',x:0,y:0,w:p.w,h:p.h,r:0,points:[[0,0],[p.w,0],[p.w,p.h],[0,p.h]],v61PanelFill:true,fillColor:'#257bd1',zIndex:0},{id:'name',type:'text',panelId:'base',group:'artwork',x:28,y:16,w:88,h:14,r:-4,fontIdV74:'lato',fontSize:5,template:'RECEIVER / PROOF',zIndex:1},{id:'code',type:'generated-code',panelId:'base',group:'marks',x:35,y:40,w:35,h:35,r:0,codeType:'qrcode',codeValue:'BOXSTUDIO-R21',codeShowText:false,zIndex:2},{id:'pair',type:'barcode-qr-group',panelId:'base',group:'marks',x:24,y:90,w:250,h:80,r:0,barcodeType:'CODE39',barcodeValue:'ABC123',qrValue:'BXR21',lockAspect:true,zIndex:3}];return s;
+}

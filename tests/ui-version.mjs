@@ -23,3 +23,8 @@ visibleText='V0.77';
 assert.equal(setUiVersion('V0.76',doc),false);
 assert.equal(visibleText,'V0.77');assert.equal(title,'BoxStudio V0.76');
 console.log('PASS legacy version writers: monotonic version and no identical DOM writes');
+doc.querySelector=selector=>selector.startsWith('meta')?{content:'6'}:node;
+assert.equal(setUiVersion('V0.81.1',doc),true);
+assert.equal(text,'V0.81.1 · R6');assert.equal(visibleText,text);assert.equal(title,'BoxStudio V0.81.1 · R6 本地候选');
+assert.equal(setUiVersion('V0.77',doc),false);assert.equal(setUiVersion('V0.81.1',doc),false);
+console.log('PASS candidate identity is visible without changing ordinary product version');

@@ -9,9 +9,14 @@ export function setUiVersion(version,doc=document){
   const current=Math.max(versionNumber(doc.title),versionNumber(brand?.textContent),...badges.map(node=>versionNumber(node.textContent)),...Array.from(doc.querySelectorAll('.brand [data-v65-version],.brand [data-v64-version]'),node=>versionNumber(node.textContent)));
   if(versionNumber(version)<current)return false;
   let changed=false;
-  if(brand&&brand.textContent!==version){brand.textContent=version;changed=true}
-  for(const badge of badges)if(badge.textContent!==version){badge.textContent=version;changed=true}
-  const title=`BoxStudio ${version}`;
+  // Local candidate packages have their own source identity; a normal
+  // public Git build has no candidate marker and keeps the usual product badge.
+  const round=doc.querySelector('meta[name="boxstudio-candidate-round"]')?.content;
+  const validRound=/^[1-9]\d{0,4}$/.test(round||'');
+  const label=validRound?version+' · R'+round:version;
+  if(brand&&brand.textContent!==label){brand.textContent=label;changed=true}
+  for(const badge of badges)if(badge.textContent!==label){badge.textContent=label;changed=true}
+  const title=`BoxStudio ${label}`+(validRound?' 本地候选':'');
   if(doc.title!==title){doc.title=title;changed=true}
   return changed;
 }

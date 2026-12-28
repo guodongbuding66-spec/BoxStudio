@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {seedNet,netDocument,openNetProject,proofSheet,upsertPaperPreset,encodePaperLibrary,mergePaperLibrary} from '../src/dielineBenchV82.js';
+import {defaultState} from '../src/model.js';
+import {generateGeometry} from '../src/geometry.js';
+import {buildFoldGraph} from '../src/foldgraph.js';
+import {foldedMeshesV71} from '../src/threeExportV71.js';
+import {buildDielineSvgV38,buildDielinePdfV38,buildDxfV38} from '../src/productionExportV38.js';
+import {validateDielineDocumentV38} from '../src/dielineCadV38.js';
+import {PAPER_PRESETS_ALL_V80} from '../src/paperMaterialsV77.js';
+const recipe=seedNet();for(const side of ['top','left','bottom','right'])recipe.faces.push({parent:'base',side,depth:30});
+const doc=netDocument(recipe);assert.equal(doc.panels.length,5);assert.equal(doc.width,190);assert.equal(doc.height,150);assert.equal(doc.edges.filter(e=>e.lineType==='CREASE').length,4);assert.ok(validateDielineDocumentV38(doc).ok);assert.throws(()=>netDocument({...recipe,faces:[...recipe.faces,{parent:'base',side:'left',depth:5}]}));assert.throws(()=>netDocument({...recipe,width:Infinity}));assert.throws(()=>netDocument({...recipe,faces:[...recipe.faces,{parent:'face-1',side:'left',depth:40}]}));
+const project=openNetProject(defaultState,recipe),geo=generateGeometry(project.structure),graph=buildFoldGraph(geo);
+assert.equal(project.elements.length,0);assert.equal(project.projectId,'');assert.equal(project.customerProfileId,'artwork');assert.equal(project.topologyV39.stats.errors,0);assert.equal(graph.root,'base');assert.equal(graph.edges.length,4);assert.equal(graph.unreached.length,0);assert.equal(project.structure.template,'imported');assert.ok(defaultState.elements.length>0);
+const folded=foldedMeshesV71(project,geo,graph,{progress:100});const zs=folded.panels.filter(p=>p.nodeId!=='base').map(p=>p.points.reduce((s,q)=>s+q[2],0)/p.points.length);assert.ok(zs.every(z=>Math.abs(z-zs[0])<1e-6&&Math.abs(Math.abs(z)-15)<1e-6));
+const p=proofSheet(doc);assert.match(p.svg,/190 mm/);assert.match(p.svg,/120 × 80/);assert.doesNotMatch(proofSheet(doc,{detail:false}).svg,/120 × 80/);assert.doesNotMatch(buildDielineSvgV38(doc),/核对稿|120 × 80/);assert.match(new TextDecoder().decode(buildDielinePdfV38(doc)),/^%PDF/);assert.match(buildDxfV38(doc),/\$INSUNITS/);
+const paper={...PAPER_PRESETS_ALL_V80[0],id:'custom-first',name:'纸材 A',flute:'EB'};const raw=encodePaperLibrary([paper]);const imported=mergePaperLibrary([],raw);assert.equal(imported.rows[0].flute,'EB');assert.equal(imported.added,1);assert.equal(mergePaperLibrary(imported.rows,raw).skipped,1);
+assert.throws(()=>mergePaperLibrary([],raw.replace('"version": 1','"version": 200')));assert.throws(()=>mergePaperLibrary([],raw.replace('"custom-first"','"oops!"')));assert.throws(()=>mergePaperLibrary([],raw.replace('"thickness": 0.5','"thickness": -1')));const collision=mergePaperLibrary([{...paper,name:'保留'}],raw);assert.equal(collision.rows.length,2);assert.notEqual(collision.rows[0].id,collision.rows[1].id);
+console.log('PASS: compose, reject intersections, physical net, fold tree, same-side assembly, clean vector outputs, annotated proof, paper transfer + conflicts');
+
+const full=Array.from({length:40},(_,i)=>({...paper,id:'custom-p'+i,name:'paper '+i}));const baseline=JSON.stringify(full);
+assert.throws(()=>upsertPaperPreset(baseline,paper));assert.equal(baseline,JSON.stringify(full));const replace=upsertPaperPreset(baseline,{...paper,name:'paper 8',id:'custom-new',thickness:1.4});assert.equal(replace.rows.length,40);assert.equal(replace.preset.id,'custom-p8');assert.equal(replace.rows[8].thickness,1.4);
+assert.throws(()=>upsertPaperPreset('{bad',paper));assert.throws(()=>netDocument(null));const prior=JSON.stringify(defaultState);assert.throws(()=>openNetProject(defaultState,seedNet()));assert.equal(JSON.stringify(defaultState),prior);
+console.log('PASS: full library never evicts; same-name updates preserve identity; malformed local data fails closed; invalid net leaves project untouched');

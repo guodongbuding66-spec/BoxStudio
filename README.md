@@ -1,3 +1,17 @@
+# BoxStudio V1.12.0
+
+免费、无需登录的浏览器本地纸盒设计及独立唛头编辑。
+
+- [在线纸盒工作台](https://boxstudio-sigma.vercel.app/box) · [在线唛头工作台](https://boxstudio-sigma.vercel.app/marks)
+- [累计更新日志](CHANGELOG.md) · [对标与研究记录](docs/BAO-PACDORA-BENCHMARK-R30.md)
+- 本地运行：`npm ci --ignore-scripts`；`npm run build`；`npm run dev`。浏览器项目与个人素材需要独立备份。
+
+本仓库版本与线上实际部署可能不同，线上构建身份以 `/release.json` 为准。
+
+---
+
+## 旧版本历史
+
 V0.81 新增纸盒 / 独立正侧唛的完整项目 ZIP，包含导入模型、实印照片和仪器报告，支持清单预览、SHA-256 校验与跨设备恢复。入口：项目 → 完整项目包。范围与验证见 [V0.81 说明](docs/V0.81_PORTABLE_PROJECTS.md)。
 
 V0.80 新增平铺展开姿态、38 种结构、32 种纸材、真实凹凸网格、多层瓦楞空隙、外部模型与完整场景 GLB、160 款模板及照片解码证据流程。范围与边界见 [V0.80 说明](docs/V0.80_PHYSICAL_PRODUCTION.md)。

@@ -1,3 +1,4 @@
+import {readFrame} from './backdropFrameV111.js';
 import {zipStoredV74,zipCrcV74} from './zipStoredV74.js';
 import {defaultState} from './model.js';
 import {validateProjectStateV66} from './shippingMarkLayoutV66.js';
@@ -74,6 +75,7 @@ export function normalizePackageStateV81(kind,state){
  const next={...structuredClone(defaultState),...structuredClone(state),page:'editor',editorTab:'Design'};
  validateProjectStateV66(next);
  sceneObjectsV79(next.sceneV71?.objectsV79||[]);
+ readFrame(next.sceneV71);
  return next;
 }
 

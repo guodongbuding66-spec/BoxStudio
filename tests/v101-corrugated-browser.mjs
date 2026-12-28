@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {createReadStream} from 'node:fs';
+import {mkdir,writeFile,mkdtemp,unlink} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
+import puppeteer from 'puppeteer-core';
+import {verifyDielineBundleV93} from '../src/dielineBundleV93.js';
+import {nativeDownloadsV74} from './native-download-v74.mjs';
+const root=resolve('.'),out=resolve('artifacts/v101-corrugated'),dir=await mkdtemp(resolve(tmpdir(),'r20-corrugated-')),mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.wasm':'application/wasm','.json':'application/json'};
+await mkdir(out,{recursive:true});const s=createServer((req,res)=>{const url=new URL(req.url,'http://test'),f=resolve(root,'.'+(['/','/box'].includes(url.pathname)?'/index.html':url.pathname));if(!f.startsWith(root+'/'))return res.writeHead(403).end();res.setHeader('Content-Type',mime[extname(f)]||'application/octet-stream');createReadStream(f).on('error',()=>res.writeHead(404).end()).pipe(res);});await new Promise(r=>s.listen(0,'127.0.0.1',r));
+const browser=await puppeteer.launch({executablePath:process.argv[2],headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const ctx=await browser.createBrowserContext(),page=await ctx.newPage(),native=await nativeDownloadsV74(browser,ctx,dir),errors=[],checks=[],records=[],check=(v,m)=>{assert.ok(v,m);checks.push(m);console.log('PASS',m);},sha=b=>createHash('sha256').update(b).digest('hex');
+page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(45000);
+try{await page.setViewport({width:1440,height:960});await page.goto('http://127.0.0.1:'+s.address().port+'/box');await page.waitForSelector('[data-v77-structure-library] #templateSelect');
+  for(const id of ['fefco-0427','fefco-0203']){
+    await page.select('[data-v77-structure-library] #templateSelect',id);
+    await page.waitForFunction(k=>window.BoxStudioEditor?.getState().structure.template===k&&window.BoxStudioEditor.getState().structure.topologyRevisionV101===1,{},id);
+    check(true,id+' selected in live structure control (R20 new design)');
+    await page.evaluate(()=>{const e=window.BoxStudioEditor,x=e.getState();x.elements=[];x.variables={sku:'SAMPLE-R20'};x.projectName='R20 原创结构校样';e.commitState(x);});
+    const slider='[data-v78-player=sidebar] [data-v78-progress]';
+    const pose=async v=>{await page.waitForSelector(slider);await page.$eval(slider,(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);await page.waitForFunction(v=>document.querySelector('[data-v78-player=sidebar] [data-v78-percent]')?.textContent===v+'%',{},v);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));return await page.$eval('canvas.v77-paper-renderer',c=>c.toDataURL('image/png'));};
+    const a=await pose(0),b=await pose(70),c=await pose(100);
+    check(a!==b&&b!==c&&a!==c,id+' three distinct real 3D canvas poses at 0 / 70 / 100%');
+    for(const [n,d] of [[0,a],[70,b],[100,c]])await writeFile(resolve(out,id+'-pose-'+n+'.png'),Buffer.from(d.split(',')[1],'base64'));
+    await page.screenshot({path:resolve(out,id+'-editor.png')});
+    await page.locator('.v77-downloads [data-v93-four-formats]').click();
+    await page.waitForFunction(()=>!document.querySelector('[data-v93-refresh]')?.disabled&&document.querySelector('[data-v93-board]')?.textContent!=='读取中…'&&!!document.querySelector('[data-v93-bundle-download]'));
+    const accept=await page.$('[data-v93-accept]');if(accept&&await accept.isVisible())await accept.click();
+    const name='boxstudio-dieline-four-formats.zip';await unlink(resolve(dir,name)).catch(()=>{});
+    const zip=await native.capture(name,()=>page.locator('[data-v93-bundle-download]').click(),120000),v=await verifyDielineBundleV93(zip);
+    check(v.geometry.status==='native-geometry-verified'&&v.manifest.review.template===id,id+' actual four-format download decoded and independently reconstructed');
+    const f=v.files;check(f.get('dieline.ai').every((x,i)=>x===f.get('dieline.pdf')[i])&&v.manifest.review.jpgReviewOnly===true,id+' PDF-compatible AI and JPG proof retain scope');
+    await writeFile(resolve(out,id+'-four-formats.zip'),zip);
+    const imgs=[a,b,c].map(x=>sha(Buffer.from(x.split(',')[1],'base64')));
+    records.push({id,downloadSha256:sha(zip),board:v.manifest.review.boardMm,counts:v.manifest.review.counts,poses:imgs,status:v.geometry.status});
+    await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('[data-v93-bundle-download]')?.closest('dialog')?.open);
+  }
+  check(errors.length===0,'no page errors on actual /box path');await writeFile(resolve(out,'browser.json'),JSON.stringify({records,checks,errors},null,2));
+}finally{await native.dispose();await browser.close();s.close();}

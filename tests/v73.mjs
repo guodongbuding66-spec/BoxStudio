@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {HANDLING_SOURCES_V73} from '../src/handlingSourcesV73.js';
-import {HANDLING_SYMBOLS_V72,handlingPrimitivesV73,handlingSvgV72} from '../src/handlingSymbolsV72.js';
+import {LEGACY_HANDLING_SYMBOLS_V72 as HANDLING_SYMBOLS_V72,handlingPrimitivesV73,handlingSvgV72} from '../src/handlingSymbolsV72.js';
 import {createMarkDocumentV67,setMarkArtboardV67,buildMarkPdfV67,buildMarkSvgV67,parseMarkDocumentV67} from '../src/standaloneMarksV67.js';
 import {dropBoxSymbolV73} from '../src/symbolPlacementV73.js';
 import {defaultState} from '../src/model.js';

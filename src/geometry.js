@@ -1,3 +1,9 @@
+import {checkSleeveInputV110,sleeveActiveV110} from './facetedSleeveV110.js';
+import {newTopologyDefaultsV101,structureRevisionV101} from './structureRevisionV101.js';
+import {generateAdditionalTemplateV93,isV93EngineTemplate,V93_TEMPLATE_DEFAULTS} from './parametricTemplatesV93.js';
+import {applyPhysicalWindowV89} from './physicalWindowV89.js';
+import {legacyCreaseBasisV88,legacyMeasurementV88,calibrationRecordV88} from './legacyCalibrationV88.js';
+import {normalizeTuckGeometryV86} from './tuckCutTopologyV86.js';
 import {generateAdditionalTemplateV80,isV80EngineTemplate,V80_TEMPLATE_DEFAULTS} from './parametricTemplatesV80.js';
 import {generateAdditionalTemplateV78,isV78EngineTemplate,V78_TEMPLATE_DEFAULTS} from './parametricTemplatesV78.js';
 export * from './geometryLegacyV31.js';
@@ -37,7 +43,7 @@ const V48_DEFAULTS={
   },
 };
 
-export const TEMPLATE_DEFAULTS=Object.freeze({...legacy.TEMPLATE_DEFAULTS,...V32_DEFAULTS,...V48_DEFAULTS,...V71_TEMPLATE_DEFAULTS,...V78_TEMPLATE_DEFAULTS,...V80_TEMPLATE_DEFAULTS});
+export const TEMPLATE_DEFAULTS=Object.freeze({...legacy.TEMPLATE_DEFAULTS,...V32_DEFAULTS,...V48_DEFAULTS,...V71_TEMPLATE_DEFAULTS,...V78_TEMPLATE_DEFAULTS,...V80_TEMPLATE_DEFAULTS,...V93_TEMPLATE_DEFAULTS});
 export const defaultStructure={...TEMPLATE_DEFAULTS['side-seal-rsc']};
 
 const num=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
@@ -45,16 +51,23 @@ const clamp=(v,min,max=Infinity)=>Math.min(max,Math.max(min,v));
 const line=(x1,y1,x2,y2,type='CUT')=>({x1,y1,x2,y2,type});
 const close=(a,b)=>Math.abs(Number(a)-Number(b))<1e-6;
 const sameSegment=(a,b)=>((close(a.x1,b.x1)&&close(a.y1,b.y1)&&close(a.x2,b.x2)&&close(a.y2,b.y2))||(close(a.x1,b.x2)&&close(a.y1,b.y2)&&close(a.x2,b.x1)&&close(a.y2,b.y1)));
-const isParametricEngineTemplate=template=>isV32EngineTemplate(template)||isV48EngineTemplate(template)||isV71EngineTemplate(template)||isV78EngineTemplate(template)||isV80EngineTemplate(template);
-const generateParametricTemplate=s=>isV80EngineTemplate(s.template)?generateAdditionalTemplateV80(s):isV78EngineTemplate(s.template)?generateAdditionalTemplateV78(s):isV71EngineTemplate(s.template)?generateAdditionalTemplateV71(s):isV48EngineTemplate(s.template)?generateAdditionalTemplateV48(s):generateAdditionalTemplateV32(s);
+const isParametricEngineTemplate=template=>isV32EngineTemplate(template)||isV48EngineTemplate(template)||isV71EngineTemplate(template)||isV78EngineTemplate(template)||isV80EngineTemplate(template)||isV93EngineTemplate(template);
+const generateParametricTemplate=s=>isV93EngineTemplate(s.template)?generateAdditionalTemplateV93(s):isV80EngineTemplate(s.template)?generateAdditionalTemplateV80(s):isV78EngineTemplate(s.template)?generateAdditionalTemplateV78(s):isV71EngineTemplate(s.template)?generateAdditionalTemplateV71(s):isV48EngineTemplate(s.template)?generateAdditionalTemplateV48(s):generateAdditionalTemplateV32(s);
 
 export function defaultsForTemplate(template='side-seal-rsc'){
-  return structuredClone(TEMPLATE_DEFAULTS[template]||TEMPLATE_DEFAULTS['side-seal-rsc']);
+  return newTopologyDefaultsV101(structuredClone(TEMPLATE_DEFAULTS[template]||TEMPLATE_DEFAULTS['side-seal-rsc']));
 }
 
 export function normalizeStructure(input={}){
+  structureRevisionV101(input);
   if(!isParametricEngineTemplate(input.template))return legacy.normalizeStructure(input);
   const base=TEMPLATE_DEFAULTS[input.template],s={...base,...input};
+  if(sleeveActiveV110(s))checkSleeveInputV110(s);
+  // Never silently default or clamp a malformed opt-in structural drawing. Legacy presets remain unchanged.
+  if(s.template==='display-tray'&&s.displayFrontV108!=null){
+    if(!['internal','external','manufacturing'].includes(s.sizeType)||['length','width','height','thickness','glue','displayFrontV108'].some(k=>typeof s[k]!=='number'||!Number.isFinite(s[k]))||s.length<25||s.width<20||s.height<15||s.thickness<.1)throw Error('斜边陈列托输入超出验证范围：尺寸和纸厚须为有效毫米数，尺寸口径不能缺失。');
+  }
+  if(isV93EngineTemplate(s.template)){for(const k of ['length','width','height','thickness','flareV93','glue'])s[k]=s[k]===''||s[k]==null?NaN:Number(s[k]);return s;}
   s.template=input.template;
   s.sizeType=['internal','external','manufacturing'].includes(s.sizeType)?s.sizeType:'internal';
   s.length=Math.max(25,num(s.length,base.length));
@@ -104,6 +117,7 @@ function removePanelOuterCuts(g,p,freeY){
 }
 
 function applyTuckShapeV42(g,s,panelId){
+  if(g.template==='fefco-0427'&&g.corrugatedV101&&panelId==='lid-tuck')return g.corrugatedV101.apronControls; // original revised outline already includes all cuts
   const p=g.panelMap?.[panelId];if(!p)return null;
   const parent=p.parent?g.panelMap?.[p.parent]:null;
   const above=parent?((p.y+p.h/2)<(parent.y+parent.h/2)):true;
@@ -128,6 +142,7 @@ function applyTuckShapeV42(g,s,panelId){
 }
 
 function applyReliefV42(g,s){
+  if(g.template==='fefco-0427'&&g.corrugatedV101)return g.corrugatedV101.reliefMm; // already cut into the actual R20 dust-tab outline
   const relief=clamp(num(s.relief),0,20);if(!relief)return 0;
   const base=g.panelMap?.base;if(!base)return 0;
   const d=Math.min(relief,Math.max(1,Math.min(base.w,base.h)*.08));
@@ -169,7 +184,8 @@ function roundCutCornerV43(g,corner,radius,panelId){
 }
 function freeCornersForPanelV43(g,p){
   if(!Array.isArray(p?.points)||p.points.length<4)return[];const parent=p.parent?g.panelMap?.[p.parent]:null,above=parent?((p.y+p.h/2)<(parent.y+parent.h/2)):true,freeY=above?p.y:p.y+p.h;
-  return p.points.map(q=>({x:num(q[0]),y:num(q[1])})).filter(q=>close(q.y,freeY)).sort((a,b)=>a.x-b.x).slice(0,2);
+  const free=p.points.map(q=>({x:num(q[0]),y:num(q[1])})).filter(q=>close(q.y,freeY)).sort((a,b)=>a.x-b.x);
+  return g.corrugatedV101&&free.length>1?[free[0],free.at(-1)]:free.slice(0,2);
 }
 export function applyProductionCurvesV43(geometry,input={}){
   if(!geometry)return geometry;const s=normalizeStructure(input),g=structuredClone(geometry),requested=clamp(num(s.cornerRadius),0,30),supported={
@@ -187,7 +203,17 @@ export function applyProductionCurvesV43(geometry,input={}){
 
 export function generateGeometry(input={}){
   const s=normalizeStructure(input);
-  if(!isParametricEngineTemplate(s.template))return legacy.generateGeometry(s.template==='imported'?input:s);
+  if(!isParametricEngineTemplate(s.template)){
+    const g=legacy.generateGeometry(s.template==='imported'?input:s),basis=legacyCreaseBasisV88(g);
+    if(!basis)return applyPhysicalWindowV89(g);
+    const measurement=legacyMeasurementV88(g.structure,basis);
+    return applyPhysicalWindowV89({...g,legacyMeasurementV88:measurement,engineeringNotes:[...(g.engineeringNotes||[]),`实际折线基准 L/W/H ${basis.L}/${basis.W}/${basis.H} mm；旧尺寸元数据不等于成品实测。`,measurement.calibration.active?`用户实测样本 ${measurement.calibration.label}：内/外尺寸为同工艺样本差值估算，±20%有效范围，需打样。`:measurement.calibration.reason]});
+  }
   const base=generateParametricTemplate(s),v42=applyAdvancedStructureV42(base,s),v43=applyProductionCurvesV43(v42,s);
-  return withGuidesV32(v43);
+  const g=withGuidesV32(normalizeTuckGeometryV86(v43));
+  if(s.windowV89!=null)g.structure={...g.structure,windowV89:structuredClone(s.windowV89)};
+  return applyPhysicalWindowV89(g);
 }
+
+// Public read-only engineering handoff report; null for nonlegacy engines.
+export function calibrationReportV88(structure,geometry=generateGeometry(structure)){return geometry.legacyMeasurementV88?calibrationRecordV88(geometry.structure,geometry.legacyMeasurementV88):null;}

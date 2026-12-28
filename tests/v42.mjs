@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { defaultsForTemplate, generateGeometry, normalizeStructure } from '../src/geometry.js';
 
 const base0427=defaultsForTemplate('fefco-0427');
+// V0.42 four-point trapezoid is the historical unversioned project; R20
+// tests independently assert the true notched polygon and preserved wing IDs.
+delete base0427.topologyRevisionV101;
 const zero0427=generateGeometry(base0427);
 const advanced0427=generateGeometry({...base0427,flapTaper:8,notch:6,shoulder:10,relief:4,cornerRadius:3});
 assert.equal(advanced0427.advancedV42.flapTaper,8);

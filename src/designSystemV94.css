@@ -1,0 +1,153 @@
+/* Original BoxStudio V94 design system. UI chrome only. Never target artwork,
+   production SVG, raster images, dieline strokes, 3D texture or material swatches.
+   Layout allocation and structure controls are deliberately owned separately. */
+:root {
+ --bs94-ink:#18212f; --bs94-secondary:#526071; --bs94-muted:#5f6d7d;
+ --bs94-accent:#315cda; --bs94-accent-hover:#244bc0; --bs94-selected:#ecf1ff;
+ --bs94-bg:#f5f6f8; --bs94-mat:#edeff2; --bs94-surface:#fff;
+ --bs94-control:#7d8998; --bs94-line:#dde1e7; --bs94-hover:#f1f4f8;
+ --bs94-danger:#ad292d; --bs94-danger-bg:#fff1f1; --bs94-success:#146c45; --bs94-warning:#795214;
+ --bs94-disabled:#667284; --bs94-disabled-bg:#eef1f4;
+ --bs94-space-1:4px; --bs94-space-2:8px; --bs94-space-3:12px; --bs94-space-4:16px; --bs94-space-5:24px; --bs94-space-6:32px;
+ --bs94-radius-control:6px; --bs94-radius-card:10px; --bs94-radius-dialog:14px;
+ --bs94-ui:13px; --bs94-ui-line:20px; --bs94-dense:12px; --bs94-dense-line:18px;
+ --bs94-heading:14px; --bs94-heading-line:20px; --bs94-page-title:22px; --bs94-page-line:30px;
+ --bs94-motion-fast:100ms; --bs94-motion-pane:180ms; --bs94-motion-dialog:160ms;
+ --bs94-motion-ease:cubic-bezier(.2,0,0,1);
+ --bs94-shadow:0 2px 6px #18212f14,0 16px 40px #18212f20;
+}
+body[data-v67=true][data-v94-system] {
+ --studio-ink:var(--bs94-ink);--studio-muted:var(--bs94-muted);--studio-line:var(--bs94-line);
+ --studio-blue:var(--bs94-accent);--studio-paper:var(--bs94-surface);--studio-mat:var(--bs94-bg);--studio-inset:var(--bs94-hover);
+ color:var(--bs94-ink);
+ font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+body[data-v94-system] .v67-icon{display:inline-block;flex:none;vertical-align:middle;color:inherit}
+body[data-v94-system] .v67-icon[data-v94-icon-size="16"]{width:16px;height:16px}
+body[data-v94-system] .v67-icon[data-v94-icon-size="20"]{width:20px;height:20px}
+body[data-v94-system] .v67-icon[data-v94-icon-size="24"]{width:24px;height:24px}
+body[data-v94-system] .v67-icon path{stroke-linecap:round;stroke-linejoin:round}
+body[data-v94-system] :is(.topbar,.v88-workbench,.v63-stage-row,.toolbar,.v67-mark-status,.status,.tabbar) {font-variant-numeric:tabular-nums}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.v63-stage-row,.toolbar,.v67-mark-status,.status,.tabbar,.rightpanel,.v67-mark-inspector,.v67-library,dialog) :is(button,summary)[data-v94-control] {
+ font-family:inherit;line-height:var(--bs94-ui-line);font-size:var(--bs94-ui);
+ font-weight:500;border-radius:var(--bs94-radius-control);color:var(--bs94-secondary);
+ transition:background-color var(--bs94-motion-fast) var(--bs94-motion-ease),color var(--bs94-motion-fast) var(--bs94-motion-ease),border-color var(--bs94-motion-fast) var(--bs94-motion-ease),box-shadow var(--bs94-motion-fast) var(--bs94-motion-ease);
+ -webkit-tap-highlight-color:transparent;
+}
+body[data-v67=true][data-v94-system] :is(.v88-workbench,.v63-stage-row,.toolbar,.status,.v67-mark-status,.tabbar) :is(button,summary)[data-v94-control] {font-size:var(--bs94-dense);line-height:var(--bs94-dense-line)}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.tabbar,.status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is([data-v94-control="outline"],[data-v94-control="danger"]) {border:1px solid var(--bs94-control);background:var(--bs94-surface);color:var(--bs94-ink)}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.v67-mark-inspector,.rightpanel,.v67-library,dialog) [data-v94-control="danger"] {color:var(--bs94-danger);border-color:#c98989}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.tabbar,.status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) [data-v94-control="solid"] {color:#fff;background:var(--bs94-accent);border:1px solid var(--bs94-accent);font-weight:600}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.v63-stage-row,.tabbar,.status,.v67-mark-status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) [data-v94-control]:is([aria-pressed=true],[aria-selected=true],.active):not([data-v94-control="solid"]):not(:disabled) {color:var(--bs94-accent);background:var(--bs94-selected);font-weight:600;border-color:#b5c7f1}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.v63-stage-row,.tabbar,.status,.v67-mark-status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) [data-v94-control]:hover:not(:disabled):not([aria-disabled=true]):not([aria-pressed=true]):not([aria-selected=true]):not(.active){background:var(--bs94-hover);color:var(--bs94-ink);border-color:var(--bs94-control)}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.tabbar,.status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) [data-v94-control="solid"]:hover:not(:disabled):not([aria-disabled=true]){background:var(--bs94-accent-hover);border-color:var(--bs94-accent-hover);color:white}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.tabbar,.status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) [data-v94-control="danger"]:hover:not(:disabled){background:var(--bs94-danger-bg);color:var(--bs94-danger);border-color:var(--bs94-danger)}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.v63-stage-row,.tabbar,.status,.v67-mark-status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) [data-v94-control]:active:not(:disabled){transform:none;box-shadow:inset 0 0 0 1px #18212f28}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.v63-stage-row,.tabbar,.status,.v67-mark-status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) [data-v94-control]:is(:disabled,[aria-disabled=true]) {opacity:1;color:var(--bs94-disabled);background:var(--bs94-disabled-bg);border-color:var(--bs94-line);cursor:not-allowed;box-shadow:none}
+body[data-v67=true][data-v94-system] :is(.topbar,.v88-workbench,.toolbar,.v63-stage-row,.tabbar,.status,.v67-mark-status,.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is([data-v94-control],input,select,textarea,a):focus-visible {
+ outline:2px solid var(--bs94-accent);outline-offset:2px;
+}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is(input:not([type=range],[type=color],[type=checkbox],[type=radio],[type=file]),select,textarea) {
+ color:var(--bs94-ink);border:1px solid var(--bs94-control);border-radius:var(--bs94-radius-control);font-size:var(--bs94-ui);line-height:var(--bs94-ui-line);background:var(--bs94-surface);
+}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is(input,textarea,select):is(:disabled,[readonly]) {background-color:var(--bs94-disabled-bg);color:var(--bs94-secondary)}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is(input,textarea)::placeholder{color:var(--bs94-muted);opacity:1}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel,.v67-library,dialog) input[type=number]{font-variant-numeric:tabular-nums}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--bs94-accent)}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is(label,.field>label){font-size:var(--bs94-dense);line-height:var(--bs94-dense-line);color:var(--bs94-secondary)}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is(h3,.v67-section-head>b){font-size:var(--bs94-heading);line-height:var(--bs94-heading-line);font-weight:650;color:var(--bs94-ink)}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel,.v67-library,dialog) :is(.muted,small,.v67-section-head>small,.v68-layout>small,.v67-eyebrow){color:var(--bs94-muted)}
+body[data-v67=true][data-v94-system] .v67-eyebrow {font-size:10px;line-height:14px;letter-spacing:.08em}
+body[data-v67=true][data-v94-system] .v67-version {font-size:11px;line-height:16px;color:var(--bs94-secondary);border-radius:var(--bs94-radius-control)}
+body[data-v67=true][data-v94-system] .v67-brand b {font-size:19px;font-weight:675;letter-spacing:-.45px;color:var(--bs94-ink)}
+body[data-v67=true][data-v94-system] .v67-brand .v67-icon{width:24px;height:24px}
+body[data-v67=true][data-v94-system] .toolbar .tool[data-v94-control] {background:transparent;color:var(--bs94-secondary);border:1px solid transparent}
+body[data-v67=true][data-v94-system] .toolbar .tool[data-v94-control]>.v67-icon{width:20px;height:20px}
+body[data-v67=true][data-v94-system] .toolbar .tool[data-v94-control]>span{font-size:11px;line-height:14px;letter-spacing:0}
+body[data-v67=true][data-v94-system] .v88-workbench .v88-command-track{background:var(--bs94-bg);border-color:var(--bs94-line);border-radius:var(--bs94-radius-control)}
+body[data-v67=true][data-v94-system] .v88-workbench .v88-command-track>[data-v88-group]{border-right-color:var(--bs94-line)}
+body[data-v67=true][data-v94-system] .v88-workbench :is(.v88-shelf-head,.v88-command-track) [data-v94-control]{min-height:32px}
+body[data-v67=true][data-v94-system] .v88-workbench .v88-command-track [data-v94-control]{padding-block:4px;gap:var(--bs94-space-1)}
+body[data-v67=true][data-v94-system] .v88-workbench .v88-shelf-head [data-v94-control]{padding-inline:var(--bs94-space-2)}
+body[data-v67=true][data-v94-system] .v88-workbench .v88-shelf-head [data-v94-control] .v67-icon{width:16px;height:16px}
+body[data-v67=true][data-v94-system] .v88-viewport-controls [data-v94-control]{border-radius:var(--bs94-radius-control);min-width:28px}
+body[data-v67=true][data-v94-system] .v67-library :is(.v67-template,.v67-components button){border-radius:var(--bs94-radius-card)}
+body[data-v67=true][data-v94-system] .v67-library .v67-library-head h2 {font-size:16px;line-height:24px;font-weight:650}
+body[data-v67=true][data-v94-system] .v67-library .v67-layer.active {background:var(--bs94-selected)}
+body[data-v67=true][data-v94-system] .v67-library .v67-layer span {font-size:12px;line-height:18px}
+body[data-v67=true][data-v94-system] :is(dialog.v67-dialog,dialog.v84-box-scope-dialog,dialog[data-v94-dialog]){
+ border-radius:var(--bs94-radius-dialog);border:1px solid var(--bs94-line);box-shadow:var(--bs94-shadow);color:var(--bs94-ink)
+}
+body[data-v67=true][data-v94-system] dialog[data-v94-dialog]>header h2{font-size:var(--bs94-page-title);line-height:var(--bs94-page-line);font-weight:650;letter-spacing:-.2px;color:var(--bs94-ink)}
+body[data-v67=true][data-v94-system] dialog[data-v94-dialog]>header{border-bottom-color:var(--bs94-line)}
+body[data-v67=true][data-v94-system] dialog[data-v94-dialog]>header button[data-v94-control]{min-width:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}
+body[data-v67=true][data-v94-system] dialog[data-v94-dialog] [data-v94-control]:not([data-v94-control="icon"]){min-height:36px}
+body[data-v67=true][data-v94-system] dialog[data-v94-dialog][open]{animation:bs94-dialog-in var(--bs94-motion-dialog) var(--bs94-motion-ease) both}
+body[data-v67=true][data-v94-system] dialog[data-v94-dialog]::backdrop{background:rgba(24,33,47,.38)}
+@keyframes bs94-dialog-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+/* Real status text decides the indicator; no invented percent or progress.
+   Busy-only animation does not take space from a control or canvas. */
+[data-v94-status-kind]{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[data-v94-status-kind="busy"]:not(:empty){color:var(--bs94-secondary)}
+[data-v94-status-kind="busy"]:not(:empty)::before{content:"";display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:6px;border:1.75px solid #b9c4d7;border-top-color:var(--bs94-accent);border-radius:50%;animation:bs94-spin 800ms linear infinite}
+[data-v94-status-kind="error"]{color:var(--bs94-danger)!important}
+[data-v94-status-kind="success"]{color:var(--bs94-success)}
+@keyframes bs94-spin{to{transform:rotate(360deg)}}
+/* Contextual action shortcut strip: existing actions only, no fake features,
+   geometry or editor-state mutations. Content remains in the original panels. */
+.v94-context{display:grid;gap:var(--bs94-space-2);padding:var(--bs94-space-3);border-bottom:1px solid var(--bs94-line);background:#f7f9fc;color:var(--bs94-ink);min-width:0;margin:0;flex:none}
+.v94-context-head{display:flex;align-items:center;gap:var(--bs94-space-2);min-width:0}
+.v94-context-head>div{min-width:0;display:grid;gap:1px;flex:1}
+.v94-context-head strong{font-size:var(--bs94-heading);line-height:var(--bs94-heading-line);font-weight:650;color:var(--bs94-ink)}
+.v94-context-head small{font-size:var(--bs94-dense);line-height:var(--bs94-dense-line);color:var(--bs94-muted);overflow-wrap:anywhere}
+.v94-context-head>.v67-icon{color:var(--bs94-accent)}
+.v94-context-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--bs94-space-2);min-width:0}
+.v94-context-actions>button{display:flex;align-items:center;justify-content:center;text-align:center;gap:var(--bs94-space-1);padding:6px 4px;min-width:0;min-height:36px;white-space:normal;overflow-wrap:anywhere}
+body[data-v94-system] .v94-context-actions>button[data-v94-control]{font-size:var(--bs94-dense);line-height:var(--bs94-dense-line)}
+.v94-context-actions>button:only-child{grid-column:1/-1}
+.v94-context[data-v94-locked=true] .v94-context-head>.v67-icon{color:var(--bs94-muted)}
+.v94-context[data-v94-locked=true]{background:var(--bs94-bg)}
+@media(max-width:760px){
+ body[data-v67=true][data-v94-system] dialog[data-v94-dialog]>header h2{font-size:20px;line-height:28px}
+ body[data-v67=true][data-v94-system] dialog[data-v94-dialog] [data-v94-control]:not([data-v94-compact]){min-height:44px}
+ body[data-v67=true][data-v94-system] .v88-workbench .v88-command-track [data-v94-control]{min-height:44px}
+ body[data-v67=true][data-v94-system] .v94-context-actions>button[data-v94-control]{min-height:44px}
+ body[data-v67=true][data-v94-system] .v88-workbench .v88-command-track [data-v94-control="icon"]{min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-v67=true][data-v94-system] :is([data-v94-control],dialog[data-v94-dialog],dialog[data-v94-dialog]::backdrop){transition:none!important;animation:none!important;transform:none}
+ [data-v94-status-kind="busy"]:not(:empty)::before{animation:none;border-color:var(--bs94-accent)}
+}
+
+/* Distinguish surface cards from compact form controls. Cards have their own
+   visible contents, not a misleading dense grid of dark button outlines. */
+body[data-v67=true][data-v94-system] :is(.v67-library,.rightpanel,.v67-mark-inspector) [data-v94-control="card"]{
+ border:1px solid var(--bs94-line);border-radius:var(--bs94-radius-card);background:var(--bs94-surface);color:var(--bs94-ink);font-weight:500
+}
+body[data-v67=true][data-v94-system] :is(.v67-library,.rightpanel,.v67-mark-inspector) [data-v94-control="card"]:hover:not(:disabled){
+ border-color:var(--bs94-accent);background:var(--bs94-selected);color:var(--bs94-accent)
+}
+body[data-v67=true][data-v94-system] :is(.topbar,.v67-mark-inspector,.rightpanel,.v67-library,dialog) button[data-v94-control="solid"]:not(:disabled):not([aria-disabled=true]){
+ color:white!important;background-color:var(--bs94-accent);border-color:var(--bs94-accent)
+}
+body[data-v67=true][data-v94-system] :is(.topbar,.v67-mark-inspector,.rightpanel,.v67-library,dialog) button[data-v94-control="solid"]:hover:not(:disabled):not([aria-disabled=true]){
+ color:white!important;background-color:var(--bs94-accent-hover);border-color:var(--bs94-accent-hover)
+}
+body[data-v67=true][data-v94-system] .v67-mark-inspector [data-mark-properties] fieldset{gap:var(--bs94-space-3)}
+body[data-v67=true][data-v94-system] .v67-mark-inspector [data-mark-properties] .v67-section-head{margin-bottom:0;gap:var(--bs94-space-1)}
+body[data-v67=true][data-v94-system] .v67-mark-inspector [data-mark-properties] .v67-fields{gap:var(--bs94-space-3)}
+body[data-v67=true][data-v94-system] :is(.v67-mark-inspector,.rightpanel) button.v76-typeset-button[data-v94-control]{margin:0;min-height:36px}
+body[data-v67=true][data-v94-system] .v94-context{margin-bottom:var(--bs94-space-3);border:1px solid var(--bs94-line);border-radius:var(--bs94-radius-card)}
+
+body[data-v67=true][data-v94-system] .v67-carton-library .v61-view-switch button[data-v94-control]{font-size:12px;line-height:18px;white-space:nowrap;min-width:0;padding-inline:4px}
+
+/* Old Dense mark shelf used 17px. The shared optical scale remains discrete. */
+body[data-v67=true][data-v94-system] .v88-mark-shelf .v88-command-track button .v67-icon{width:16px;height:16px}
+.v94-context[hidden],.v94-context [hidden]{display:none!important}
+
+/* Public release notes open in a separate tab so the draft remains intact. */
+body[data-v67=true] a.v112-release-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 10px;border-radius:8px;color:#315cda;text-decoration:none;font-size:14px;font-weight:600;box-sizing:border-box}
+body[data-v67=true] a.v112-release-link:hover{background:#f0f4ff}
+body[data-v67=true] a.v112-release-link:focus-visible{outline:2px solid #315cda;outline-offset:2px}
+
+body[data-v67=true] [data-v94-resource-items] a.v112-release-link{background:#f5f6f8;font-size:12px}

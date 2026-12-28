@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoxStudio · 更新日志</title><meta name="theme-color" content="#f5f6f8">
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#18212f;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #dde1e7}nav{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px}nav strong{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:-.02em}nav svg{width:29px;height:29px;color:#315cda}a{color:#315cda;text-decoration:none;font-weight:600}a:focus-visible{outline:2px solid #315cda;outline-offset:3px;border-radius:6px}nav div{display:flex;gap:5px;flex-wrap:wrap}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px}nav a:hover{background:#f0f4ff}main{max-width:1040px;margin:auto;padding:44px 24px 64px}.hero{display:grid;gap:13px;margin-bottom:26px}.eyebrow{font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:#526071;font-weight:700}h1{font-size:clamp(32px,5.5vw,48px);letter-spacing:-.045em;line-height:1.12;margin:0}p{font-size:15px;line-height:1.75;margin:0;color:#526071}.badge{display:inline-flex;align-items:center;gap:6px;color:#2d4fbf;background:#edf2ff;border:1px solid #dbe4ff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;width:fit-content}.card{background:white;border:1px solid #dde1e7;border-radius:16px;padding:25px;margin:16px 0;box-shadow:0 6px 18px #18212f06}.card header{border:0;background:transparent;display:flex;align-items:flex-start;gap:15px;justify-content:space-between;flex-wrap:wrap}.card h2{font-size:23px;margin:0;letter-spacing:-.025em}.card h3{font-size:16px;margin:0 0 7px}.card time{font-variant-numeric:tabular-nums;color:#526071;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}.grid section{padding:18px;border:1px solid #e3e6ec;border-radius:12px;background:#fafbfc}.card ul{margin:12px 0 0;padding-left:21px;line-height:1.8;color:#526071;font-size:15px}.card .note{margin-top:16px;border-top:1px solid #dde1e7;padding-top:14px;font-size:14px}.stamp{font-size:12px;line-height:1.6;overflow-wrap:anywhere;color:#526071}footer{max-width:1040px;margin:auto;padding:0 24px 30px;color:#526071;font-size:13px}.repo{display:inline-flex;align-items:center;min-height:44px}@media(max-width:600px){nav{padding:8px 15px}nav strong{font-size:17px}nav a{font-size:13px;padding:0 7px}main{padding:30px 14px 38px}.card{padding:18px}.grid{grid-template-columns:1fr}.card h2{font-size:21px}.grid section{padding:14px}footer{padding:0 14px 24px}}
+</style>
+</head>
+<body><header><nav aria-label="BoxStudio"><strong><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M16 3 29 10.5v12L16 30 3 22.5v-12L16 3Z M3 10.5 16 18 29 10.5 M16 18v12 M9.5 6.75 22.5 14.25"/></svg>BoxStudio</strong><div><a href="/box">纸盒设计</a><a href="/marks">唛头设计</a></div></nav></header>
+<main><div class="hero"><span class="eyebrow">Product updates / 产品更新</span><h1>每一次升级，<br>都让包装设计更顺手。</h1><p>纸盒、刀版、印前与唛头的版本记录。无需登录，核心设计在浏览器本地完成。</p><span class="badge" id="build-label">V1.12.0 · 版本记录</span><p class="stamp" id="build-identity" role="status">正在核对当前站点构建信息…</p></div>
+<article class="card"><header><h2>V1.12.0 · R1–R31 累计升级</h2><time datetime="2026-12-28">2026-12-28</time></header><p>自公开 V0.81.1 基础累计改进，重点覆盖包装结构、专业图文编辑、局部操作与数字生产交付。</p>
+<div class="grid">
+<section><h3>本轮 · 预糊底片原理台</h3><p>两个对角胶翼的理想联动，开筒角、底片运动和闭合覆盖可视化。只读研究，不作为自动锁底生产刀版。</p></section>
+<section><h3>本轮 · 盒面二维码</h3><p>在已验证矩形盒面上直接创建与编辑固定内容二维码，查看真实模块、静区与毫米定位，冲突时阻止提交。</p></section>
+<section><h3>本轮 · 带图像改尺</h3><p>限定不透明基线 JPEG，锚定位置而不拉伸图框；保留原始文件与适配方式，越界或不明格式时拒绝。</p></section>
+<section><h3>结构与同尺寸选型</h3><p>39 个既有默认盒型、可选八面倒角纸套、低前斜边展示托盘；同尺寸并排比较实际刀版与整张纸适配。未经验证的旧自动锁底不开放生产。</p></section>
+<section><h3>设计与精密排版</h3><p>带图文改尺、九点位置锚定、自定义刀版、固定中心旋转、毫米微移、吸附、组对齐、跨盒面对象及文档共享色板。</p></section>
+<section><h3>材质与立体审样</h3><p>自定义纸材预设、双面纸材、分面渲染、摄影棚、四向审样图、背景焦点与缩放、部分原生纸面涂层。</p></section>
+<section><h3>唛头与资源</h3><p>75 款原创运输标识、8 款独立作业图章、可搜索和收藏，支持个人素材本地导入、双面唛头、变量、布局与批量数据。</p></section>
+<section><h3>生产文件</h3><p>原生 SVG、PDF、DXF、PDF 兼容 AI 与 GLB，支持印前检查、有限范围 ICC CMYK、专色、出血和可校验生产交付包。</p></section>
+<section><h3>项目与界面</h3><p>208 款可选设计模板、文字预设、命令搜索、对象导航、历史版本、项目 ZIP、移动端控件与独立唛头工作台。</p></section>
+</div><p class="note">专业边界：范围按结构、文件与对象类型分别校验；电子文件检查不等于印刷等级、纸厚承重、工厂设备确认或全部竞品功能覆盖。升级前建议备份项目和个人资源。</p></article>
+<article class="card"><header><h2>V0.81.1 · 公开基线</h2><time datetime="2026-10-18">2026-10-18</time></header><ul><li>完整项目 ZIP 与商业字段兼容性修正。</li><li>纸盒和独立正侧唛本地编辑与恢复。</li></ul></article>
+<article class="card"><header><h2>V0.80 / V0.79 · 历史版本</h2></header><ul><li>参数化结构、纸材和折叠装配、真实字体与富文本。</li><li>包装插画、工艺预览和独立 3D 校样。</li></ul></article>
+<a class="repo" href="https://github.com/guodongbuding66-spec/BoxStudio" target="_blank" rel="noopener">在 GitHub 查看源代码与详细日志 ↗</a></main><footer>BoxStudio · 免费纸盒设计与独立唛头编辑工作台</footer>
+<script type="module">
+const label=document.querySelector('#build-label'), detail=document.querySelector('#build-identity');
+try{const r=await fetch('/release.json',{cache:'no-store'});if(!r.ok)throw Error();const v=await r.json();if(!/^\d+\.\d+\.\d+$/.test(v.version))throw Error();if(Number.isInteger(v.candidateRound)){label.textContent='V'+v.version+' · R'+v.candidateRound+' 本地候选';detail.textContent='本地候选，不表示 GitHub 或线上网站已更新。';}else if(/^[a-f0-9]{40}$/.test(v.commit)){label.textContent='V'+v.version+' · 构建版本';detail.textContent='当前构建提交：'+v.commit;}else{label.textContent='V'+v.version+' · 构建版本';detail.textContent='当前构建未记录 Git 提交。';}}catch{detail.textContent='无法读取当前构建身份；以上为版本说明，不代表已经部署。';}
+</script></body></html>

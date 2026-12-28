@@ -1,0 +1,30 @@
+// Unit test for the handoff contract only. Actual image/vector rendering is
+// tested in the separate browser-driven PDF tests, not by these stub bytes.
+import assert from 'node:assert/strict';
+import {defaultState} from '../src/model.js';
+import {openNetProject} from '../src/dielineBenchV82.js';
+import {prepareHandoffV86,buildHandoffV86,verifyHandoffV86} from '../src/productionHandoffV86.js';
+import {readPackageZipV81,packageShaV81} from '../src/projectPackageV81.js';
+import {zipStoredV74} from '../src/zipStoredV74.js';
+const enc=new TextEncoder(),dec=new TextDecoder(),checks=[];
+const check=(x,m)=>{assert.ok(x,m);checks.push(m);console.log('CHECK',m);};
+let s=openNetProject(defaultState,{width:70,height:55,faces:[{parent:'base',side:'right',depth:30}]});
+s.elements.push({id:'v87-handoff-pol',type:'production-polygon',group:'artwork',panelId:'base',points:[[5,5],[45,5],[40,30],[5,30]],fillColor:'#9846ae'});
+let seen=null;
+const mock={artworkPdfFromSvgV87:async args=>{seen=args;return{bytes:enc.encode('%PDF-1.7\n% unit adapter stub; not a renderable PDF'),report:{mode:'UNIT_ADAPTER_TEST_ONLY',sourceSha256:await packageShaV81(enc.encode(args.svg))}}}};
+const p=await prepareHandoffV86(s,{mode:'design',includeArtworkPdf:true},{artworkPdf:mock});
+check(p.ok&&seen.svg===p.artwork&&seen.report===p.artworkReport,'Selected PDF uses exactly the prepared artwork SVG and its report');
+check(!p.checks.some(x=>x.code==='ARTWORK_PDF_NOT_INCLUDED')&&p.checks.some(x=>x.code==='ARTWORK_PDF_COLOR_REVIEW'),'Selected PDF keeps color and certification warning without claiming only structure PDF');
+const z=await buildHandoffV86(p,{acceptWarnings:true});const files=readPackageZipV81(z.bytes),v=await verifyHandoffV86(z.bytes,{expectedManifestSha256:z.manifestSha256});
+check(v.manifest.includesArtworkPdf&&files.has('artwork/print.pdf')&&files.has('structure/dieline.pdf'),'Independent ink PDF and structural PDF roles, separately hashed');
+check(JSON.parse(dec.decode(files.get('review/report.json'))).outputArtworkPdfV87.sourceSvgSha256===await packageShaV81(files.get('artwork/print.svg')),'PDF adapter report embedded with same SVG identity');
+const repack=m=>zipStoredV74([...m].map(([name,bytes])=>({name,bytes})));
+const bad=new Map(files),corrupted=new Uint8Array(files.get('artwork/print.pdf'));corrupted[5]^=1;bad.set('artwork/print.pdf',corrupted);await assert.rejects(verifyHandoffV86(repack(bad)),/SHA-256/);check(true,'Tampering with optional PDF independently detected');
+const mismatch=new Map(files),manifest=JSON.parse(dec.decode(mismatch.get('manifest.json')));manifest.includesArtworkPdf=false;const m=enc.encode(JSON.stringify(manifest));mismatch.set('manifest.json',m);mismatch.set('manifest.sha256',enc.encode(await packageShaV81(m)+'  manifest.json\n'));
+await assert.rejects(verifyHandoffV86(repack(mismatch)),/图文 PDF/);check(true,'PDF declaration mismatch rejected even with a newly computed manifest hash');
+const failed=await prepareHandoffV86(s,{mode:'design',includeArtworkPdf:true},{artworkPdf:{artworkPdfFromSvgV87:async()=>{throw Error('Unsupported test feature')}}});check(!failed.ok&&failed.errors.some(x=>x.code==='ARTWORK_PDF_BLOCKED')&&failed.artwork!==null,'Requested PDF blocks rather than silently substituting SVG only');
+await assert.rejects(buildHandoffV86(failed,{acceptWarnings:true}),/阻断/);
+const pdfx=structuredClone(s);pdfx.exportOptions.pdfxMode='candidate';const excluded=await prepareHandoffV86(pdfx,{mode:'design',includeArtworkPdf:true},{artworkPdf:mock});check(!excluded.ok&&excluded.errors.some(x=>x.code==='ARTWORK_PDFX_NOT_SUPPORTED'),'Explicit PDF/X requirement is blocked rather than misrepresented');
+const structure=await prepareHandoffV86(s,{mode:'structure',includeArtworkPdf:true},{artworkPdf:mock});check(structure.ok&&!structure.options.includeArtworkPdf&&!structure.artworkPdf,'Structure-only explicitly excludes artwork PDF');
+const legacy=await prepareHandoffV86(s,{mode:'design'},{artworkPdf:mock});check(legacy.ok&&!legacy.artworkPdf&&legacy.checks.some(x=>x.code==='ARTWORK_PDF_NOT_INCLUDED'),'SVG-only remains a deliberate supported alternative');
+console.log('PASS handoff PDF integration contract',checks.length);

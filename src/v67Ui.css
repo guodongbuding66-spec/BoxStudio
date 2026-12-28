@@ -72,3 +72,35 @@ body[data-v69-focus=true] .workspace>.main{grid-column:1!important;grid-row:1!im
 .v69-resize-handle[data-mark-resize=nw],.v69-resize-handle[data-mark-resize=se]{cursor:nwse-resize}
 .v69-resize-handle[data-mark-resize=ne],.v69-resize-handle[data-mark-resize=sw]{cursor:nesw-resize}
 @media(max-width:760px){body[data-v69-focus=true] .workspace>.main,body[data-v69-focus=true] .v67-mark-main{height:calc(100dvh - 112px);min-height:480px}.v67-mark-status .v69-focus-button{min-width:32px;min-height:32px}}
+
+/* V0.83 standalone mark navigation and reference-line workspace.
+   This is intentionally isolated from the carton layout and production SVG. */
+.v67-mark-workspace .v83-view-tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:5px 12px;background:#fff;border-bottom:1px solid var(--studio-line);flex:none;min-height:39px}
+.v67-mark-workspace .v83-view-tools button{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:transparent;border-radius:6px;color:#566579;font-family:inherit;font-size:11px;font-weight:500;line-height:1.2;min-height:30px;padding:5px 7px;white-space:nowrap;cursor:pointer}
+.v67-mark-workspace .v83-view-tools button:hover,.v67-mark-workspace .v83-view-tools button[aria-pressed=true]{background:#edf2ff;border-color:#d0dcff;color:#315cda}
+.v67-mark-workspace .v83-view-tools button:focus-visible,.v67-mark-workspace .v67-canvas-toolbar button:focus-visible{outline:2px solid #315cda;outline-offset:1px}
+.v67-mark-workspace .v83-view-tools .v67-icon{width:16px;height:16px}
+.v67-mark-workspace .v67-canvas-toolbar button:disabled{opacity:.42;cursor:not-allowed}
+.v67-mark-workspace .v83-stage-frame{flex:1;display:flex;min-width:0;min-height:200px;position:relative;overflow:hidden}
+.v67-mark-workspace .v83-stage-frame .v67-mark-stage{display:flex;align-items:flex-start;justify-content:flex-start;flex:1;min-height:0;min-width:0}
+.v67-mark-workspace .v83-stage-frame .v67-mark-board{flex:0 0 auto;margin:auto}
+.v67-mark-workspace [data-mark-ruler]{display:none;position:absolute;background:#f7f8fb;color:#657084;stroke:#768196;stroke-width:.6;fill:none;font-size:9px;z-index:4;touch-action:none;cursor:crosshair;user-select:none}
+.v67-mark-workspace [data-mark-stage-frame][data-rulers=true] [data-mark-ruler]{display:block}
+.v67-mark-workspace [data-mark-ruler=x]{top:0;left:24px;width:calc(100% - 24px);height:24px;border-bottom:1px solid #ccd3e0}
+.v67-mark-workspace [data-mark-ruler=y]{top:24px;left:0;width:24px;height:calc(100% - 24px);border-right:1px solid #ccd3e0}
+.v67-mark-workspace [data-mark-ruler] text{fill:currentColor;stroke:none;font-variant-numeric:tabular-nums}
+.v67-mark-workspace [data-mark-stage-frame][data-rulers=true]::before{content:"mm";position:absolute;z-index:5;top:0;left:0;width:24px;height:24px;border-right:1px solid #ccd3e0;border-bottom:1px solid #ccd3e0;background:#eef1f6;display:grid;place-items:center;font-size:8px;font-weight:600;color:#596579;pointer-events:none}
+.v67-mark-workspace .v83-reference-line{stroke:#00a3b8;stroke-width:1.35;stroke-dasharray:6 3;pointer-events:none}
+.v67-mark-workspace .v83-reference-hit{stroke:transparent;stroke-width:8;pointer-events:stroke;cursor:move}
+.v67-mark-workspace .v83-reference-hit:hover{stroke:#00a3b81a}
+.v67-mark-workspace .v83-key-frame{fill:none;stroke:#873bbd;stroke-width:1.3;stroke-dasharray:0;vector-effect:non-scaling-stroke}
+.v67-mark-workspace [data-mark-stage][data-view-tool=pan],.v67-mark-workspace [data-mark-stage][data-view-tool=pan] *{cursor:grab!important;touch-action:none}
+.v67-mark-workspace [data-mark-stage].is-panning,.v67-mark-workspace [data-mark-stage].is-panning *{cursor:grabbing!important;touch-action:none}
+.v67-mark-workspace [data-mark-gesture]{font-variant-numeric:tabular-nums;color:#315cda;font-size:10px;font-weight:600;white-space:nowrap}
+.v67-dialog .v83-shortcuts{display:grid;grid-template-columns:minmax(112px,1fr) minmax(120px,1.5fr);gap:10px 14px;align-items:start;font-size:12px;line-height:1.55}
+.v67-dialog .v83-shortcuts dt,.v67-dialog .v83-shortcuts dd{margin:0}
+.v67-dialog .v83-shortcuts kbd{display:inline-block;font-size:11px;color:#3f4b5d;background:#f2f4f7;border:1px solid #dce1e9;border-radius:4px;padding:3px 6px;white-space:normal}
+.v67-dialog .v83-guide-form,.v67-dialog .v83-guide-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:10px 0}
+.v67-dialog .v83-guide-row{grid-template-columns:minmax(0,1fr) auto auto;border-top:1px solid #e4e7ed;padding:8px 0}
+.v67-dialog .v83-guide-row input,.v67-dialog .v83-guide-form input,.v67-dialog .v83-guide-form select{min-width:0;width:100%;box-sizing:border-box}
+@media(max-width:760px){.v67-mark-workspace .v83-view-tools{padding:4px 8px;gap:2px}.v67-mark-workspace .v83-view-tools button{min-height:30px;padding:4px 6px;font-size:10px}.v67-mark-workspace .v83-stage-frame{min-height:168px}.v67-mark-workspace [data-mark-gesture]:empty{display:none}.v67-mark-workspace .v67-mark-main{min-height:520px}}

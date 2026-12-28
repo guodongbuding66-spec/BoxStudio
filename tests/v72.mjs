@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {HANDLING_SYMBOLS_V72,handlingParamsV72,handlingPathsV72,handlingSvgV72,handlingPdfV72} from '../src/handlingSymbolsV72.js';
+import {LEGACY_HANDLING_SYMBOLS_V72 as HANDLING_SYMBOLS_V72,handlingParamsV72,handlingPathsV72,handlingSvgV72,handlingPdfV72} from '../src/handlingSymbolsV72.js';
 import {CODE_TYPES_V72,generatedCodeLayoutV72,generatedCodeFileSvgV72,insertGeneratedCodeV72} from '../src/codeGeneratorV72.js';
 import {createMarkDocumentV67,patchStandaloneElementV67,parseMarkDocumentV67,buildMarkSvgV67,buildMarkPdfV67,markPreflightV67,insertStandaloneMarkV67} from '../src/standaloneMarksV67.js';
 import {sceneAnimationFrameV72} from '../src/sceneAnimationV72.js';

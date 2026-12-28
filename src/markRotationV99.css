@@ -1,0 +1,27 @@
+/* Native standalone rotation handles are UI-only and never printed. */
+body[data-v67=true] .v67-mark-workspace .v99-rotate-handle{cursor:grab;touch-action:none;outline:none}
+body[data-v67=true] .v67-mark-workspace .v99-rotate-handle:active,body[data-v67=true] .v67-mark-workspace [data-mark-stage].is-rotating{cursor:grabbing}
+.v99-rotate-handle:hover .v99-rotate-visible,.v99-rotate-handle:focus-visible .v99-rotate-visible{fill:#ecf1ff;stroke:#1f43ae;stroke-width:2.5}
+body[data-v67=true] .v67-mark-workspace [data-mark-stage].is-rotating .v99-rotate-handle{cursor:grabbing}
+.v99-mark-transform{display:grid;gap:8px;min-width:0;padding:10px;background:#f5f7fb;border:1px solid #dce3ef;border-radius:8px}
+.v99-angle-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;min-width:0}
+.v99-angle-head label{min-width:0}
+.v99-angle-head input{min-width:0;width:100%}
+.v99-center-chip{display:flex;align-items:center;justify-content:center;color:#315cda;background:#e9efff;border:1px solid #c3d1f3;border-radius:6px;min-height:34px;white-space:nowrap;font:600 11px/16px system-ui,sans-serif;padding:0 6px}
+.v99-angle-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.v99-angle-buttons button{min-height:36px;min-width:0;padding:5px 4px;font-size:12px;white-space:nowrap}
+.v99-occupied-frame{display:grid;gap:5px;min-width:0;padding:7px 8px;background:#fff;border:1px solid #dde1e7;border-radius:6px}
+.v99-occupied-frame b{font:600 12px/18px system-ui,sans-serif;color:#18212f}
+.v99-occupied-frame dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 6px;margin:0;padding:0}
+.v99-occupied-frame dl div{display:flex;gap:4px;justify-content:space-between;min-width:0;align-items:baseline;color:#526071}
+.v99-occupied-frame dt{font:500 11px/16px system-ui,sans-serif}
+.v99-occupied-frame dd{font:600 12px/16px system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:#18212f}
+.v99-occupied-frame small,.v99-transform-note{font:400 11px/17px system-ui,sans-serif;color:#526071;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .v99-angle-buttons button,.v99-angle-head input,.v99-center-chip{min-height:44px}
+}
+@media(max-width:760px){
+ body[data-v67=true] .v67-mark-inspector [data-v99-angle-input],
+ body[data-v67=true] .v67-mark-inspector [data-v99-angle-button]{min-height:44px!important;height:auto}
+ body[data-v67=true] .v67-mark-workspace [data-mark-gesture]{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

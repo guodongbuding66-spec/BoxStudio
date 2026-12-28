@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {prepareZXingModule,readBarcodes,ZXING_WASM_VERSION} from 'zxing-wasm/reader';
+const dir='artifacts/v87-artwork-pdf',binary=await readFile('node_modules/zxing-wasm/dist/reader/zxing_reader.wasm');
+await prepareZXingModule({overrides:{wasmBinary:binary},fireImmediately:true});
+const result=await readBarcodes(await readFile(dir+'/barcode-render.png'),{tryHarder:true,tryRotate:true,maxNumberOfSymbols:4,textMode:'Plain'});
+const decoded=result.filter(r=>r.isValid).map(r=>({text:r.text,format:r.format}));
+assert.ok(decoded.some(r=>r.text==='ABC123'&&r.format==='Code39'));assert.ok(decoded.some(r=>r.text==='BOX123'&&r.format==='QRCode'));
+await writeFile(dir+'/barcode-decode.json',JSON.stringify({status:'PASS',decoder:'ZXing WASM '+ZXING_WASM_VERSION,actualPdfRenderDpi:254,decoded,isoGrade:null},null,2));
+console.log('PASS actual PDF render barcode decode, not regenerated code or ISO grade',decoded);

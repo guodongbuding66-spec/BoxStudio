@@ -1,0 +1,16 @@
+.v88-imposed-cmyk{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;display:grid;gap:8px;padding:12px;border:1px solid #cdd8e7;border-radius:9px;background:#fff;color:#203047;margin-top:3px}
+.v88-imposed-cmyk .v88-cmyk-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v88-imposed-cmyk .v88-cmyk-head small{font-size:10px;letter-spacing:.08em;color:#5d6d84;font-weight:650}.v88-imposed-cmyk h4{font-size:14px;margin:3px 0 0}
+.v88-imposed-cmyk .v88-cmyk-head>span{font-size:11px;color:#245e48;background:#e9f7ef;border:1px solid #cce4d7;border-radius:5px;padding:4px 7px;white-space:nowrap}
+.v88-imposed-cmyk p,.v88-imposed-cmyk small{margin:0;color:#58697f;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.v88-imposed-cmyk label{display:grid;gap:4px;font-size:12px;font-weight:600;min-width:0}.v88-imposed-cmyk input[type=file],.v88-imposed-cmyk select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;min-height:34px;padding:6px;border:1px solid #bccbdd;border-radius:6px;background:#fff;color:#24364b;font:inherit;overflow:hidden}
+.v88-imposed-cmyk .v88-cmyk-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,auto);gap:8px;align-items:end}
+.v88-imposed-cmyk .v88-bpc{display:flex;gap:5px;align-items:center;min-height:34px}
+.v88-imposed-cmyk [data-v88-profile-status]{padding:7px;background:#eff4fb;border-radius:5px;color:#365273}
+.v88-imposed-cmyk [data-v88-profile-status][data-tone=error]{background:#fff1f0;color:#96352e}
+.v88-imposed-cmyk .v88-cmyk-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.v88-imposed-cmyk .v88-cmyk-actions [data-v88-ink-pdf]{grid-column:1/-1}
+.v88-imposed-cmyk button{min-height:36px;font-size:12px}
+@media(max-width:760px){.v88-imposed-cmyk{padding:9px}.v88-imposed-cmyk button{min-height:40px}.v88-imposed-cmyk input[type=file],.v88-imposed-cmyk select{min-height:40px}}
+
+.v88-imposed-cmyk .v89-k-only{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:7px;padding:8px;border:1px solid #d4deed;border-radius:6px;background:#f7faff}.v88-imposed-cmyk .v89-k-only input{margin-top:3px}.v88-imposed-cmyk .v89-k-only small{display:block;margin-top:3px;font-weight:400;line-height:1.5}

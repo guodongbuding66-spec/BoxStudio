@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {createReadStream} from 'node:fs';
+import {mkdir,writeFile,mkdtemp} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';import {tmpdir} from 'node:os';
+import puppeteer from 'puppeteer-core';
+import {nativeDownloadsV74} from './native-download-v74.mjs';
+const root=resolve('.'),server=createServer((req,res)=>{const p=new URL(req.url,'http://local').pathname,file=resolve(root,'.'+(p==='/'||p==='/box'||p==='/marks'?'/index.html':p));if(!file.startsWith(root+'/'))return res.writeHead(403).end();res.setHeader('Content-Type',({'.mjs':'text/javascript','.wasm':'application/wasm','.js':'text/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml'}[extname(file)]||'application/octet-stream'));const stream=createReadStream(file);stream.on('error',()=>res.writeHead(404).end());stream.pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const art='artifacts/v85-contour-nesting';await mkdir(art,{recursive:true});const browser=await puppeteer.launch({executablePath:process.argv[2]||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const context=await browser.createBrowserContext(),page=await context.newPage(),downloads=await mkdtemp(resolve(tmpdir(),'boxstudio-contour-')),native=await nativeDownloadsV74(browser,context,downloads),errors=[];
+page.on('pageerror',e=>errors.push(e.message));const click=s=>page.locator(s).setTimeout(30000).click(),fill=(s,v)=>page.locator(s).fill(v);let checks=0;const check=(v,m)=>{assert.ok(v,m);checks++;},eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++;};const selector=k=>'[data-v84-input="'+k+'"]';
+try{
+ await page.setViewport({width:1440,height:1000});await page.goto('http://127.0.0.1:'+server.address().port+'/box');await page.waitForFunction(()=>window.BoxStudioV77);
+ // Use the ordinary designer to create a REAL L-shaped contour; no fixture injected into storage.
+ await click('[data-v77-workbench]');await click('dialog [data-compose]');await fill('[data-base-width]','30');await fill('[data-base-height]','30');await fill('[data-depth]','70');await page.select('[data-side]','right');await click('[data-add]');
+ await page.select('[data-parent]','base');await page.select('[data-side]','bottom');await click('[data-add]');check((await page.$eval('[data-net-info]',e=>e.textContent)).includes('110 × 110 mm'),'actual designer created concave net');
+ await click('[data-create]');await page.waitForFunction(()=>window.BoxStudioEditor.getState().structure.template==='imported');
+ const prior=await page.evaluate(()=>({state:window.BoxStudioEditor.getState(),history:window.BoxStudioEditor.getHistory().index,local:localStorage.getItem('boxstudio-mvp-v32')}));
+ await click('[data-v77-workbench]');await click('dialog [data-download]');await click('dialog [data-v84-imposition]');await page.waitForSelector('[data-v85-method]');
+ eq(await page.$eval('[data-v84-net]',e=>e.textContent),'100 × 100 mm');check(await page.$eval('[data-v85-availability]',e=>e.textContent.includes('凹轮廓')&&e.textContent.includes('5,100 mm²')),'detect real source area and concavity');
+ for(const [k,v] of Object.entries({width:'160',height:'160',margin:'5',gripper:'3',bleed:'1',gap:'2',quantity:'1000'}))await fill(selector(k),v);
+ await page.waitForFunction(()=>document.querySelector('[data-v84-count]')?.textContent==='1');eq(await page.$eval('[data-v84-preview] svg',e=>e.querySelectorAll('use').length),1);
+ await page.screenshot({path:art+'/01-rectangular-1up.png'});
+ await page.select('[data-v85-method]','contour');await page.waitForFunction(()=>document.querySelector('[data-v84-count]')?.textContent==='2');
+ eq(await page.$eval('[data-v84-preview] svg',e=>e.querySelectorAll('polygon.imposition-contour').length),2,'real contour preview, no overlapping rectangle illusion');eq(await page.$eval('[data-v84-preview] svg',e=>e.querySelectorAll('use').length),2);
+ check(await page.$eval('[data-v85-gain]',e=>e.textContent.includes('2 联（+1）')),'actual gain shown');
+ check(await page.$eval('[data-v84-detail]',e=>e.textContent.includes('4.244 mm')&&e.textContent.includes('4.24 mm')),'verified physical distance displayed');
+ check(await page.$eval('[data-v84-metrics]',e=>e.textContent.includes('39.8%')&&e.textContent.includes('500')&&e.textContent.includes('12.8 m²')),'real outline ratio, halved paper count and area');
+ const copies=await page.$eval('[data-v84-preview] svg',n=>[...n.querySelectorAll('use')].map(p=>p.getAttribute('transform')));check(copies.every(x=>x.startsWith('matrix(1 0 0 1')),'source grain angle locked at 0°');
+ await page.screenshot({path:art+'/02-contour-2up.png'});
+ const svg=await native.capture('boxstudio-imposed-2up.svg',()=>click('[data-v84-export=svg]')),pdf=await native.capture('boxstudio-imposed-2up.pdf',()=>click('[data-v84-export=pdf]')),dxf=await native.capture('boxstudio-imposed-2up.dxf',()=>click('[data-v84-export=dxf]')),report=await native.capture('boxstudio-imposed-2up.json',()=>click('[data-v84-export=json]'));
+ eq((svg.toString().match(/<path /g)||[]).length,20);check(svg.toString().includes('width="160.000mm" height="160.000mm"')&&!/<polygon|<rect|<text|imposition-contour/.test(svg.toString()),'actual clean SVG exactly 160×160mm');
+ eq((pdf.toString().match(/ SCN /g)||[]).length,20);check(pdf.toString().includes('/MediaBox [0 0 453.543 453.543]'),'real PDF native path dimensions');
+ eq((dxf.toString().match(/\n0\nLINE\n/g)||[]).length,20);check(dxf.toString().includes('$INSUNITS\n70\n4\n'),'real native DXF mm units');
+ const json=JSON.parse(report),p=json.imposition;eq(p.packingMethod,'contour');eq(p.count,2);eq(p.rectangularCount,1);eq(p.stockSheets,500);check(p.placements.every(x=>x.rotation===0)&&p.nesting.verification.verified&&p.nesting.verification.minCutDistanceMm>=4.24);
+ for(const [name,data]of[['sheet.svg',svg],['sheet.pdf',pdf],['sheet.dxf',dxf],['report.json',report]])await writeFile(art+'/'+name,data);
+ await click('input[name=v84-orientation][value=rotate]');await page.waitForFunction(()=>document.querySelector('[data-v84-count]')?.textContent==='2'&&[...document.querySelectorAll('[data-v84-preview] use')].every(n=>n.getAttribute('transform').startsWith('matrix(0 1 -1 0')));
+ check(true,'locked 90° verified contour solver also gives 2');
+ await page.screenshot({path:art+'/03-contour-90deg.png'});
+ await click('input[name=v84-orientation][value=mixed]');await page.waitForFunction(()=>document.querySelector('[data-v84-count]')?.textContent==='2');check(await page.$eval('[data-v84-preview] svg',e=>e.querySelectorAll('polygon.imposition-contour').length===2),'mixed eligible only on explicit selection');
+ await page.select('[data-v85-method]','rectangular');await page.waitForFunction(()=>document.querySelector('[data-v84-count]')?.textContent==='1');eq(await page.$eval('[data-v84-preview] svg',e=>e.querySelectorAll('polygon.imposition-contour').length),0);
+ await page.select('[data-v85-method]','contour');await page.waitForFunction(()=>document.querySelector('[data-v84-count]')?.textContent==='2');
+ await page.setViewport({width:390,height:844});check(await page.$eval('.v84-imposition-dialog',d=>d.scrollWidth<=d.clientWidth+2),'mobile dialog no horizontal overflow');await page.$eval('.v84-imposition-dialog main',e=>e.scrollTop=e.scrollHeight);await page.screenshot({path:art+'/04-phone.png'});
+ await click('.v84-imposition-dialog header button');await page.waitForFunction(()=>!document.querySelector('.v84-imposition-dialog'));
+ const after=await page.evaluate(()=>({state:window.BoxStudioEditor.getState(),history:window.BoxStudioEditor.getHistory().index,local:localStorage.getItem('boxstudio-mvp-v32')}));
+ eq(after,prior,'source project/undo/localStorage unchanged after real all-format downloads');eq(errors,[],'no page errors');
+ console.log('PASS V85 real contour nesting browser:',checks,'checks; 1→2 L-shaped interlock; actual SVG/PDF/DXF/JSON',downloads);await writeFile(art+'/results.json',JSON.stringify({checks,errors,downloads,proof:p.nesting.verification},null,2));
+}catch(e){console.error('PAGE ERRORS',errors);await page.screenshot({path:art+'/failure.png'}).catch(()=>{});throw e;}finally{await native.dispose();await browser.close();await new Promise(r=>server.close(r));}

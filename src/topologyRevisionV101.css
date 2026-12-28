@@ -1,0 +1,13 @@
+.v101-topology-status{margin:10px 0;padding:11px 12px;border:1px solid #dce3ee;border-radius:8px;background:#f7f9fc;color:#18212f;display:grid;gap:7px}
+.v101-topology-status strong{font-size:12px;line-height:18px}.v101-topology-status p{margin:0;font-size:11px;line-height:17px;color:#526071}.v101-topology-status button{min-height:36px;font-size:12px;text-align:left;}
+.v101-topology-dialog{box-sizing:border-box;width:min(1040px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid #dce3ee;border-radius:14px;background:#fff;color:#18212f;padding:0;overflow:hidden;box-shadow:0 24px 70px #18212f40}
+.v101-topology-dialog[open]{display:flex;flex-direction:column}.v101-topology-dialog::backdrop{background:#18212f80}
+.v101-topology-dialog header,.v101-topology-dialog footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid #dce3ee}
+.v101-topology-dialog footer{border-bottom:0;border-top:1px solid #dce3ee;justify-content:flex-end}.v101-topology-dialog header h2{font-size:20px;margin:4px 0 0}.v101-topology-dialog header small{font-size:10px;letter-spacing:.08em;color:#526071}
+.v101-topology-dialog main{padding:16px 20px;overflow:auto;min-height:0}.v101-topology-dialog p{font-size:12px;line-height:1.6;color:#526071;margin:0 0 12px}.v101-topology-dialog button{min-height:40px}
+.v101-topology-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.v101-topology-card{margin:0;border:1px solid #dce3ee;border-radius:8px;padding:12px;min-width:0}.v101-topology-card h3{margin:0 0 8px;font-size:14px}
+.v101-badge{display:inline-flex;padding:4px 8px;border-radius:5px;font-size:11px;font-weight:600;background:#e9f4ec;color:#24643b}.v101-badge.bad{background:#fff1ef;color:#a32a24}
+.v101-topology-canvas{margin:10px 0;border:1px solid #e0e5ed;border-radius:6px;min-height:180px;height:240px;display:grid;place-items:center;overflow:hidden;background:#fafbfc}
+.v101-topology-canvas svg{display:block;max-width:100%;max-height:100%;width:auto;height:auto}.v101-topology-card dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;margin:10px 0}.v101-topology-card dt{color:#526071}.v101-topology-card dd{font-weight:600;text-align:right;margin:0}
+.v101-topology-note{margin-top:12px!important;padding:10px;border-radius:6px;background:#fff7e6;color:#79551c!important}
+@media(max-width:640px){.v101-topology-grid{grid-template-columns:1fr}.v101-topology-dialog header,.v101-topology-dialog footer,.v101-topology-dialog main{padding:12px}.v101-topology-dialog footer{flex-wrap:wrap}.v101-topology-dialog button,.v101-topology-status button{min-height:44px}.v101-topology-canvas{height:180px}}

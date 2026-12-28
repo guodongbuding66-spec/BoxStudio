@@ -1,0 +1,22 @@
+.v87-boolean-toolbar{border-top:1px solid #e8edf4;padding-top:3px}
+[data-v87-mode-hint]{font:500 10.5px system-ui;color:#526a7a;overflow-wrap:anywhere}
+.v87-boolean-dialog{width:min(610px,calc(100vw - 28px))}
+.v87-boolean-dialog header small{font-size:10px;letter-spacing:.07em;color:#62748a;display:block}
+.v87-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:200px;overflow:auto;background:#f8fafc;border:1px solid #dae6ed;border-radius:7px;padding:8px;margin:10px 0}
+.v87-picker label{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #e0e5eb;padding:7px;min-width:0;border-radius:5px;font-size:12px}
+.v87-picker label:has(input:checked){background:#edf3ff;border-color:#b7c8f3}
+.v87-picker span{overflow-wrap:anywhere;min-width:0}.v87-picker small{display:block;font-size:10px;color:#6a7d91}
+.v87-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:6px 0 10px}
+.v87-fields label,.v87-compound-properties label{display:flex;min-width:0;flex-direction:column;gap:3px;color:#576a82;font:500 11px/1.4 system-ui}
+.v87-fields input,.v87-fields select,.v87-compound-properties select{min-width:0;width:100%;box-sizing:border-box;padding:6px;border:1px solid #d8e2ee;background:#fff;color:#293b52;border-radius:5px;font-size:12px}
+.v87-fields .v87-check{flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px}.v87-fields input[type=checkbox]{width:14px}.v87-fields input[type=color]{width:30px;height:28px;padding:3px}
+.v87-boolean-note{font:11px/1.6 system-ui;color:#587188;background:#edf5f8;border-radius:6px;padding:10px;margin:8px 0}
+.v87-boolean-dialog [data-v87-error],.v87-compound-properties [data-v87-panel-error]{color:#a72d3a;font-size:11px}
+.v87-compound-properties fieldset{border:1px solid #dce4ed;border-radius:7px;margin:10px 0;padding:9px;min-width:0}
+.v87-compound-properties legend{font-size:11px;color:#31567a;font-weight:600;padding:0 4px}
+.v87-compound-properties p{color:#61748a;font-size:11px;line-height:1.5}
+.v87-compound-properties button{font-size:11px;border:1px solid #d8e1ef;background:#fff;color:#36577e;border-radius:5px;padding:6px 8px;margin:2px 2px 2px 0;cursor:pointer}
+.v87-compound-properties button:disabled{opacity:.4;cursor:not-allowed}
+.v87-actions{display:flex;gap:3px;flex-wrap:wrap}
+#designSvg[data-v87-mode=operands] .selection-box{display:none}
+@media(max-width:760px){.v87-boolean-toolbar{gap:3px}[data-v87-mode-hint]{font-size:9px}.v87-picker{grid-template-columns:minmax(0,1fr)}}

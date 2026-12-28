@@ -1,3 +1,4 @@
+import {exactArtboardSvgV91,exactFillOnlyV91} from './exactArtboardSvgV91.js';
 import { IDENTITY, multiplyMatrix, applyMatrix, parseTransform } from './importDieline.js';
 import { parseSvgAppearance } from './svgAppearance.js';
 
@@ -52,8 +53,9 @@ function lineBounds(lines){const xs=[],ys=[];for(const l of lines){xs.push(l.x1,
 
 export function validateSvgMark(mark){const errors=[];if(!mark||mark.schema!==SVG_MARK_SCHEMA)errors.push('Invalid SVG mark schema.');if(Number(mark?.schemaVersion)!==SVG_MARK_SCHEMA_VERSION)errors.push('Unsupported SVG mark schema version.');if(!Array.isArray(mark?.lines)||!mark.lines.length)errors.push('SVG mark has no vector segments.');if(!(Number(mark?.width)>0&&Number(mark?.height)>0))errors.push('SVG mark dimensions are invalid.');return{ok:errors.length===0,errors};}
 
-export function parseSvgMark(svgText,{name='Imported SVG',maxSegments=6000}={}){
+export function parseSvgMark(svgText,{name='Imported SVG',maxSegments=6000,preserveViewBox=null}={}){
   const text=String(svgText||'').trim();if(!/^<\s*svg\b/i.test(text))throw new Error('SVG mark must start with an <svg> element.');if(BLOCKED_TAGS.test(text))throw new Error('SVG mark contains blocked embedded/external content.');if(EXTERNAL_REF.test(text))throw new Error('SVG mark contains an external reference.');
+  const exact=preserveViewBox?exactArtboardSvgV91(text,preserveViewBox):null;
   const rootTag=text.match(/<\s*svg\b[^>]*>/i)?.[0]||'',rootAttrs=attrsOf(rootTag),vb=(rootAttrs.viewbox||'').trim().split(/[\s,]+/).map(Number),sourceViewBox=vb.length>=4&&vb.every(Number.isFinite)?vb.slice(0,4):[0,0,parseLength(rootAttrs.width,100)||100,parseLength(rootAttrs.height,100)||100];
   const tokens=text.match(/<!--[^]*?-->|<\/?[^>]+>/g)||[],stack=[{matrix:[...IDENTITY],hidden:false}],segments=[];
   for(const token of tokens){if(token.startsWith('<!--'))continue;const closing=/^<\s*\//.test(token),nameMatch=token.match(/^<\s*\/?\s*([\w:-]+)/),tagName=nameMatch?.[1]?.toLowerCase();if(!tagName)continue;if(closing){if((tagName==='g'||tagName==='svg')&&stack.length>1)stack.pop();continue;}
@@ -61,9 +63,10 @@ export function parseSvgMark(svgText,{name='Imported SVG',maxSegments=6000}={}){
     if((tagName==='g'||tagName==='svg')&&!selfClosing){stack.push({matrix,hidden});continue;}if(hidden)continue;
     if(['line','rect','polyline','polygon','circle','ellipse','path'].includes(tagName)){segments.push(...transformLines(primitiveLines(tagName,a),matrix));if(segments.length>maxSegments)throw new Error(`SVG mark exceeds ${maxSegments} vector segments.`);}
   }
-  const b=lineBounds(segments);if(!b)throw new Error('SVG mark does not contain supported vector geometry.');const normalized=segments.map(l=>({x1:l.x1-b.minX,y1:l.y1-b.minY,x2:l.x2-b.minX,y2:l.y2-b.minY}));
+  const b=exact?.bounds||lineBounds(segments);if(!b||!segments.length)throw new Error('SVG mark does not contain supported vector geometry.');const normalized=segments.map(l=>({x1:l.x1-b.minX,y1:l.y1-b.minY,x2:l.x2-b.minX,y2:l.y2-b.minY}));
   const appearance=parseSvgAppearance(text,{bounds:b});
-  const mark={schema:SVG_MARK_SCHEMA,schemaVersion:SVG_MARK_SCHEMA_VERSION,name:String(name||'Imported SVG'),width:b.width,height:b.height,sourceViewBox,segmentCount:normalized.length,lines:normalized,appearance,sourceHash:fnv1a(text)};const check=validateSvgMark(mark);if(!check.ok)throw new Error(check.errors.join(' '));return mark;
+  if(exact&&(appearance.warnings.length||appearance.primitives.length!==exact.record.primitiveCount||appearance.primitives.some(p=>p.fill?.type!=='solid'||p.clipId||p.maskId)))throw new Error('毫米原版 1:1 SVG：实际纯色图元解析未通过复核。');
+  const mark={schema:SVG_MARK_SCHEMA,schemaVersion:SVG_MARK_SCHEMA_VERSION,name:String(name||'Imported SVG'),width:b.width,height:b.height,sourceViewBox,segmentCount:normalized.length,lines:normalized,appearance,sourceHash:fnv1a(text),...(exact?{exactArtboardV91:exact.record}:{})};const check=validateSvgMark(mark);if(!check.ok)throw new Error(check.errors.join(' '));return mark;
 }
 
 export function createSvgMarkElement(mark,{id=null,panelId='front',x=10,y=10,width=80,height=null,rotation=0}={}){
@@ -72,7 +75,7 @@ export function createSvgMarkElement(mark,{id=null,panelId='front',x=10,y=10,wid
 function rotatePoint(x,y,cx,cy,deg=0){const a=num(deg)*Math.PI/180,c=Math.cos(a),s=Math.sin(a),dx=x-cx,dy=y-cy;return[cx+dx*c-dy*s,cy+dx*s+dy*c];}
 export function materializeSvgMarkElement(element){
   const mark=element?.svgMark,check=validateSvgMark(mark);if(!check.ok)throw new Error(`SVG mark ${element?.id||''}: ${check.errors.join(' ')}`);const sx=num(element.w,mark.width)/mark.width,sy=num(element.h,mark.height)/mark.height,cx=num(element.x)+num(element.w)/2,cy=num(element.y)+num(element.h)/2;
-  return mark.lines.map((l,index)=>{const a=rotatePoint(num(element.x)+l.x1*sx,num(element.y)+l.y1*sy,cx,cy,element.r),b=rotatePoint(num(element.x)+l.x2*sx,num(element.y)+l.y2*sy,cx,cy,element.r);return{id:`${element.id||'svg'}-seg-${index}`,type:'line',group:'marks',panelId:element.panelId,x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1],r:0,svgSourceId:element.id};});
+  if(exactFillOnlyV91(mark))return[];return mark.lines.map((l,index)=>{const a=rotatePoint(num(element.x)+l.x1*sx,num(element.y)+l.y1*sy,cx,cy,element.r),b=rotatePoint(num(element.x)+l.x2*sx,num(element.y)+l.y2*sy,cx,cy,element.r);return{id:`${element.id||'svg'}-seg-${index}`,type:'line',group:'marks',panelId:element.panelId,x:a[0],y:a[1],w:b[0]-a[0],h:b[1]-a[1],r:0,svgSourceId:element.id};});
 }
 export function materializeSvgMarksForProduction(state){const next=clone(state||{}),out=[];for(const element of next.elements||[]){if(element?.type==='svg-symbol')out.push(...materializeSvgMarkElement(element));else out.push(element);}next.elements=out;return next;}
 export function svgMarkPreviewMarkup(mark,{stroke='currentColor'}={}){const check=validateSvgMark(mark);if(!check.ok)return'';return`<svg viewBox="0 0 ${mark.width} ${mark.height}" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="${stroke}" stroke-width="${Math.max(mark.width,mark.height)/220}">${mark.lines.map(l=>`<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}"/>`).join('')}</svg>`;}

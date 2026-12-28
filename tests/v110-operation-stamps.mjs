@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';import {mkdir,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {stampsV110,stampSearchV110,stampRecordV110,originalStampKeyV110,prepareStampsV110} from '../src/operationStampsV110.js';
+import {createMarkDocumentV67,setMarkArtboardV67,buildMarkPdfV67,buildMarkSvgV67,validateMarkDocumentV67} from '../src/standaloneMarksV67.js';import {syncMarkFacesV74} from '../src/markFacesV74.js';import {buildProjectPackageV81,inspectProjectPackageV81} from '../src/projectPackageV81.js';
+const out='artifacts/v110-operation-stamps';await mkdir(out,{recursive:true});let checks=0;const eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++;},bad=(f,r)=>{assert.throws(f,r);checks++;};const hash=x=>createHash('sha256').update(x).digest('hex');
+const insert={mode:'insert',key:'photo-record',ink:'#253044',accent:'#98622a',size:25.375,x:50.5,y:35.125};const swap={...insert,mode:'replace',key:'divider-fit'};
+const blank=syncMarkFacesV74(setMarkArtboardV67(createMarkDocumentV67('blank'),200,120));const icon=(id,icon,x,y,w,h,r)=>({type:'icon',group:'marks',id,panelId:'label',icon,x,y,w,h,r});const source=syncMarkFacesV74({...blank,projectId:'r29-stamp-qa',projectName:'原创图章测试',selectedId:'left',elements:[icon('left','dry',14,18,26,20,30),icon('center','up',56,28,20,26,-15),{...icon('lock','fragile',160,10,20,20,0),locked:true}]});
+await writeFile(out+'/input.zip',(await buildProjectPackageV81('marks',source)).bytes);eq(stampsV110.length,8);eq(new Set(stampsV110.map(v=>JSON.stringify(stampRecordV110(v.key).primitives))).size,8);eq(stampSearchV110('return label').map(s=>s.key),['pocket-label']);eq(stampSearchV110('袋','收货').length,0);eq(stampSearchV110('','装箱').length,3);
+const original=JSON.stringify(source),both=prepareStampsV110(source,['center','left'],swap),arr=both.state.elements;
+eq(both.ids,['left','center']);eq(both.state.selectedId,'left');eq(arr.map(e=>e.id),source.elements.map(e=>e.id));eq(arr[2],source.elements[2]);eq(both.state.markFacesV74.side,source.markFacesV74.side);
+for(const i of [0,1]){const a=arr[i],b=source.elements[i];for(const k of ['id','type','x','y','w','h','r','group','panelId'])eq(a[k],b[k]);eq(originalStampKeyV110(a),'divider-fit');}
+bad(()=>prepareStampsV110(source,['left','lock'],swap),/仅可替换/);for(const xs of [[],['left','left'],['not-found']])bad(()=>prepareStampsV110(source,xs,swap),/请选择|仅可替换/);
+for(const patch of [{hidden:true},{type:'text'},{icon:'teamLift'},{icon:'temperature',temperatureMin:1,temperatureMax:50},{icon:'stackLimit'},{assetIdV74:'a'},{printFinishV79:{type:'spot'}},{icon:'unknown'}]){const s=structuredClone(source);Object.assign(s.elements[0],patch);bad(()=>prepareStampsV110(s,['left','center'],swap),/仅可替换/);}
+const privateLike=structuredClone(both.state);privateLike.elements[0].personalHandlingV96.sourceNote='Synthetic / personal';bad(()=>prepareStampsV110(privateLike,['left'],swap),/仅可替换/);
+const imported=structuredClone(both.state);delete imported.elements[0].operationStampV110;bad(()=>prepareStampsV110(imported,['left'],swap),/仅可替换/);
+const edited=structuredClone(both.state);edited.elements[0].personalHandlingV96.primitives[0].ops[0][1]+=.02;bad(()=>prepareStampsV110(edited,['left'],swap),/仅可替换/);
+bad(()=>prepareStampsV110(both.state,['left'],swap),/无变化/);for(const doc of [{...source,masterMarkV100:{}},{...source,hiddenGroups:{marks:true}},{...source,schema:'box'}])bad(()=>prepareStampsV110(doc,[],insert),/普通独立/);
+for(const opt of [{x:-1},{x:199},{size:0},{size:301},{x:3.14159},{size:NaN},{key:'__proto__'},{ink:'red'},{mode:'foo'}])bad(()=>prepareStampsV110(source,[],{...insert,...opt}),/./);bad(()=>prepareStampsV110(source,[],insert,{newId:()=>'left'}),/冲突/);
+for(const type of ['generated-code','barcode-qr-group']){const b={...blank,elements:[{type,id:'code',x:50,y:25,w:50,h:50,r:0}]};bad(()=>prepareStampsV110(b,[],insert),/编码/);}
+for(const type of ['text','notice']){const b={...blank,elements:[{type,id:'target',x:50,y:25,w:50,h:50,r:0}]};bad(()=>prepareStampsV110(b,[],insert),/文字/);}
+eq(JSON.stringify(source),original);const saved=syncMarkFacesV74(both.state),zr=await buildProjectPackageV81('marks',saved);eq((await inspectProjectPackageV81(zr.bytes)).state.elements,saved.elements);
+const shipping=createMarkDocumentV67('shipping'),realOpts={...insert,size:10,key:'seal-seam'};for(const [x,y,re] of [[12,115,/编码/],[261.999,120,/编码/],[18,23,/文字/]])bad(()=>prepareStampsV110(shipping,[],{...realOpts,x,y}),re);
+const nextShip=prepareStampsV110(shipping,[],{...realOpts,x:270,y:195},{newId:()=>'stamp-packed'}).state;eq(nextShip.elements.filter(e=>e.id!=='stamp-packed'),shipping.elements);
+for(const [name,doc] of [['before',shipping],['after',nextShip]]){await writeFile(out+'/code-'+name+'.svg',buildMarkSvgV67(doc));await writeFile(out+'/code-'+name+'.pdf',buildMarkPdfV67(doc));}
+let atlas=structuredClone(blank);for(let i=0;i<stampsV110.length;i++){
+ const row=stampsV110[i],key=row.key,opts={...insert,key,size:22+i*.375,x:12+44*(i%4),y:12+51*Math.floor(i/4)};
+ const next=prepareStampsV110(atlas,[],opts,{newId:()=>key});eq(next.ids,[key]);const e=next.state.elements.at(-1);eq(originalStampKeyV110(e),key);eq(e.x,opts.x);eq(e.y,opts.y);eq(e.w,opts.size);atlas=next.state;
+ e.r=[0,15,-25,90,-90,45,-165,180-1][i];if(i%2)e.w+=5;
+ const rr=stampRecordV110(key);eq(rr.sourceFile,'');eq(rr.primitives.every(p=>!p.ops.some(o=>o.slice(1).some(v=>!Number.isFinite(v)))),true);
+}
+atlas=syncMarkFacesV74(atlas);validateMarkDocumentV67(atlas);const z=await buildProjectPackageV81('marks',atlas);const r=(await inspectProjectPackageV81(z.bytes)).state;
+eq(buildMarkSvgV67(atlas),buildMarkSvgV67(r));eq(hash(buildMarkPdfV67(atlas)),hash(buildMarkPdfV67(r)));await writeFile(out+'/atlas.zip',z.bytes);for(const [p,v] of Object.entries({'atlas.svg':buildMarkSvgV67(atlas),'atlas.pdf':buildMarkPdfV67(atlas),'atlas.json':JSON.stringify(atlas),'model-results.json':JSON.stringify({checks,artworks:8,primitives:stampsV110.reduce((n,row)=>n+stampRecordV110(row.key).primitives.length,0)},null,2)}))await writeFile(out+'/'+p,v);
+console.log('PASS R29 packing stamps:',checks,'model checks, eight original native path snapshots and two-face native project ZIP reopen.');

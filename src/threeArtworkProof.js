@@ -1,3 +1,6 @@
+import {mailerLapRankV108} from './mailerFoldV108.js';
+import {rollSlotMeshV101} from './corrugatedTopologyV101.js';
+import {windowMeshV89} from './physicalWindowV89.js';
 import {buildFoldTransformsV50} from './threeArtworkProofV50.js';
 import {mountPaperPreviewV77} from './paperPreviewV77.js';
 import { buildArtworkAtlas, renderPanelArtworkCanvas } from './panelArtwork.js';
@@ -24,7 +27,7 @@ export function panelPolygon(panel){
 }
 
 export function panelUvForPoint(panel,point){const w=Math.max(.001,num(panel?.w,1)),h=Math.max(.001,num(panel?.h,1));return[(num(point?.[0])-num(panel?.x))/w,(num(point?.[1])-num(panel?.y))/h]}
-export function panelUvMap(panel){const points=panelPolygon(panel),tri=triangulatePolygon(points),uv=tri.points.map(p=>panelUvForPoint(panel,p)),outside=uv.filter(([u,v])=>u<-.001||v<-.001||u>1.001||v>1.001).length;return{points:tri.points,uv,triangles:tri.triangles.map(t=>area2(...t.map(i=>tri.points[i]))>=0?t:[...t].reverse()),fallback:tri.fallback,outside}}
+export function panelUvMap(panel){const points=panelPolygon(panel),tri=rollSlotMeshV101(panel)||windowMeshV89(panel)||triangulatePolygon(points),uv=tri.points.map(p=>panelUvForPoint(panel,p)),outside=uv.filter(([u,v])=>u<-.001||v<-.001||u>1.001||v>1.001).length;return{points:tri.points,uv,triangles:tri.triangles.map(t=>area2(...t.map(i=>tri.points[i]))>=0?t:[...t].reverse()),fallback:!!tri.fallback,outside,...(tri.boundaries?{boundaries:tri.boundaries,windowMeshAreaMm2:tri.area,windowMeshHoleMm2:tri.holeArea,chordToleranceMm:tri.chordToleranceMm}:{})}}
 
 function nodePanel(graphNode,geo){return geo?.panelMap?.[graphNode?.id]||geo?.panelMap?.[graphNode?.artPanel]||null}
 function uvEdge(panel,hinge){return[panelUvForPoint(panel,[hinge.x1,hinge.y1]),panelUvForPoint(panel,[hinge.x2,hinge.y2])]}
@@ -38,7 +41,7 @@ export function foldTextureSeamReport(graph,geo,{tolerance=.002}={}){
 
 export function buildTextureProofModel(state,geo,graph){
   const atlas=buildArtworkAtlas(state,geo),planMap=new Map(atlas.plans.map(p=>[p.panelId,p])),panels=[];
-  for(const node of graph?.nodes||[]){const panel=nodePanel(node,geo);if(!panel)continue;const panelId=node.artPanel||node.id,uvMap=panelUvMap(panel),plan=planMap.get(panelId)||null;panels.push({nodeId:node.id,panelId,label:node.label||panelId,panel:clone(panel),uvMap,plan,artworkElements:plan?.elements||0,commands:plan?.commands?.length||0})}
+  for(const node of graph?.nodes||[]){const panel=nodePanel(node,geo);if(!panel)continue;const panelId=node.artPanel||node.id,uvMap=panelUvMap(panel),plan=planMap.get(panelId)||null;panels.push({...(geo.template==='mailer-150010'?{mailerLapRankV108:mailerLapRankV108(geo,node.id)}:{}),nodeId:node.id,panelId,label:node.label||panelId,panel:clone(panel),uvMap,plan,artworkElements:plan?.elements||0,commands:plan?.commands?.length||0})}
   const seams=foldTextureSeamReport(graph,geo);return{atlas,panels,seams,stats:{panels:panels.length,texturedPanels:panels.filter(p=>p.commands>0).length,triangles:panels.reduce((n,p)=>n+p.uvMap.triangles.length,0),uvOutside:panels.reduce((n,p)=>n+p.uvMap.outside,0),fallbackTriangulations:panels.filter(p=>p.uvMap.fallback).length,seamWarnings:seams.warnings,artworkCommands:atlas.commandCount}};
 }
 

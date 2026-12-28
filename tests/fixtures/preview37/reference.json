@@ -1,0 +1,217 @@
+{
+  "source": "3547cf3ee62af4bb96518f5e4fadff1209c732d9",
+  "archives": {
+    "strip": "c9fad66eb97a9c971014ffd1d26ece463f915c6a2d373382957dd87421942484",
+    "cold": "580ffc2e7fd460fc213aa2cc23241a6aed450e6d1a1fbe905addb27e2bceb3ab",
+    "carton": "f6495dd204ddcfe370d2c654c41f4ab8ad04a8ef93a81f34b2b67fdc97d23104"
+  },
+  "faces": {
+    "strip-front": {
+      "svg": "4f79bd77f04dddebc60290d063ce6b3590b18e0d8e917e7dbfa41c2d43a6c378",
+      "pdf": "566f88871e6ca7eacee47764b82b4570993916159a4c0fcc98989bdb3688d9fc",
+      "icons": [
+        {
+          "id": "existing",
+          "icon": "up",
+          "x": 20,
+          "y": 20,
+          "w": 20,
+          "h": 58,
+          "locked": true
+        },
+        {
+          "id": "legacy-teamLift",
+          "icon": "teamLift",
+          "x": 43,
+          "y": 8,
+          "w": 26,
+          "h": 26,
+          "locked": false
+        },
+        {
+          "id": "legacy-heavy",
+          "icon": "heavy",
+          "x": 75,
+          "y": 8,
+          "w": 26,
+          "h": 26,
+          "locked": false
+        },
+        {
+          "id": "legacy-noDrop",
+          "icon": "noDrop",
+          "x": 43,
+          "y": 40,
+          "w": 26,
+          "h": 26,
+          "locked": false
+        },
+        {
+          "id": "legacy-forkliftHere",
+          "icon": "forkliftHere",
+          "x": 75,
+          "y": 40,
+          "w": 26,
+          "h": 26,
+          "locked": false
+        }
+      ],
+      "mm": {
+        "width": 160,
+        "height": 110
+      }
+    },
+    "strip-side": {
+      "svg": "a5a62d2862bfb1a0ef1d6e5370ca5bb2cc479f9c9fb67c931425e1d085db4da7",
+      "pdf": "8b075296f4bcf87782d87d881877309dca431eb5ca4b3fde7849d148bada55d4",
+      "icons": [
+        {
+          "id": "legacy-noBlade",
+          "icon": "noBlade",
+          "x": 8,
+          "y": 8,
+          "w": 26,
+          "h": 26,
+          "locked": false
+        },
+        {
+          "id": "legacy-openHere",
+          "icon": "openHere",
+          "x": 40,
+          "y": 8,
+          "w": 26,
+          "h": 26,
+          "locked": false
+        }
+      ],
+      "mm": {
+        "width": 220,
+        "height": 220
+      }
+    },
+    "cold-front": {
+      "svg": "f023e115e00e88a44b58f3a8f69a26a9bfa7bc39cfa999eff6dfa84df7a2de50",
+      "pdf": "39515c196f41a226be9c3e9ccff3cb86499e9526e8c7c921402641c002d8e35c",
+      "icons": [
+        {
+          "id": "legacy-keepFrozen",
+          "icon": "keepFrozen",
+          "x": 8,
+          "y": 8,
+          "w": 40,
+          "h": 40,
+          "locked": false
+        }
+      ],
+      "mm": {
+        "width": 100,
+        "height": 80
+      }
+    },
+    "cold-side": {
+      "svg": "5b36e63526b6892b15957636d4c908a655e2b8d8d80574b7ef8ea790866091cf",
+      "pdf": "532eeed8737bfd0dc7975d229f773e494cd9faaa30c9072de89d3af80607eb00",
+      "icons": [
+        {
+          "id": "legacy-noFreeze",
+          "icon": "noFreeze",
+          "x": 8,
+          "y": 8,
+          "w": 40,
+          "h": 40,
+          "locked": false
+        }
+      ],
+      "mm": {
+        "width": 100,
+        "height": 80
+      }
+    }
+  },
+  "glyphs": {
+    "teamLift": {
+      "svg": "9565642752093c5b8ba3fcdbe76fad4fb7976b6bffe5a0f86ae800102ad1c2da",
+      "pdf": "01fe027fa26ae9bf344d76b367b5a800c29d014f9dd919cc15642f3f960eddf1"
+    },
+    "heavy": {
+      "svg": "77fde0db183cb291f769426a3d53dd629890e2c75db85eb70676e0705e5367dd",
+      "pdf": "2a3c16ab7705c0b84e23c00d617391edd5ff7c46fdf5b515a369764d166506b1"
+    },
+    "handleCare": {
+      "svg": "ae145732807cfeedcb6ae8d1c898f2f9539c943d9b260c3ee133563067a5b613",
+      "pdf": "1b10b7f5415395f1d40ea95f8fa39391650e9856b54151577658ff67c7600411"
+    },
+    "noForklift": {
+      "svg": "01b371540f78abdd7fc749572dc1620c2cf57897a6974e94595613ed84e3d976",
+      "pdf": "45f312caa09459c225f2ab83f356b043cde81bfececd81eb56729696e4c3aca2"
+    },
+    "forkliftHere": {
+      "svg": "719f5bbbb4a701e225f2c204590d492e29241688ee1934b1873c3708e9ab7350",
+      "pdf": "1617e81deb312277d936ddcd234850e67f691aefed7d8a452ff007484e6a2587"
+    },
+    "handTruck": {
+      "svg": "ef818a34901d5e844b490670ee280227140f6bafc649c886e5903b4dd695d86f",
+      "pdf": "ea942565c55d4c67891ef962d4187daa83df64200cb65c4facf57f12c9eb868c"
+    },
+    "noDrop": {
+      "svg": "dd48e539f160d68ab4a92a5d835a90a81e4bf87999582c3211a92da5eb89b4be",
+      "pdf": "fb9fea1167192f62206f731a9ef720d0792328e4d68aad4f62b7df4a1e91665f"
+    },
+    "noStep": {
+      "svg": "14c17cb9f7ade5abf7308b9de698fab0a978a4b4d95ec56651486ee19a2c2775",
+      "pdf": "b0d700b728327fec3c917f66c591c28c95c0af5dff812d924294204c05d96057"
+    },
+    "noSit": {
+      "svg": "8e23e4b55ab2efada4dd57a60abede56ea616f923b8077c7466a2ddb2448dcbf",
+      "pdf": "df5cd71bdda97b18fe5b0e4c4c6bc8ec0d3f7ae1db8cba5b522f7787f567ae43"
+    },
+    "noBlade": {
+      "svg": "87fb5d28ddf21397158e0b755aae371506d742aa0c40aa942135627bbf392bbe",
+      "pdf": "a6c7d850ebed38fd67976fc89744111f8b355167204efdb0fb94d4a9f9f29eab"
+    },
+    "openHere": {
+      "svg": "d7d6947739977132139fd7a2b0b09b21112375bcc2a308d3ff1c46e955252c73",
+      "pdf": "46f60667b9ce4d5b98ca6e9813a5c356127b879fcffddbc700fc860fc6493106"
+    },
+    "liftHere": {
+      "svg": "a34569fcdd89c93041f187c119320fea25eff7bf8df8e037a0f4a6dc2da049a2",
+      "pdf": "3ece5c03e79196f79b8c835bec02d33360fa3d29b85a4cea349a59c19ed85b37"
+    },
+    "protectRadiation": {
+      "svg": "57fea38ff3e63e1632d8df580123d044c4cb9ab2ac115446fab71aa88f31a92c",
+      "pdf": "eee417a541fff28edeb344e298bcd5da8152075e3f9a8271239a6332e3403071"
+    },
+    "keepFrozen": {
+      "svg": "83ee6987805dd848ba4c22fb27e59a8047b4b066613fcd9a571ba6e43b58abba",
+      "pdf": "fc4487b1b65a295c7e991b38a96e01bbbf0bdecd9a89166106dd4b6c5e731d1b"
+    },
+    "noFreeze": {
+      "svg": "d79f3f4f71aac8adff5ac89cc88146ac91aeca64b33164d991e4f9002a9ef647",
+      "pdf": "b143bcd322d7f6294b1231e22363963201436cab38bed0b5ad69dc0d10e6f32d"
+    },
+    "esd": {
+      "svg": "c343ec0083290d1d02eae9147bc3b590d7ef567cc25797739260fc2f25e8201c",
+      "pdf": "b1d4c65e61cab808191e1cc8d628d6deabf6b95dbdb6a41cddc3084142f4ad85"
+    },
+    "keepAwayHeat": {
+      "svg": "66517de4d6dec5b1756e910f0e6c97e0956a5109a30c5d5fb52c564eefc2cdc7",
+      "pdf": "57e84126957fb4a418c5caacf2393dbf55fcea111e15f64008ad551de2719ef9"
+    },
+    "foodContact": {
+      "svg": "d409c14a33787ee8ca80067b51543bf9a565366ddede22ddb83d2eb3b43cd147",
+      "pdf": "5ee158920f0a7886ab7be364f662d1c6eb147b0b15289e14db77d91aa6f28b7e"
+    },
+    "tidyman": {
+      "svg": "4a026ea2e6a0b983c7ef89e48d2e3a63de05a290b8e9c33c8fe1be3930323af6",
+      "pdf": "b19fc595b275d29f3482f4192d0beeb4e3a47802ee0119afffef9dc668fa9a64"
+    },
+    "readInstructions": {
+      "svg": "baf469fa4b2c413fad552750b870341178efc45fd247fae6d1b6c0f94af7b380",
+      "pdf": "63fb756ac25b8ef57200bc661bec1e29bee307712381c63bf1bfb805bd5e35c4"
+    },
+    "wearGloves": {
+      "svg": "5c94966423c42dec5c2853d25cbc2d35d5186bd148e0a32ee14230fbc7a04da6",
+      "pdf": "a4511dd5ea898c8dc0673594c28e584aba5e306e2b90e748356dc0bb505e1b54"
+    }
+  }
+}

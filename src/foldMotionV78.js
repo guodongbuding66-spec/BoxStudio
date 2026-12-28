@@ -9,6 +9,13 @@ function assignment(edge, graph) {
   const id = edge.to, node = graph.nodes.find(n => n.id === id), role = node?.role || '';
   const base = graph.nodes.find(n => n.id === graph.root);
   const tray = base?.role === 'base' || /base$/.test(graph.root || '');
+  // Corrected roll-end specimen: fold the real outer scores first, then roll
+  // the bridge and return around captured corner tabs before inserting the lid.
+  if(graph.corrugatedRevisionV101===1 && graph.template==='fefco-0427'){
+    if(role==='roll-bridge')return ['roll-bridges','内卷纸厚桥',.46,.63];
+    if(role==='inner-wall')return ['roll-locks','回折内壁与插脚',.55,.78];
+    if(role==='lid-ear'||role==='tuck-ear')return ['lid-wings','预折盖翼与插舌侧耳',.65,.83];
+  }
   if (/spine$/.test(id)) return ['spines', '折起纸厚桥', .43, .59];
   if (/inner-wall$/.test(id)) return ['inner-walls', '卷折内壁', .54, .76];
   if (/floor-lock$/.test(id)) return ['floor-locks', '扣入内壁锁脚', .69, .88];

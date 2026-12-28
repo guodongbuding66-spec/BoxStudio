@@ -1,3 +1,4 @@
+import {fullOverlapV101} from './corrugatedTopologyV101.js';
 import { resolveBoxDimensionsV32 } from './parametricTemplatesV32.js';
 import { resolveMaterialV32 } from './materialsV32.js';
 
@@ -80,7 +81,9 @@ function bodyStrip({margin,bodyY,H,L,W,glue}){
 
 export function generateFefco0203V48(input={}){
   const s=normalizeStructure(input,'fefco-0203',{length:400,width:300,height:250,thickness:3,materialId:'corrugated-kraft',flute:'B',layers:3,glue:35,bleed:3,safe:5});
-  const dims=resolveBoxDimensionsV32(s,V48_ALLOWANCES['fefco-0203']),{L,W,H}=dims.manufacturing,margin=18,glue=Math.max(24,s.glue),major=W,minor=Math.max(20,W/2),bodyY=margin+major,bodyBottom=bodyY+H;
+  const dims=resolveBoxDimensionsV32(s,V48_ALLOWANCES['fefco-0203']);
+  if(input.topologyRevisionV101===1)return fullOverlapV101(s,dims);
+  const {L,W,H}=dims.manufacturing,margin=18,glue=Math.max(24,s.glue),major=W,minor=Math.max(20,W/2),bodyY=margin+major,bodyBottom=bodyY+H;
   const {bodyPanels,bodyEnd,by}=bodyStrip({margin,bodyY,H,L,W,glue});
   const flapPanels=[
     panel('top-left','TOP LEFT FLAP',by.left.x,bodyY-minor,W,minor,'flap',{parent:'left',role:'minor-flap'}),

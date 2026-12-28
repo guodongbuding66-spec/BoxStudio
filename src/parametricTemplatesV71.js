@@ -1,3 +1,5 @@
+import {facetedSleeveV110,sleeveActiveV110} from './facetedSleeveV110.js';
+import {slopedDisplayV108} from './slopedDisplayV108.js';
 import {resolveBoxDimensionsV32} from './parametricTemplatesV32.js';
 
 const records=[
@@ -62,6 +64,8 @@ function sleeve({prefix,x,y,L,W,H,glue=18}){
 export function generateAdditionalTemplateV71(input={}){
  if(!isV71EngineTemplate(input.template))return null;
  const s={...V71_TEMPLATE_DEFAULTS[input.template],...input},dims=resolveBoxDimensionsV32(s,{L:1,W:1,H:1}),{L,W,H}=dims.manufacturing,T=dims.T,id=s.template,pad=18;
+ if(sleeveActiveV110(s))return facetedSleeveV110(s);
+ if(id==='display-tray'&&s.displayFrontV108!=null)return slopedDisplayV108(s,dims);
  const t=id==='four-panel-sleeve'?sleeve({prefix:'',x:pad,y:pad,L,W,H,glue:s.glue}):tray({x:pad+3*H,y:pad+3*H+W,L,W,H,glue:s.glue,tabs:!['double-wall-tray','roll-end-tray','wrap-mailer','four-flap-folder','hinged-roll-end-box','double-wall-display-tray','hinged-three-wall-box','sleeved-double-wall-tray','roll-end-lid-base-box','double-wall-partition-tray'].includes(id),frontH:['display-tray','double-wall-display-tray','hinged-three-wall-box','sleeved-double-wall-tray','roll-end-lid-base-box','double-wall-partition-tray'].includes(id)?H*.6:H,backH:['display-tray','double-wall-display-tray','hinged-three-wall-box','sleeved-double-wall-tray','roll-end-lid-base-box','double-wall-partition-tray'].includes(id)?H*2:H,returns:['double-wall-tray','sleeved-double-wall-tray','double-wall-partition-tray'].includes(id)?['front','back','left','right']:id==='hinged-three-wall-box'?['front','left','right']:['roll-end-tray','hinged-roll-end-box','roll-end-lid-base-box'].includes(id)?['left','right']:id==='double-wall-display-tray'?['front','left','right']:[]});
  const panels=[...t.panels],components=[{root:'base'}];let perfLines=[],glueLines=[];
  if(['hinged-tray','wrap-mailer','hinged-roll-end-box','hinged-three-wall-box'].includes(id)){

@@ -1,15 +1,18 @@
-import {layoutRichTextV77,richFontV79} from './richTextLayoutV77.js';
+import {layoutRichTextV77,richFontV79,validateRichRunsV77} from './richTextLayoutV77.js';
 import {layoutShapedTextV79} from './shapedTextLayoutV79.js';
 import {glyphCommands} from './ttfOutline.js';
+import {advancedTypographyV92,validateParagraphV92,normalizeAdvancedTextV92} from './typographyV92.js';
+import {layoutAdvancedTextV92} from './advancedTextLayoutV92.js';
 const DEFAULT={align:'left',verticalAlign:'top',direction:'horizontal',wrap:true,letterSpacing:0,lineHeight:1.15,italic:false,underline:false,strike:false,color:'#111111'};
-export function textStyleV76(value={}){const s={...DEFAULT,...value};if(!['left','center','right','justify'].includes(s.align)||!['top','center','bottom'].includes(s.verticalAlign)||!['horizontal','vertical-rl'].includes(s.direction)||!Number.isFinite(s.letterSpacing)||s.letterSpacing< -2||s.letterSpacing>20||!Number.isFinite(s.lineHeight)||s.lineHeight<.8||s.lineHeight>3||!/^#[0-9a-f]{6}$/i.test(s.color)||['wrap','italic','underline','strike'].some(k=>typeof s[k]!=='boolean'))throw new Error('文字排版参数无效。');return s;}
+export function textStyleV76(value={}){const s={...DEFAULT,...value};if(!['left','center','right','justify'].includes(s.align)||!['top','center','bottom'].includes(s.verticalAlign)||!['horizontal','vertical-rl'].includes(s.direction)||!Number.isFinite(s.letterSpacing)||s.letterSpacing< -2||s.letterSpacing>20||!Number.isFinite(s.lineHeight)||s.lineHeight<.8||s.lineHeight>3||!/^#[0-9a-f]{6}$/i.test(s.color)||['wrap','italic','underline','strike'].some(k=>typeof s[k]!=='boolean'))throw new Error('文字排版参数无效。');validateParagraphV92(s);return s;}
 function transform(commands,fn){return commands.map(c=>{const n={...c};for(const[x,y]of [['x','y'],['cx','cy'],['c1x','c1y'],['c2x','c2y']])if(x in c)[n[x],n[y]]=fn(c[x],c[y]);return n;});}
 export const moveTextCommandsV76=(c,x,y)=>transform(c,(a,b)=>[a+x,b+y]);
 export function rotateTextCommandsV76(c,r,w,h){const a=r*Math.PI/180,co=Math.cos(a),si=Math.sin(a);return transform(c,(x,y)=>[(x-w/2)*co-(y-h/2)*si+w/2,(x-w/2)*si+(y-h/2)*co+h/2]);}
 export function textCommandBoundsV76(commands){let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;for(const c of commands)for(const[x,y]of [['x','y'],['cx','cy'],['c1x','c1y'],['c2x','c2y']])if(x in c){minX=Math.min(minX,c[x]);minY=Math.min(minY,c[y]);maxX=Math.max(maxX,c[x]);maxY=Math.max(maxY,c[y]);}return Number.isFinite(minX)?{minX,minY,maxX,maxY,w:maxX-minX,h:maxY-minY}:{minX:0,minY:0,maxX:0,maxY:0,w:0,h:0};}
 function rectangle(x,y,w,h){return[{op:'M',x,y},{op:'L',x:x+w,y},{op:'L',x:x+w,y:y+h},{op:'L',x,y:y+h},{op:'Z'}];}
 export function layoutTextV76(font,text,el){
- if(!font)throw new Error('字体尚未加载。');text=String(text).replace(/\r\n?/g,'\n');const s=textStyleV76(el.textStyleV76),fs=Number(el.fontSize||5),w=Number(el.w),h=Number(el.h);if(text.length>3000||!Number.isFinite(fs)||fs<1||fs>80||![w,h].every(n=>Number.isFinite(n)&&n>=4&&n<=1500))throw new Error('文字最多 3000 字符，字号 1–80 mm，文字框 4–1500 mm。');
+ if(!font)throw new Error('字体尚未加载。');const original=String(text),advanced=advancedTypographyV92(el);if(advanced){validateRichRunsV77(el.textRunsV77||[],original);const n=normalizeAdvancedTextV92(original,el);text=n.text;el=n.el;}else text=original.replace(/\r\n?/g,'\n');const s=textStyleV76(el.textStyleV76),fs=Number(el.fontSize||5),w=Number(el.w),h=Number(el.h);if(text.length>3000||!Number.isFinite(fs)||fs<1||fs>80||![w,h].every(n=>Number.isFinite(n)&&n>=4&&n<=1500))throw new Error('文字最多 3000 字符，字号 1–80 mm，文字框 4–1500 mm。');
+ if(advanced){validateRichRunsV77(el.textRunsV77||[],text);return layoutAdvancedTextV92(font,text,el,s,richFontV79);}
  if(el.textRunsV77?.length)return layoutRichTextV77(font,text,el,s);
  if(font.shaperV79)return layoutShapedTextV79(font,text,el,s,richFontV79);
  const sc=fs/font.unitsPerEm,slant=s.italic?Math.tan(13*Math.PI/180):0,advance=c=>Math.max(fs*.05,(font.advance[font.cmap(c.codePointAt(0))]||font.unitsPerEm*.5)*sc+s.letterSpacing),glyph=c=>transform(glyphCommands(font,font.cmap(c.codePointAt(0))||0),(x,y)=>[(x+y*slant)*sc,-y*sc]),rows=[],runs=[];let commands=[];

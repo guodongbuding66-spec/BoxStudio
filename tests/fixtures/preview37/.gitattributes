@@ -1,0 +1,5 @@
+# Preserve byte-identical native export oracles in patches and on Windows.
+*.pdf binary
+*.zip binary
+*.svg -text
+reference.json text eol=lf

@@ -1,0 +1,14 @@
+BoxStudio synthetic CMYK ICC test fixture — CC0 1.0 Universal.
+Generated only by make-cmyk-v88-test-profile.py, from original synthetic test
+tables and the installed LittleCMS engine. No third-party printer profile
+or manufacturer color calibration is included. The fixture is dedicated to
+the public domain under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+SHA-256 (committed fixture):
+526b2cb67b6650a1b05770c32963ae06bdcf019f6d867f08c1ea29e2d01bcbe0
+
+Testing only. Do not select it for commercial printing. Its color table is
+synthetic and intentionally nontrivial to catch incorrect or fake ICC
+color conversion. The application does not bundle it as a selectable press
+profile and never uses the fixture's model for actual export conversion.

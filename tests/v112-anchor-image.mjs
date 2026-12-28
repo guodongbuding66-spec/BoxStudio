@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';import{mkdir,writeFile,readFile}from'node:fs/promises';
+import{imageFixture112,samplesDir112}from'./v112-anchor-image-fixture.mjs';import{demoSizes111}from'./v111-anchored-fixture.mjs';
+import{registerFontV74}from'../src/fontSystemV74.js';import{anchoredResize111,resizeContext111}from'../src/anchoredResizeV111.js';import{fixedImageDpi112}from'../src/anchoredImageV112.js';import{buildProjectPackageV81,inspectProjectPackageV81}from'../src/projectPackageV81.js';import{buildDxf}from'../src/export.js';
+registerFontV74('lato',400,await readFile('assets/fonts-v74/lato-400.ttf'));
+const out='artifacts/v112-anchor-image';await mkdir(out,{recursive:true});let checks=0;const eq=(a,b)=>{assert.deepEqual(a,b);checks++};let combinations=0;
+for(const family of ['mailer-150010','side-seal-rsc'])for(const fit of ['contain','cover','stretch']){
+ const st=await imageFixture112(family,fit);const ctx=resizeContext111(st);const sizes=ctx.display.map((v,i)=>v+[36,18,8][i]);const e=st.elements.at(-1);
+ for(let a=0;a<9;a++){
+ const p=anchoredResize111(st,sizes,new Map([[e.id,{anchor:a,size:'fixed'}]]));const next=p.state.elements.at(-1);eq(next,{...e,x:170+36*(a%3)/2,y:32+(family==='mailer-150010'?18:8)*Math.floor(a/3)/2});eq(st.elements.at(-1).x,170);eq(fixedImageDpi112(next),fixedImageDpi112(e));eq(buildDxf(p.state),buildDxf({...p.state,elements:[]}));combinations++;
+ }
+}
+const s=await imageFixture112(),pol=new Map([['swatch-art',{anchor:8,size:'fixed'}]]),rev=anchoredResize111(s,demoSizes111,pol).state,bytes=(await buildProjectPackageV81('box',s,async()=>null)).bytes,sample=samplesDir112+'/Field-Swatches-150010.boxstudio.zip';if(process.argv.includes('--write-sample'))await writeFile(sample,bytes);eq((await inspectProjectPackageV81(await readFile(sample))).state.elements,s.elements);eq((await inspectProjectPackageV81((await buildProjectPackageV81('box',rev,async()=>null)).bytes)).state.elements,rev.elements);
+const rejected=[];const reject=(tag,change,policies=pol)=>{const q=structuredClone(s);change(q.elements.at(-1),q);const snapshot=JSON.stringify(q);assert.throws(()=>anchoredResize111(q,demoSizes111,policies));checks++;eq(snapshot,JSON.stringify(q));rejected.push(tag);};
+for(const [tag,change] of Object.entries({PNG:e=>e.mime='image/png',external:e=>e.src='https://example.invalid/fake.jpg',opacity:e=>e.opacity=.99,rotate:e=>e.r=45,metadata:e=>e.pixelWidth++,bytes:e=>e.assetBytes--,negativePixels:e=>e.pixelHeight=-1,pdf:e=>e.pdfSrc=e.src,flatten:e=>e.pdfTransparencyFlattened=true,profile:e=>e.spotInk='Gold',unknownFit:e=>e.fit='crop',unsafe:e=>e.x=2,overlap:e=>{e.x=34;e.y=62},qrQuiet:e=>{e.x=246;e.y=153},group:e=>e.boxGroupV85='set-1',lowDpi:e=>e.w=e.h=200,locked:e=>e.locked=true,hidden:e=>e.hidden=true})){reject(tag,change);}
+for(const [tag,hex]of[['EXIF','ffe1000245786966'],['ICC','ffe20002'],['progressive','ffc20002']])reject(tag,e=>{const b=Buffer.from(e.src.split(',')[1],'base64'),newb=Buffer.concat([b.subarray(0,2),Buffer.from(hex,'hex'),b.subarray(2)]);e.src='data:image/jpeg;base64,'+newb.toString('base64');e.assetBytes=newb.length;});
+reject('stretch frame',()=>{},new Map([['swatch-art',{anchor:0,size:'insets'}]]));reject('too many pictures',(e,q)=>{q.elements=[...Array(5)].map((_,i)=>({...e,id:'jpeg-'+i,x:12+i*45,y:10,w:20,h:15}));},new Map());
+reject('over aggregate 4 MiB',(e,q)=>{const original=Buffer.from(e.src.split(',')[1],'base64'),comment=Buffer.alloc(65537);comment.set([255,254,255,255]);const larger=Buffer.concat([original.subarray(0,2),...Array(22).fill(comment),original.subarray(2)]);q.elements=[0,1,2].map(i=>({...e,id:'lg'+i,x:10+i*70,y:10,assetBytes:larger.length,src:'data:image/jpeg;base64,'+larger.toString('base64')}));},new Map());
+await writeFile(out+'/model.json',JSON.stringify({checks,combinations,rejected},null,2));console.log('PASS R31 JPEG',checks,'checks;',combinations,'two-family/fit/anchor cases;',rejected.length,'reject cases');
+// Additional physical outputs isolated from scene controls. Match the RSC manufacturer's measured basis.
+const {buildProductionPdf}=await import('../src/export.js'),{buildSingleArtworkSvgV86}=await import('../src/imposedArtworkV86.js');
+const rscDir=out+'/rsc';await mkdir(rscDir,{recursive:true});for(const fit of ['contain','cover','stretch']){
+ const q=await imageFixture112('side-seal-rsc',fit);Object.assign(q.structure,{length:384,width:190,height:201});const plan=anchoredResize111(q,[424,216,219],new Map([['swatch-art',{anchor:8,size:'fixed'}]]));for(const [ext,v]of [['pdf',buildProductionPdf(plan.state)],['svg',buildSingleArtworkSvgV86(plan.state).svg],['dxf',buildDxf(plan.state)]])await writeFile(rscDir+'/'+fit+'.'+ext,v);
+}

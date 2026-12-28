@@ -13,6 +13,9 @@ try{
  await wait(()=>api()&&q('[data-v67-mode="mark"]'),'runtime');await document.fonts.ready;
  const editor=window.BoxStudioEditor,carton=JSON.stringify(editor.getState().elements),cartonHistory=editor.getHistory().index;
  click('[data-v67-mode="mark"]');await wait(()=>q('[data-mark-board]'),'mark workspace');
+ // Freeform resize assertions below intentionally disable the new default smart-corner snapping.
+ // Smart corner snapping is independently verified through real pointer gestures in v83-mark-tools-browser.mjs.
+ (await import('../src/standaloneMarkUiV67.js')).standaloneMarkUiV67.setSmartGuides(false);
  const sample=createMarkDocumentV67();sample.projectName='运输唛头 · 角点缩放';api().commitMarkState(sample);api().selectMarks(['label-up']);await settle();
  assert(q('[data-mark-board]').querySelectorAll('[data-mark-resize]').length===4,'Single selection exposes four corner handles');
  const startHistory=history();resize('label-up',8,8);await settle();assert(Math.abs(el('label-up').w-32)<.01&&el('label-up').w===el('label-up').h,'Corner drag resizes icon proportionally');

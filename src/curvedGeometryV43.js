@@ -43,7 +43,7 @@ export function arcToCubicsV43(raw,{kind=raw?.kind||'CUT'}={}){
 }
 
 export function nativeArcForDxfV43(raw,tolerance=1e-5){
-  const center=svgArcCenterV43(raw);if(!center||Math.abs(center.rx-center.ry)>Math.max(tolerance,Math.max(center.rx,center.ry)*1e-6))return null;const a1=deg(center.theta1),a2=deg(center.theta1+center.delta),norm=a=>((a%360)+360)%360;return center.delta>=0?{cx:center.cx,cy:center.cy,r:center.rx,start:norm(a1),end:norm(a2)}:{cx:center.cx,cy:center.cy,r:center.rx,start:norm(a2),end:norm(a1)};
+  const center=svgArcCenterV43(raw);if(!center||Math.abs(center.rx-center.ry)>Math.max(tolerance,Math.max(center.rx,center.ry)*1e-6))return null;const a1=deg(center.theta1+center.phi),a2=deg(center.theta1+center.delta+center.phi),norm=a=>((a%360)+360)%360;return center.delta>=0?{cx:center.cx,cy:center.cy,r:center.rx,start:norm(a1),end:norm(a2)}:{cx:center.cx,cy:center.cy,r:center.rx,start:norm(a2),end:norm(a1)};
 }
 
 export function curveRecordToCubicsV43(raw){

@@ -1,0 +1,6 @@
+BoxStudio 原创装饰插画 · V0.92
+The 24 compositions and their cubic/line paths in src/motifDataV92.js were
+authored specifically for BoxStudio. They are not copied, traced, scraped,
+or derived from commercial brand logos, icons, or template artwork. Free for
+personal and commercial packaging designs and derivative creative artwork.
+These decorative motifs are not regulatory, recycling, or certification marks.

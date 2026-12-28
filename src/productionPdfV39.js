@@ -1,3 +1,4 @@
+import {assertAuditedStructureExportV101,assertCorrugatedArtworkV101} from './structureProductionGateV101.js';
 import { buildProductionPdfV27, productionPdfV27Diagnostics } from './productionPdfV27.js';
 import { runPreflightV38 } from './preflightV38.js';
 import { buildStructuralTopologyV39, reconcileArtworkToTopologyV39, topologyProductionGateV39 } from './structuralTopologyV39.js';
@@ -33,7 +34,7 @@ export function buildProductionContextV39(state,{doc=null,curveSteps=18,toleranc
   return{schema:V39_PRODUCTION_SCHEMA,version:1,ok,topology,topologyGate,preflight,productionState:proxy.state,reconciled:proxy.reconciled,importedGeometry:proxy.importedGeometry,errors:uniqueErrors,warnings:uniqueWarnings,summary:{errors:uniqueErrors.length,warnings:uniqueWarnings.length,panels:topology.stats.faces,folds:topology.stats.foldTreeEdges,remappedArtwork:proxy.reconciled.remapped.length,orphanedArtwork:proxy.reconciled.orphaned.length}};
 }
 
-export function buildProductionPdfV39(state,options={}){
+export function buildProductionPdfV39(state,options={}){assertAuditedStructureExportV101(state);assertCorrugatedArtworkV101(state);
   const context=buildProductionContextV39(state,options);if(!context.ok){const codes=[...new Set(context.errors.map(x=>x.code))];throw Object.assign(new Error(`V0.39 Production PDF blocked: ${codes.join(', ')||'preflight failed'}`),{code:'V39_PRODUCTION_BLOCKED',context});}
   return buildProductionPdfV27(context.productionState);
 }

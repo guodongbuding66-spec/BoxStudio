@@ -5,3 +5,7 @@ vendor/bidi/bidi.mjs -whitespace
 *.gz binary
 *.wasm binary
 assets/packaging-v80/TWEMOJI-LICENSE -whitespace
+# Keep vendored LittleCMS wrapper and its upstream license files byte-identical.
+vendor/lcms-wasm-1.0.5/lcms.js -whitespace
+vendor/lcms-wasm-1.0.5/LICENSE* -whitespace
+*.icc binary

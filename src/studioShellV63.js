@@ -6,7 +6,7 @@ export const V63_PRODUCT_VERSION='V0.63';
 export const V63_ADVANCED_INSPECTOR_KEY='boxstudio-v63-inspector-advanced';
 export const V63_STAGES=Object.freeze([
   {id:'structure',tab:'Structure',label:'结构',hint:'尺寸 / 材料 / 刀版'},
-  {id:'artwork',tab:'Design',label:'Artwork',hint:'文字 / 图片 / 颜色'},
+  {id:'artwork',tab:'Design',label:'图文',hint:'文字 / 图片 / 颜色'},
   {id:'marks',tab:'Marks',label:'唛头',hint:'运输信息 / 批量变量'},
   {id:'proof',tab:'3D',label:'3D 校样',hint:'折叠 / 方向 / 外观'},
   {id:'preflight',tab:'Preflight',label:'检查',hint:'印前问题 / 风险'},
@@ -19,16 +19,17 @@ export function nextStageV63(tab='Design'){const current=stageForTabV63(tab),i=V
 export function preflightSummaryV63(results=[]){const counts={pass:0,warning:0,error:0,total:0};for(const item of results||[]){const key=['pass','warning','error'].includes(item?.severity)?item.severity:'warning';counts[key]++;counts.total++}counts.ready=counts.error===0;return counts}
 export function selectedContextV63(state={},geo={}){
   const element=(state.elements||[]).find(e=>e?.id===state.selectedId)||null;
-  const panelId=element?.panelId||state.linkedV49?.selectedPanelId||state.markEditorPanelId||null;
+  const continuous=element?.type==='cross-panel-artwork';
+  const panelId=continuous?null:element?.panelId||state.linkedV49?.selectedPanelId||state.markEditorPanelId||null;
   const panel=panelId?geo?.panelMap?.[panelId]:null;
   const type=element?.type||'panel';
-  const typeLabel=type==='image'?'图片 / Logo':type==='text'||type==='notice'?'文字':type==='barcode-qr-group'?'条码 + QR':type==='icon'?'搬运标识':element?'Artwork 对象':'面板';
+  const typeLabel=continuous?'连续图文':type==='image'?'图片 / Logo':type==='text'||type==='notice'?'文字':type==='barcode-qr-group'?'条码 + QR':type==='icon'?'搬运标识':element?'图文对象':'面板';
   return{
     elementId:element?.id||null,
     type,
     typeLabel,
     panelId:panel?.id||panelId||null,
-    panelLabel:panel?.label||panel?.id||panelId||'未选择面板',
+    panelLabel:continuous?'整版连续':panel?.label||panel?.id||panelId||'未选择面板',
     objectSize:element?{w:num(element.w),h:num(element.h),r:num(element.r)}:null,
     panelSize:panel?{w:num(panel.w),h:num(panel.h)}:null,
   };

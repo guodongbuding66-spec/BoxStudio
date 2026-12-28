@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {TEXT_PRESETS_V77,TEXT_PRESETS_ALL_V82} from '../src/textPresetsV77.js';
+import {saveSpecimenV82,readShelfV82,deleteSpecimenV82,textSpecimenV82} from '../src/personalSpecimensV82.js';
+import {editRunsV82,selectionV82,replaceStyleV82} from '../src/textEditsV82.js';
+import {validateRichRunsV77} from '../src/richTextLayoutV77.js';
+import {FONTS_V74,registerFontV74,fontGlyphIssuesV74} from '../src/fontSystemV74.js';
+import {resolveTextElementV79} from '../src/textResolveV79.js';
+const style=(start,end,color='#aabbcc')=>({start,end,color,fontId:'sans-sc',fontSize:6,bold:false,italic:false,underline:false,strike:false});
+assert.equal(TEXT_PRESETS_V77.length,24);assert.equal(TEXT_PRESETS_ALL_V82.length,48);assert.equal(new Set(TEXT_PRESETS_ALL_V82.map(p=>p.id)).size,48);
+for(const font of FONTS_V74)for(const w of [400,700])registerFontV74(font.id,w,readFileSync('assets/fonts-v74/'+font.id+'-'+w+'.ttf'));
+for(const p of TEXT_PRESETS_ALL_V82){const e=textSpecimenV82(p,120,54);validateRichRunsV77(e.textRunsV77,e.template);assert.deepEqual(fontGlyphIssuesV74(e,e.template),[],p.id);}
+const s=style(1,3);
+assert.deepEqual(editRunsV82('abcd','Xabcd',[s]),[style(2,4)]);assert.deepEqual(editRunsV82('abcd','abXcd',[s]),[style(1,4)]);
+assert.deepEqual(editRunsV82('abcd','acd',[s]),[style(1,2)]);assert.deepEqual(editRunsV82('abcd','ad',[s]),[]);
+assert.deepEqual(editRunsV82('aaa','aaaa',[style(1,2)],{start:0,end:0}),[style(2,3)]);
+assert.deepEqual(selectionV82('a😀{{sku}}Z',2,6),{start:1,end:10});
+assert.deepEqual(editRunsV82('A😀Z','A😁Z',[style(1,3)]),[style(1,3)]);
+assert.deepEqual(editRunsV82('A{{sku}}Z','A{{code}}Z',[style(1,8)]),[style(1,9)]);
+const e=resolveTextElementV79({template:'A{{code}}Z',textRunsV77:[style(1,9)]},{code:'ABCD'});assert.deepEqual(e.textRunsV77,[style(1,5)]);
+assert.deepEqual(replaceStyleV82([style(0,7)],{start:2,end:4}),[style(0,2),style(4,7)]);
+const storage={s:null,getItem(){return this.s},setItem(k,s){this.s=s}};
+const orig={...textSpecimenV82(TEXT_PRESETS_ALL_V82.at(-1),120,54),type:'text',id:'private-id',x:93,hidden:true};
+const row=saveSpecimenV82(storage,'Saved',orig,'user-test');assert.deepEqual(row.specimen.textRunsV77,orig.textRunsV77);assert.ok(!('id' in row.specimen)&&!('x' in row.specimen)&&!('hidden' in row.specimen));assert.deepEqual(readShelfV82(storage),[row]);
+assert.throws(()=>saveSpecimenV82(storage,'bad',{type:'image',w:34,h:12,src:'https://example.net/a.png'},'user-image'));
+deleteSpecimenV82(storage,'user-test');assert.deepEqual(readShelfV82(storage),[]);
+console.log('PASS: 48 unique type presets fit with real glyphs; rich edit ranges/variables/emoji and personal shelf persistence');

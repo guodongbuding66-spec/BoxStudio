@@ -1,0 +1,141 @@
+[
+  {
+    "key": "fefco-0427",
+    "structure": {
+      "template": "fefco-0427",
+      "sizeType": "internal",
+      "length": 300,
+      "width": 200,
+      "height": 70,
+      "thickness": 1.5,
+      "materialId": "corrugated-white",
+      "flute": "E",
+      "layers": 3,
+      "glue": 0,
+      "burstPsi": 0,
+      "tolerance": 2,
+      "print": "Artwork + Dieline",
+      "compensation": true,
+      "bleed": 3,
+      "safe": 5,
+      "cornerRadius": 0,
+      "flapTaper": 0,
+      "relief": 0,
+      "notch": 0,
+      "shoulder": 0
+    },
+    "geometry": "ef72b9f6011a7d9395fa9f7c19f6d6d4788e0032f895070a56470a0c9ae76c60",
+    "pdfDiagnostic": "504109ffd798cc72e207cb75f489adf129dc8c729dda0be278289aa910f83c82",
+    "dxfDiagnostic": "b4073a16fdc66465ad812631a5d80350f28965e7b29d66dbcc5c9ec4823b0e85",
+    "errors": [
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e5 crosses e17."
+      },
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e7 crosses e20."
+      }
+    ],
+    "width": 624.9,
+    "height": 650.2
+  },
+  {
+    "key": "fefco-0203",
+    "structure": {
+      "template": "fefco-0203",
+      "sizeType": "internal",
+      "length": 400,
+      "width": 300,
+      "height": 250,
+      "thickness": 3,
+      "materialId": "corrugated-kraft",
+      "flute": "B",
+      "layers": 3,
+      "glue": 35,
+      "burstPsi": 0,
+      "tolerance": 2,
+      "print": "Artwork + Dieline",
+      "compensation": true,
+      "bleed": 3,
+      "safe": 5,
+      "cornerRadius": 0,
+      "flapTaper": 0,
+      "relief": 0,
+      "notch": 0,
+      "shoulder": 0
+    },
+    "geometry": "bad7e0204c59349fb5a6a8bf7f01b6881346a61705ebe8462dd8f909a169e787",
+    "pdfDiagnostic": "2974344603859a8168dc6a41d5dd834d688dbc0be944a04561a8fdbe5c28bdda",
+    "dxfDiagnostic": "f6d435eeb7169080e7425f7e60a1c2b5116cad57f1227236aad1e113c9f744fe",
+    "errors": [
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e5 crosses e10."
+      },
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e9 crosses e11."
+      },
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e11 crosses e16."
+      },
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e18 crosses e22."
+      },
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e20 crosses e24."
+      },
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e24 crosses e28."
+      }
+    ],
+    "width": 1489,
+    "height": 901.6
+  },
+  {
+    "key": "auto-lock-bottom",
+    "structure": {
+      "template": "auto-lock-bottom",
+      "sizeType": "internal",
+      "length": 120,
+      "width": 60,
+      "height": 180,
+      "thickness": 0.5,
+      "materialId": "sbs-paperboard",
+      "flute": "CUSTOM",
+      "layers": 1,
+      "glue": 18,
+      "burstPsi": 0,
+      "tolerance": 1,
+      "print": "Artwork + Dieline",
+      "compensation": true,
+      "bleed": 3,
+      "safe": 4,
+      "cornerRadius": 0,
+      "flapTaper": 0,
+      "relief": 0,
+      "notch": 0,
+      "shoulder": 0
+    },
+    "geometry": "8d95f1805d2702632604002c02d9a6631f9189c0adb8dc25d122711fa2bd1921",
+    "pdfDiagnostic": "58d84741a3cf6d99c22c2770f85644222b91a6011355310e771e93dbff8e8f72",
+    "dxfDiagnostic": "18141d42796373b81c735ecc9ed0c87eb23e5b4a5626cc8e49d9e7074049a743",
+    "errors": [
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e2 crosses e7."
+      },
+      {
+        "code": "CUT_INTERSECTION",
+        "detail": "e3 crosses e4."
+      }
+    ],
+    "width": 416,
+    "height": 322.375
+  }
+]

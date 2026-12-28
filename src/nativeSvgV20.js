@@ -1,3 +1,5 @@
+import {assertAuditedStructureExportV101,assertCorrugatedArtworkV101} from './structureProductionGateV101.js';
+import {exactFillOnlyV91} from './exactArtboardSvgV91.js';
 import { generateGeometry } from './geometry.js';
 import { cleanSvg, downloadText } from './export.js';
 import { orderedElements } from './objectOrder.js';
@@ -17,7 +19,7 @@ function panelClipDef(id,panels=[]){return`<clipPath id="${id}" clipPathUnits="u
 function polygonClipDef(id,points=[]){return`<clipPath id="${id}" clipPathUnits="userSpaceOnUse"><polygon points="${pointsAttr(points)}"/></clipPath>`}
 function elementAppearance(el,geo,{cross=false}={}){const mark=el?.svgMark,a=mark?.appearance;if(!mark||!a?.primitives?.length)return null;const prefix=`v20-${idSafe(el.id)}`,panel=cross?null:geo?.panelMap?.[el.panelId];if(!cross&&!panel)return null;const offsetX=cross?0:num(panel.x),offsetY=cross?0:num(panel.y),m=matrixFor(el,mark,offsetX,offsetY),defs=[...localContainerDefs(a,prefix)],gradientIds={};for(const [gid,g] of Object.entries(a.gradients||{})){const id=`${prefix}-grad-${idSafe(gid)}`;gradientIds[gid]=id;defs.push(gradientMarkup(g,id))}
   const primitiveMarkup=(a.primitives||[]).map((p,i)=>{const fill=p.fill?.type==='gradient'?`url(#${gradientIds[p.fill.id]||''})`:String(p.fill?.color||'#000'),clip=p.clipId?` clip-path="url(#${prefix}-clip-${idSafe(p.clipId)})"`:'',mask=p.maskId?` mask="url(#${prefix}-mask-${idSafe(p.maskId)})"`:'',opacity=fmt(p.opacity??1);return`<polygon data-v20-primitive="${i}" points="${pointsAttr(p.points||[])}" fill="${esc(fill)}" fill-opacity="${opacity}"${clip}${mask}/>`}).join('');
-  const outlines=cross?(mark.lines||[]).map(l=>`<line x1="${fmt(l.x1)}" y1="${fmt(l.y1)}" x2="${fmt(l.x2)}" y2="${fmt(l.y2)}" stroke="#111" stroke-width="${fmt(Math.max(mark.width,mark.height)/220)}" fill="none"/>`).join(''):'';
+  const outlines=cross&&!exactFillOnlyV91(mark)?(mark.lines||[]).map(l=>`<line x1="${fmt(l.x1)}" y1="${fmt(l.y1)}" x2="${fmt(l.x2)}" y2="${fmt(l.y2)}" stroke="#111" stroke-width="${fmt(Math.max(mark.width,mark.height)/220)}" fill="none"/>`).join(''):'';
   let panelClip='';if(cross){panelClip=`${prefix}-panel-clip`;defs.push(panelClipDef(panelClip,Object.values(geo?.panelMap||{}).filter(p=>p&&num(p.w)>0&&num(p.h)>0)))}else{panelClip=`${prefix}-panel-clip`;defs.push(panelClipDef(panelClip,[panel]))}
   let bodyInner=`<g transform="${matrixText(m)}">${primitiveMarkup}${outlines}</g>`;if(cross){const cp=crossPanelClipPolygon(el);if(cp?.length){const cid=`${prefix}-editable-clip`;defs.push(polygonClipDef(cid,cp));bodyInner=`<g clip-path="url(#${cid})">${bodyInner}</g>`}}
   const body=`<g data-v20-source="${esc(el.id)}" clip-path="url(#${panelClip})">${bodyInner}</g>`;return{defs,body,gradientCount:Object.keys(gradientIds).length,primitiveCount:a.primitives.length,cross};
@@ -31,5 +33,5 @@ export function injectNativeSvgV20(baseSvgText,state,geo=generateGeometry(state.
   const base=String(baseSvgText||'');if(!/<\/svg>\s*$/i.test(base))throw new Error('Production SVG base document is invalid.');const layer=buildNativeSvgV20Layer(state,geo);return{svg:base.replace(/<\/svg>\s*$/i,`${layer.defs}${layer.body}</svg>`),stats:layer.stats};
 }
 
-export function buildProductionSvgV20(svgEl,state){if(!svgEl)throw new Error('2D design SVG is not available. Open the Design workspace before exporting native SVG appearance.');const base=cleanSvg(svgEl,state.exportOptions||{});return injectNativeSvgV20(base,state).svg}
+export function buildProductionSvgV20(svgEl,state){assertAuditedStructureExportV101(state);assertCorrugatedArtworkV101(state);if(!svgEl)throw new Error('2D design SVG is not available. Open the Design workspace before exporting native SVG appearance.');const base=cleanSvg(svgEl,state.exportOptions||{});return injectNativeSvgV20(base,state).svg}
 export function exportProductionSvgV20(svgEl,state){downloadText('boxstudio-v20-native-gradient.svg',buildProductionSvgV20(svgEl,state),'image/svg+xml;charset=utf-8')}

@@ -1,3 +1,5 @@
+import {isV93EngineTemplate} from './parametricTemplatesV93.js';
+import {generateGeometry} from './geometry.js';
 import {isV80EngineTemplate} from './parametricTemplatesV80.js';
 import {isV78EngineTemplate} from './parametricTemplatesV78.js';
 import { STANDARD_TEMPLATE_CATALOG } from './templates.js';
@@ -39,11 +41,11 @@ export function prepareTemplateStateV47(currentState,templateId,quickSize={}){
   const next=cloneState(currentState),preset=stateForTemplate(templateId,next.variables),sizeInput={...preset.structure,...quickSize};
   const quickOwnsThickness=Object.prototype.hasOwnProperty.call(quickSize,'thickness')&&quickSize.thickness!==undefined&&quickSize.thickness!==null&&String(quickSize.thickness).trim()!=='';
   if(!quickOwnsThickness&&(Object.prototype.hasOwnProperty.call(quickSize,'flute')||Object.prototype.hasOwnProperty.call(quickSize,'materialId')))delete sizeInput.thickness;
-  const size=sanitizeQuickSizeV47(sizeInput);
+  const size=sanitizeQuickSizeV47(sizeInput);if(isV93EngineTemplate(templateId)){size.sizeType=sizeInput.sizeType;size.length=Number(sizeInput.length);size.width=Number(sizeInput.width);size.height=Number(sizeInput.height);size.thickness=Number(sizeInput.thickness??size.thickness);}
   for(const key of ['reviewV35','linkedV49','foldAuthoringV50','foldSequenceV51'])delete next[key];
-  next.structure={...preset.structure,...size,template:templateId};next.elements=preset.elements;next.variables={...preset.variables};next.selectedId=preset.selectedId;next.projectName=`${found.nameZh||found.name} / Free Project`;next.page='editor';next.editorTab='Structure';next.foldProgress=100;next.savedAt=new Date().toISOString();next.projectId='';next.projectRemoteRevision=0;
+  next.structure={...preset.structure,...size,template:templateId};if(isV93EngineTemplate(templateId)){generateGeometry(next.structure);next.syncDimensions=false;delete next.dielineV38;delete next.topologyV39;}next.elements=preset.elements;next.variables={...preset.variables};next.selectedId=preset.selectedId;next.projectName=`${found.nameZh||found.name} / Free Project`;next.page='editor';next.editorTab='Structure';next.foldProgress=100;next.savedAt=new Date().toISOString();next.projectId='';next.projectRemoteRevision=0;
   if(next.syncDimensions){const unit=String(next.variables.dimensionUnit||'MM').toUpperCase(),factor=unit==='INCH'?1/25.4:unit==='CM'?1/10:1;for(const key of ['length','width','height'])next.variables[key]=(next.structure[key]*factor).toFixed(unit==='INCH'?2:unit==='CM'?1:0);}
-  if(isV71EngineTemplate(templateId)||isV78EngineTemplate(templateId)||isV80EngineTemplate(templateId))Object.assign(next,artworkProfileV71(next.structure));
+  if(isV71EngineTemplate(templateId)||isV78EngineTemplate(templateId)||isV80EngineTemplate(templateId)||isV93EngineTemplate(templateId))Object.assign(next,artworkProfileV71(next.structure));
   return next;
 }
 

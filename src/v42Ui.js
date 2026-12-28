@@ -1,3 +1,4 @@
+import {mergeStructureDefaultsV101} from './structureRevisionV101.js';
 import {setUiVersion} from './uiVersion.js';
 import { STORAGE_KEY, defaultState } from './model.js';
 import { generateGeometry, defaultsForTemplate } from './geometry.js';
@@ -29,7 +30,7 @@ function readState(){
 }
 function writeState(state){state.savedAt=new Date().toISOString();localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
 function templateById(id){return V32_TEMPLATE_CATALOG.find(t=>t.id===id)||{id,code:id,name:id,nameZh:id,standard:'CUSTOM',status:'implemented',category:'custom',tags:[]}}
-function structureForTemplate(id){const current=readState();return current.structure?.template===id?{...defaultsForTemplate(id),...current.structure}:defaultsForTemplate(id)}
+function structureForTemplate(id){const current=readState();return current.structure?.template===id?mergeStructureDefaultsV101(defaultsForTemplate(id),current.structure):defaultsForTemplate(id)}
 function capabilities(id){return CAPABILITIES[id]||[]}
 function fmtMm(v){return `${n(v).toFixed(1)} mm`}
 

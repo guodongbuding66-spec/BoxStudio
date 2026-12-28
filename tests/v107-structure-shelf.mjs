@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {cleanRecipe,describeNet,parseLocalShelf,checkedShelf,exportShelf,proposeImport,writeShelf,SHELF_KEY,MAX_BYTES} from '../src/structureShelfV107.js';
+import {openNetProject} from '../src/dielineBenchV82.js';
+import {defaultState} from '../src/model.js';
+import {buildDxfV38,buildDielinePdfV38,buildDielineSvgV38} from '../src/productionExportV38.js';
+const out='artifacts/v107-structure-shelf',checks=[];await mkdir(out,{recursive:true});
+const test=(n,fn)=>{fn();checks.push(n);},asyncTest=async(n,fn)=>{await fn();checks.push(n);};
+const r={width:133.125,height:79.25,faces:[{parent:'base',side:'left',depth:21.375,label:'侧翼'},{parent:'base',side:'top',depth:17.625,label:'翻盖'},{parent:'face-2',side:'top',depth:11.5,label:'末端'}]},one={id:'synthetic-net-1',name:'折叠样板',folder:'测试结构',recipe:r};
+const straight=cleanRecipe(r),v=describeNet(r),before=JSON.stringify(defaultState),invalid=[
+ {...r,width:'55'},{...r,height:Infinity},{...r,width:10.0005},{...r,faces:[]},{...r,faces:Array(48).fill(r.faces[0])},{...r,elements:[]},{...r,faces:[{...r.faces[0],parent:'face-1'}]},{...r,faces:[{...r.faces[0],side:'x'}]},{...r,faces:[r.faces[0],r.faces[0]]},{...r,faces:[...r.faces,{parent:'face-2',side:'left',depth:45}]},{...r,faces:[{...r.faces[0],label:'a'.repeat(41)}]},{...r,faces:[{...r.faces[0],rawGeometry:{}}]}];
+test('4 panels, 3 creases, 10 cuts, true mm extents',()=>assert.deepEqual([v.w,v.h,v.faces,v.cut,v.crease],[164.5,118.375,4,10,3]));
+for(const [i,bad]of invalid.entries())test('malformed/rejected source '+i,()=>assert.throws(()=>cleanRecipe(bad)));
+for(const [i,bad]of [null,[one,one],[{...one,id:'bad!!'}],[{...one,name:''}],[{...one,folder:'x'.repeat(33)}],[{...one,data:'private'}],Array.from({length:61},(_,i)=>({...one,id:'i'+i,name:'n'+i}))].entries())test('invalid shelf '+i,()=>assert.throws(()=>checkedShelf(bad)));
+test('empty and malformed local storage distinguished',()=>{assert.deepEqual(parseLocalShelf(null),[]);for(const s of ['', '{}','bad','null'])assert.throws(()=>parseLocalShelf(s));});
+const encoded=await exportShelf([one]),file=JSON.parse(encoded);
+await asyncTest('valid portable content then duplicate no-op',async()=>{const p=await proposeImport([],encoded);assert.deepEqual(p.rows,[one]);assert.deepEqual(p.added,[{name:one.name,folder:one.folder}]);assert.equal((await proposeImport(p.rows,encoded)).skipped,1);});
+for(const [i,bad] of [JSON.stringify({...file,version:8}),JSON.stringify({...file,units:'in'}),JSON.stringify({...file,sha256:'f'.repeat(64)}),JSON.stringify({...file,elements:[]}),encoded.replace('133.125','133.127'),'x'.repeat(MAX_BYTES+1)].entries())await asyncTest('invalid portable file '+i,()=>assert.rejects(()=>proposeImport([one],bad)));
+await asyncTest('conflicting id rejected before any mutation',async()=>{const text=await exportShelf([{...one,name:'different'}]),current=[structuredClone(one)];await assert.rejects(()=>proposeImport(current,text));assert.deepEqual(current,[one]);});
+const map=new Map(),store={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)},rows=writeShelf(store,null,[one]),first=store.getItem(SHELF_KEY);
+test('read and stale concurrent write',()=>{assert.deepEqual(parseLocalShelf(first),[one]);assert.throws(()=>writeShelf(store,null,[]));assert.equal(store.getItem(SHELF_KEY),first);});
+test('injected storage-full leaves original untouched',()=>{assert.throws(()=>writeShelf({...store,setItem:()=>{throw Error('storage full');}},first,[]));assert.equal(store.getItem(SHELF_KEY),first);});
+test('duplicate name same directory blocked; different directory accepted',()=>{assert.throws(()=>checkedShelf([one,{...one,id:'two'}]));assert.equal(checkedShelf([one,{...one,id:'two',folder:'另一个目录'}]).length,2);});
+const current=structuredClone(defaultState);current.projectName='PRIVATE_CLIENT';current.variables={secret:'PRIVATE_ORDER'};current.elements=[{id:'PRIVATE_ART'}];const a=openNetProject(current,r),b=openNetProject(current,(await proposeImport([],encoded)).rows[0].recipe);
+test('no inherited artwork, private fields or mutations',()=>{assert.equal(JSON.stringify(defaultState),before);assert.deepEqual(a.elements,[]);assert.equal(a.variables.secret,undefined);assert.doesNotMatch(encoded,/PRIVATE|elements|variables|paperV77/);assert.doesNotMatch(JSON.stringify(b),/PRIVATE_CLIENT|PRIVATE_ORDER|PRIVATE_ART/);});
+test('identical native CUT, CREASE, SVG, DXF and PDF after transfer',()=>{assert.deepEqual(a.dielineV38,b.dielineV38);assert.equal(buildDxfV38(a.dielineV38),buildDxfV38(b.dielineV38));assert.equal(buildDielineSvgV38(a.dielineV38),buildDielineSvgV38(b.dielineV38));assert.deepEqual(buildDielinePdfV38(a.dielineV38),buildDielinePdfV38(b.dielineV38));});
+test('native fold graph survives transfer, and changing a child depth creates different geometry',()=>{assert.deepEqual(a.structure.importedGeometry.foldCandidates,b.structure.importedGeometry.foldCandidates);assert.equal(a.structure.importedGeometry.foldCandidates.length,3);const edited=structuredClone(r);edited.faces[2].depth=20;assert.equal(describeNet(edited).h,126.875);assert.notEqual(buildDxfV38(openNetProject(current,edited).dielineV38),buildDxfV38(a.dielineV38));assert.equal(r.faces[2].depth,11.5);});
+await writeFile(out+'/model.json',JSON.stringify({checks,example:v},null,2));console.log('PASS R26 native net shelf model:',checks.length,'checks');

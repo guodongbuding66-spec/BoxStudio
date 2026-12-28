@@ -1,5 +1,6 @@
 import {createMarkDocumentV67,parseMarkDocumentV67,buildMarkSvgV67} from '../src/standaloneMarksV67.js';
-import {HANDLING_SYMBOLS_V72} from '../src/handlingSymbolsV72.js';
+import {HANDLING_SYMBOLS_V72,LEGACY_HANDLING_SYMBOLS_V72} from '../src/handlingSymbolsV72.js';
+import {symbolCatalogV95,findSymbolsV95} from '../src/symbolCatalogV95.js';
 import {CODE_TYPES_V72} from '../src/codeGeneratorV72.js';
 const checks=[],downloads=[],q=s=>document.querySelector(s),api=()=>window.BoxStudioV69;
 const check=(value,label)=>{if(!value)throw new Error(label);checks.push(label);document.body.dataset.v72Progress=JSON.stringify(checks);};
@@ -14,9 +15,9 @@ async function capture(selector,mime,name){const start=blobs.length;click(select
 try{
  await wait(()=>api()&&window.BoxStudioV71&&q('[data-v67-mode="mark"]'),'production runtime');await document.fonts.ready;
  click('[data-v67-mode="mark"]');await wait(()=>q('[data-mark-board]'),'standalone marks');api().commitMarkState(createMarkDocumentV67('blank'));await settle();
- click('[data-library-tab="symbols"]');check(document.querySelectorAll('[data-symbol]').length===17,'All seventeen actual carton symbols are available');
+ click('[data-library-tab="symbols"]');check(document.querySelectorAll('[data-symbol]').length===HANDLING_SYMBOLS_V72.length&&LEGACY_HANDLING_SYMBOLS_V72.every(t=>q('[data-symbol="'+t.id+'"]')),'All current real symbols and original seventeen remain available');
  check([...document.querySelectorAll('[data-symbol] svg')].every(s=>s.querySelector('path')),'Cards contain real vector icons');
- change('[data-symbol-search]','堆码','input');check(document.querySelectorAll('[data-symbol]').length===4,'Symbol search filters the stacking markers');
+ change('[data-symbol-search]','堆码','input');check(document.querySelectorAll('[data-symbol]').length===findSymbolsV95(symbolCatalogV95(),{search:'堆码'}).length&&['stackLimit','stackHeight','stackWeight','noStack'].every(id=>q('[data-symbol="'+id+'"]')),'Expanded symbol search still includes all four original stacking markers');
  click('[data-symbol="stackLimit"]');await settle();check(state().elements[0].icon==='stackLimit','Layer marker inserts a real editable object');
  const oldSvg=buildMarkSvgV67(state());change('[name="stackLimit"]',7);submit('[data-mark-properties]');await settle();check(state().elements[0].stackLimit===7&&buildMarkSvgV67(state())!==oldSvg,'Editing layer count changes the vector artwork');
  const history=api().getMarkHistory().index;change('[name="stackLimit"]',0);submit('[data-mark-properties]');check(state().elements[0].stackLimit===7&&api().getMarkHistory().index===history&&q('[data-property-error]').textContent,'Invalid layer count leaves state and history intact');change('[name="stackLimit"]',7);

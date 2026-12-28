@@ -280,7 +280,7 @@ function generateMailer150010(input) {
   const panels=[...bodyPanels,...flapPanels];
   const panelMap=Object.fromEntries(panels.map(p=>[p.id,p]));
   return {
-    template:'mailer-150010', structure:s, manufacturing:m, width,height,margin,flap:H,bodyY:yBase,bodyBottom:yBase+W,
+    template:'mailer-150010', foldRoot:'base', structure:s, manufacturing:m, width,height,margin,flap:H,bodyY:yBase,bodyBottom:yBase+W,
     bodyPanels,flapPanels,panels,panelMap,cutLines,creaseLines,perfLines:[],glueLines:[],
     documentTitle:'Mailer / Flip-top 150010 Parametric Base',
     reference:{inside:'300×200×60 mm',manufacture:'315×202×62 mm',outside:'316×204.5×63 mm',designArea:'576×590 mm',material:'E-flute 1.5 mm'},

@@ -1,3 +1,6 @@
+import {BRAND_DESIGNS_V86,createBrandDesignV86} from './brandDesignV86.js';
+import {PREMIUM_DESIGNS_V84,createPremiumDesignV84} from './premiumDesignsV84.js';
+import {INDUSTRY_PRESETS_V82,createIndustryProjectV82} from './industryTemplatesV82.js';
 import {fitPolygonTemplateV80} from './templateFitV80.js';
 import {INDUSTRY_PRESETS_V80,createIndustryProjectV80} from './industryTemplatesV80.js';
 import {INDUSTRY_PRESETS_V79,createIndustryProjectV79} from './industryTemplatesV79.js';
@@ -41,9 +44,16 @@ export const DESIGN_PRESETS_V71=Object.freeze([
 ]);
 export const DESIGN_PRESETS_ALL_V79=Object.freeze([...DESIGN_PRESETS_V71,...INDUSTRY_PRESETS_V79]);
 export const DESIGN_PRESETS_ALL_V80=Object.freeze([...DESIGN_PRESETS_ALL_V79,...INDUSTRY_PRESETS_V80]);
-const category=id=>({care:'护理',food:'食品',gift:'礼品',industrial:'工业',minimal:'极简'})[id]||id;
+export const DESIGN_PRESETS_ALL_V82=Object.freeze([...DESIGN_PRESETS_ALL_V80,...INDUSTRY_PRESETS_V82]);
+export const DESIGN_PRESETS_ALL_V84=Object.freeze([...PREMIUM_DESIGNS_V84,...DESIGN_PRESETS_ALL_V82]);
+export const DESIGN_PRESETS_ALL_V86=Object.freeze([...BRAND_DESIGNS_V86,...DESIGN_PRESETS_ALL_V84]);
+const category=id=>({electronics:'电子数码',hardware:'五金工具',office:'办公文具',home:'家居日用',shipping:'电商物流',care:'护理',food:'食品',gift:'礼品',industrial:'工业',minimal:'极简'})[id]||id;
 export const designCategoryLabelV71=category;
-export function createArtworkProjectV71(current,presetId,{templateId=current.structure?.template||'straight-tuck-end',title}={}){
+export function createArtworkProjectV71(current,presetId,{templateId,title}={}){
+ const brand=BRAND_DESIGNS_V86.find(p=>p.id===presetId);if(brand)return createBrandDesignV86(current,brand,{templateId,title});
+ const premium=PREMIUM_DESIGNS_V84.find(p=>p.id===presetId);if(premium)return createPremiumDesignV84(current,premium,{templateId,title});
+ const original=INDUSTRY_PRESETS_V82.find(p=>p.id===presetId);if(original)return createIndustryProjectV82(current,original,{templateId,title});
+ templateId=templateId||current.structure?.template||'straight-tuck-end';
  const newer=INDUSTRY_PRESETS_V80.find(p=>p.id===presetId);if(newer)return fitPolygonTemplateV80(createIndustryProjectV80(current,newer,{templateId,title}));
  const industry=INDUSTRY_PRESETS_V79.find(p=>p.id===presetId);if(industry)return fitPolygonTemplateV80(createIndustryProjectV79(current,industry,{templateId,title}));
  const preset=DESIGN_PRESETS_V71.find(p=>p.id===presetId);if(!preset)throw new Error('设计模板不存在。');

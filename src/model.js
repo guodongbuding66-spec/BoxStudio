@@ -1,3 +1,4 @@
+import {isV93EngineTemplate} from './parametricTemplatesV93.js';
 import { defaultStructure, defaultsForTemplate } from './geometry.js';
 import {isV71EngineTemplate} from './parametricTemplatesV71.js';
 
@@ -44,7 +45,7 @@ export const foldingCartonElements = [
 
 export const defaultElements=rscElements;
 export function elementsForTemplate(template='side-seal-rsc'){
-  if(isV71EngineTemplate(template))return [];
+  if(isV71EngineTemplate(template)||isV93EngineTemplate(template))return [];
   if(template==='mailer-150010'||template==='fefco-0427')return structuredClone(mailerElements);
   if(template==='reverse-tuck-end'||template==='auto-lock-bottom')return structuredClone(foldingCartonElements);
   return structuredClone(rscElements);

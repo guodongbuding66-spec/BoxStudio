@@ -1,0 +1,12 @@
+@echo off
+cd /d "%~dp0"
+where node >nul 2>nul
+if errorlevel 1 (
+  echo Please install Node.js first: https://nodejs.org/
+  pause
+  exit /b 1
+)
+node serve-preview.mjs --open
+set EXIT_CODE=%ERRORLEVEL%
+pause
+exit /b %EXIT_CODE%

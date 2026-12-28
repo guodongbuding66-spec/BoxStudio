@@ -1,0 +1,14 @@
+Static unmodified npm package distribution files:
+  lcms-wasm@1.0.5 https://registry.npmjs.org/lcms-wasm/-/lcms-wasm-1.0.5.tgz
+  npm integrity: sha512-bQpBF4BvoHY//Gq7k67VD9l+BEk6dmaROAB+ci83ZajOurOUPAcwfi3z5VzzAf27qccIE867kYc+jk6/wPelcA==
+  wrapper source: https://github.com/mattdesl/lcms-wasm/tree/762214c66e907674c8a5538223c624291f5039dd
+  Little-CMS submodule: https://github.com/mm2/Little-CMS/tree/c2a54017d73080f97c5cd34a78ff2fb51564aade
+  engine version constant: LCMS_VERSION = 2160 (LittleCMS 2.16)
+  lcms.js SHA-256: 1a5c8f81186211856ba7c5d6841e35fe3fa901b857a247f72318e1652c5e1cec
+  lcms.wasm SHA-256: dbcbee3fb3a49459a60bb6b29d6ab25fe7c219b0cc0c2b9579c0cc78f7390ddd
+
+Both wrapper and core use MIT; license notices included. The upstream build
+compiles only Little-CMS/src/*.c with Emscripten (no plugins; filesystem off).
+Taken with npm pack --ignore-scripts, no upstream build or install scripts run.
+No printer ICC profile is distributed here. A local user-supplied output ICC
+profile is required, and the exact selected bytes are embedded in the PDF.

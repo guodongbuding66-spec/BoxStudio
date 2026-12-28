@@ -1,3 +1,6 @@
+import {handlingParamsV72} from './handlingSymbolsV72.js';
+import {isCompoundPathV87,compoundInsidePanelV87,compoundProductionIssuesV87,visibleCompoundPathV87} from './compoundPathV87.js';
+import {isArtworkPathV86,pathInsidePanelV86,pathProductionIssuesV86,visibleArtworkPathV86} from './artworkPathV86.js';
 import {barcodeChecksV70} from './barcodeGroupV70.js';
 import { isPackageNoticeVisible } from './variables.js';
 import { elementInsidePanel, elementInsideSafeArea, generateGeometry } from './geometry.js';
@@ -81,8 +84,13 @@ export function runPreflight(state) {
     }
   }
 
-  const visibleElements = state.elements.filter(e => !(e.type==='notice' && !isPackageNoticeVisible(v)));
-  const out = visibleElements.filter(e => !elementInsidePanel(e,geo));
+  const visibleElements = state.elements.filter(e => !(e.type==='notice' && !isPackageNoticeVisible(v))&&(!isArtworkPathV86(e)||visibleArtworkPathV86(e,state))&&(!isCompoundPathV87(e)||visibleCompoundPathV87(e,state)));
+  const iconIssues=[];
+  for(const e of visibleElements.filter(e=>e.type==='icon'&&!e.hidden&&!state.hiddenGroups?.marks&&!state.hiddenGroups?.[e.group]))try{handlingParamsV72(e);}catch(error){iconIssues.push(e.id+'：'+error.message);}
+  if(iconIssues.length)r.push({severity:'error',title:'运输标识',detail:iconIssues.join('；')});
+  const out = visibleElements.filter(e => !(isArtworkPathV86(e)?pathInsidePanelV86(e,geo):isCompoundPathV87(e)?compoundInsidePanelV87(e,geo):elementInsidePanel(e,geo)));
+  const compounds=compoundProductionIssuesV87(state,geo);if(compounds.paths.length)r.push({severity:compounds.issues.length?'error':'pass',title:'复合布尔印刷路径',detail:compounds.issues.length?compounds.issues.map(e=>e.id+'：'+e.message).join('；'):'实时 '+compounds.live+' · 展平 '+compounds.flat+' · 精确轮廓 '+compounds.exact+' · 交叉近似轮廓 '+compounds.approx+' · even-odd'});
+  const paths=pathProductionIssuesV86(state,geo);if(paths.paths.length)r.push({severity:paths.issues.length?'error':'pass',title:'原生印刷路径',detail:paths.issues.length?paths.issues.map(e=>e.id+'：'+e.message).join('；'):'闭合 '+paths.closed+' · 开放 '+paths.open+' · 节点/填描/物理边界均有效'});
   r.push({
     severity: out.length ? 'warning' : 'pass',
     title: '对象边界检查',
@@ -105,8 +113,8 @@ export function runPreflight(state) {
   }
   r.push({ severity:'warning', title:'结构补偿状态', detail:s.template==='imported'?`当前为导入 ${geo.structure?.importedGeometry?.source||'Vector'} 刀版。支持 SVG/DXF/PDF/PDF-compatible AI、原生曲线、Fold 人工确认、自由 Polygon Panel 和拓扑检查；仍须核对折叠方向和工厂补偿。`:s.template==='mailer-150010'?'Mailer 150010 当前按公开参考尺寸校准设计区与基础几何；不同纸板/设备的压线与锁扣补偿仍需包装工程师确认。':s.template==='side-seal-rsc'?'当前为基础参数化侧封箱/RSC 补偿模型。源 PDF 未提供完整压线补偿表，正式刀模需由包装工程师确认。':'当前为参数化工程模型。独立部件、纸厚和装配间隙需经纸板与刀模实物打样确认。' });
 
-  const rotated = visibleElements.filter(e=>Math.abs(Number(e.r)||0) > 0.001);
-  r.push({ severity:rotated.length?'warning':'pass', title:'PDF 旋转兼容', detail:rotated.length?`Production PDF 暂不应用对象旋转：${rotated.map(x=>x.id).join(', ')}；SVG/PNG 会保留旋转。`:'当前无旋转对象，PDF 与 SVG 几何一致' });
+  const rotated = visibleElements.filter(e=>Math.abs(Number(e.r)||0) > 0.001&&e.type!=='icon');
+  r.push({ severity:rotated.length?'warning':'pass', title:'PDF 旋转兼容', detail:rotated.length?`Production PDF 暂不应用对象旋转：${rotated.map(x=>x.id).join(', ')}；SVG/PNG 会保留旋转。`:visibleElements.some(e=>e.type==='icon'&&Math.abs(Number(e.r)||0)>.001)?'原生运输标识的旋转由 PDF 与 SVG 保留':'当前无旋转对象，PDF 与 SVG 几何一致' });
 
   const renderedText=visibleElements.filter(e=>e.template).map(e=>String(e.template).replace(/{{\s*(\w+)\s*}}/g,(_,k)=>String(v[k]??'')));
   const vectorUnsupported=renderedText.filter(t=>!supportsVectorText(t));

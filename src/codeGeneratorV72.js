@@ -1,3 +1,5 @@
+import {printedBoxObstacleV106} from './boxCodeStrokeV106.js';
+import {markSafeBoundsV99} from './markTransformV99.js';
 import bwip from '../vendor/bwip-js/bwip-js-gen.mjs';
 import {renderTemplate,isPackageNoticeVisible} from './variables.js';
 
@@ -38,18 +40,27 @@ export function generatedCodeLayoutV72(el,variables={}){
 export function generatedCodeSvgV72(el,variables={}){const l=generatedCodeLayoutV72(el,variables),n=v=>+v.toFixed(6);return `<rect width="${l.w}" height="${l.h}" fill="#fff"/><g fill="#000">${l.rects.map(r=>`<rect x="${n(r.x)}" y="${n(r.y)}" width="${n(r.w)}" height="${n(r.h)}"/>`).join('')}</g>${l.label?`<text x="${l.w/2}" y="${l.labelY}" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="${l.fontSize}" fill="#000">${escape(l.label)}</text>`:''}`;}
 export function generatedCodeFileSvgV72(el,variables={}){return`<svg xmlns="http://www.w3.org/2000/svg" width="${el.w}mm" height="${el.h}mm" viewBox="0 0 ${el.w} ${el.h}">${generatedCodeSvgV72(el,variables)}</svg>`;}
 export function validateGeneratedCodeV72(el,variables={}){return generatedCodeLayoutV72(el,variables);}
+function standaloneCodeObstacleV99(e,state){
+ if(state.schema==='boxstudio-standalone-mark'){
+  // A declared physical-stroke obstacle may never silently fall back to its
+  // narrow raw frame. Invalid new markers block insertion and preflight.
+  if(Object.hasOwn(e,'outlineStrokeV100'))return markSafeBoundsV99(e);
+  if(e.r){try{return markSafeBoundsV99(e);}catch{/* Invalid legacy rotation separately fails standalone preflight. */}}
+ }
+ return{x:e.x,y:e.y,w:e.w,h:e.h};
+}
 export function generatedCodeChecksV72(state){
  const visible=(state.elements||[]).filter(e=>!e.hidden&&!state.hiddenGroups?.[e.group]&&!(e.type==='notice'&&!isPackageNoticeVisible(state.variables))),codes=visible.filter(e=>e.type==='generated-code'),errors=[];
  for(const e of codes){try{generatedCodeLayoutV72(e,state.variables||{});}catch(err){errors.push({elementId:e.id,severity:'error',code:'CODE_ENCODING',message:`${e.id}：${err.message}`});}
   if(Number(e.r))errors.push({elementId:e.id,severity:'error',code:'CODE_ROTATION',message:'编码对象请保持正向，避免任意角度旋转。'});
-  for(const other of visible)if(other.id!==e.id&&other.panelId===e.panelId&&!other.v61PanelFill&&e.x<other.x+other.w&&e.x+e.w>other.x&&e.y<other.y+other.h&&e.y+e.h>other.y)errors.push({elementId:e.id,severity:'error',code:'CODE_OVERLAP',message:`${e.id} 与 ${other.id} 重叠，请为编码及留白区域保留空间。`});
+  for(const other of visible){if(other.id===e.id||other.panelId!==e.panelId||other.v61PanelFill)continue;try{const b=state.structure&&state.schema!=='boxstudio-standalone-mark'&&e.codeType==='qrcode'?printedBoxObstacleV106(other):standaloneCodeObstacleV99(other,state);if(e.x<b.x+b.w&&e.x+e.w>b.x&&e.y<b.y+b.h&&e.y+e.h>b.y)errors.push({elementId:e.id,severity:'error',code:'CODE_OVERLAP',message:`${e.id} 与 ${other.id} 重叠，请为编码及留白区域保留空间。`});}catch(error){errors.push({elementId:e.id,severity:'error',code:'CODE_OBSTACLE_INVALID_V100',message:`${other.id}：${error.message}`});}}
  }
  return errors;
 }
 export function insertGeneratedCodeV72(state,config){
  const next=structuredClone(state),e={id:'code-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)),type:'generated-code',group:'marks',panelId:'label',r:0,codeType:config.codeType,codeValue:String(config.codeValue),codeShowText:config.codeShowText!==false,w:Number(config.w),h:Number(config.h)};generatedCodeLayoutV72(e,next.variables);
  if(e.w>next.artboard.width-16||e.h>next.artboard.height-16)throw new Error('当前画布安全区放不下该编码，请增大画布或调整尺寸。');
- const occupied=(next.elements||[]).filter(x=>!x.hidden&&!(x.type==='notice'&&!isPackageNoticeVisible(next.variables))),xs=[8,...occupied.map(o=>o.x+o.w+3)],ys=[8,...occupied.map(o=>o.y+o.h+3)];let found=false;
+ const occupied=(next.elements||[]).filter(x=>!x.hidden&&!(x.type==='notice'&&!isPackageNoticeVisible(next.variables))).map(x=>standaloneCodeObstacleV99(x,next)),xs=[8,...occupied.map(o=>o.x+o.w+3)],ys=[8,...occupied.map(o=>o.y+o.h+3)];let found=false;
  for(const y of ys){for(const x of xs){if(x+e.w>next.artboard.width-8||y+e.h>next.artboard.height-8)continue;if(occupied.some(o=>x<o.x+o.w+2&&x+e.w+2>o.x&&y<o.y+o.h+2&&y+e.h+2>o.y))continue;Object.assign(e,{x,y});found=true;break;}if(found)break;}
  if(!found)throw new Error('画布没有足够空白位置，先移动现有对象或使用空白画布。');next.elements.push(e);next.selectedId=e.id;return next;
 }

@@ -1,3 +1,5 @@
+import {auditAutoLockBottomV101} from './autoLockAuditV101.js';
+import {cutContactV101} from './cutDiagnosticsV101.js';
 import { generateGeometry } from './geometry.js';
 
 export const V38_DIELINE_SCHEMA='boxstudio-dieline-v38';
@@ -45,7 +47,7 @@ export function dielineDocumentFromGeometryV38(geo,{tolerance=.001}={}){
     else pushEdge(kind,raw,'line');
   }
   const panels=(geo.panels||[...(geo.bodyPanels||[]),...(geo.flapPanels||[])]).filter(Boolean).map(panelRecord);
-  const doc={schema:V38_DIELINE_SCHEMA,version:1,width:Math.max(1,finite(geo.width,100)),height:Math.max(1,finite(geo.height,100)),template:String(geo.template||geo.structure?.template||'unknown'),nodes,edges,panels,zones:{bleed:[],safe:[],glue:[]},settings:{bleedMm:Math.max(0,finite(geo.structure?.bleed,3)),safeMm:Math.max(0,finite(geo.structure?.safe,5))},metadata:{sourceValidationState:geo.validationState||null,documentTitle:geo.documentTitle||'',engineeringNotes:clone(geo.engineeringNotes||[])}};
+  const doc={schema:V38_DIELINE_SCHEMA,version:1,width:Math.max(1,finite(geo.width,100)),height:Math.max(1,finite(geo.height,100)),template:String(geo.template||geo.structure?.template||'unknown'),nodes,edges,panels,zones:{bleed:[],safe:[],glue:[]},settings:{bleedMm:Math.max(0,finite(geo.structure?.bleed,3)),safeMm:Math.max(0,finite(geo.structure?.safe,5))},metadata:{sourceValidationState:geo.validationState||null,documentTitle:geo.documentTitle||'',engineeringNotes:clone(geo.engineeringNotes||[]),...(geo.physicalWindowV89?{physicalWindowV89:clone(geo.physicalWindowV89)}:{}),...(geo.facetedSleeveV110?{facetedSleeveV110:clone(geo.facetedSleeveV110)}:{}),...(geo.slopedDisplayV108?{slopedDisplayV108:clone(geo.slopedDisplayV108)}:{}),...(geo.taperedTrayV93?{taperedTrayV93:clone(geo.taperedTrayV93)}:{}),...(typeof geo.corrugatedV101?.invalidReason==='string'&&geo.corrugatedV101.invalidReason.trim()?{corrugatedFitV101:{invalidReason:geo.corrugatedV101.invalidReason}}:{})}};
   return buildProductionZonesV38(doc,{bleed:doc.settings.bleedMm,safe:doc.settings.safeMm});
 }
 
@@ -97,6 +99,8 @@ function rectZone(panel,amount,mode){
 }
 export function buildProductionZonesV38(doc,{bleed=3,safe=5}={}){
   const next=clone(doc),b=Math.max(0,finite(bleed,3)),s=Math.max(0,finite(safe,5));next.settings={...(next.settings||{}),bleedMm:b,safeMm:s};next.zones={bleed:[],safe:[],glue:[]};
+  // V93 uses polygonal glue tabs and the verified contour ink path; do not emit bogus rectangle guides.
+  if(next.metadata?.facetedSleeveV110||next.metadata?.taperedTrayV93||next.metadata?.slopedDisplayV108)return next;
   for(const panel of next.panels||[]){const bz=rectZone(panel,b,'bleed'),sz=rectZone(panel,s,'safe');if(bz)next.zones.bleed.push(bz);if(sz)next.zones.safe.push(sz);if(panel.kind==='glue'||panel.role==='glue')next.zones.glue.push({id:`glue-${panel.id}`,panelId:panel.id,x:panel.x,y:panel.y,w:panel.w,h:panel.h})}
   return next;
 }
@@ -108,12 +112,15 @@ function sharedNode(a,b){return a.a===b.a||a.a===b.b||a.b===b.a||a.b===b.b}
 function issue(severity,code,detail,entityId=null){return{severity,code,detail,entityId}}
 export function validateDielineDocumentV38(doc,{tolerance=.01}={}){
   const issues=[],nodes=new Map((doc?.nodes||[]).map(n=>[n.id,n])),edges=doc?.edges||[];
+  if(doc?.metadata?.physicalWindowV89?.status==='invalid')issues.push(issue('error','PHYSICAL_WINDOW_INVALID',doc.metadata.physicalWindowV89.reason));
   if(doc?.schema!==V38_DIELINE_SCHEMA)issues.push(issue('error','SCHEMA_INVALID',`Expected ${V38_DIELINE_SCHEMA}.`));
   for(const edge of edges){if(!TYPE_SET.has(edge.lineType))issues.push(issue('error','LINE_TYPE_INVALID',`Unsupported line type ${edge.lineType}.`,edge.id));const a=nodes.get(edge.a),b=nodes.get(edge.b);if(!a||!b){issues.push(issue('error','NODE_REFERENCE_MISSING',`Edge ${edge.id} references a missing node.`,edge.id));continue}if(dist(a,b)<=tolerance)issues.push(issue('error','EDGE_DEGENERATE',`Edge ${edge.id} is shorter than ${tolerance} mm.`,edge.id));if(edge.curve==='cubic'&&(!edge.c1||!edge.c2))issues.push(issue('error','CUBIC_HANDLES_MISSING',`Cubic edge ${edge.id} is missing handles.`,edge.id));if(edge.curve==='arc'&&(!edge.arc||edge.arc.rx<=0||edge.arc.ry<=0))issues.push(issue('error','ARC_RADIUS_INVALID',`Arc edge ${edge.id} has invalid radii.`,edge.id))}
   const seen=new Map();for(const edge of edges){const k=[edge.a,edge.b].sort().join('|')+'|'+edge.lineType;const prior=seen.get(k);if(prior)issues.push(issue('warning','EDGE_DUPLICATE',`${edge.id} duplicates ${prior}.`,edge.id));else seen.set(k,edge.id)}
-  const cuts=edges.filter(e=>e.lineType==='CUT'&&e.curve==='line'&&nodes.has(e.a)&&nodes.has(e.b));for(let i=0;i<cuts.length;i++)for(let j=i+1;j<cuts.length;j++){const a=cuts[i],b=cuts[j];if(sharedNode(a,b))continue;if(segmentsCross(nodes.get(a.a),nodes.get(a.b),nodes.get(b.a),nodes.get(b.b),tolerance))issues.push(issue('error','CUT_INTERSECTION',`${a.id} crosses ${b.id}.`,a.id))}
+  const cuts=edges.filter(e=>e.lineType==='CUT'&&e.curve==='line'&&nodes.has(e.a)&&nodes.has(e.b));for(let i=0;i<cuts.length;i++)for(let j=i+1;j<cuts.length;j++){const a=cuts[i],b=cuts[j];if(sharedNode(a,b))continue;const points=[nodes.get(a.a),nodes.get(a.b),nodes.get(b.a),nodes.get(b.b)];if(segmentsCross(...points,tolerance))issues.push({...issue('error','CUT_INTERSECTION',`${a.id} crosses ${b.id}.`,a.id),edgeIds:[a.id,b.id],...cutContactV101(...points)})}
   const degree=new Map();for(const edge of edges.filter(e=>e.lineType==='CUT')){degree.set(edge.a,(degree.get(edge.a)||0)+1);degree.set(edge.b,(degree.get(edge.b)||0)+1)}const open=[...degree.entries()].filter(([,d])=>d===1).map(([id])=>id);if(open.length)issues.push(issue('warning','CUT_OPEN_ENDPOINTS',`${open.length} CUT endpoints have degree 1: ${open.slice(0,8).join(', ')}${open.length>8?'…':''}.`));
   const rectPanels=(doc?.panels||[]).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.w>0&&p.h>0),bleedIds=new Set((doc?.zones?.bleed||[]).map(z=>z.panelId)),safeIds=new Set((doc?.zones?.safe||[]).map(z=>z.panelId));for(const p of rectPanels){if(!bleedIds.has(p.id))issues.push(issue('warning','BLEED_ZONE_MISSING',`Panel ${p.id} has no bleed zone.`,p.id));if(!safeIds.has(p.id))issues.push(issue('warning','SAFE_ZONE_MISSING',`Panel ${p.id} has no safe zone.`,p.id))}
+  if(typeof doc?.metadata?.corrugatedFitV101?.invalidReason==='string'&&doc.metadata.corrugatedFitV101.invalidReason.trim())issues.push({...issue('error','CORRUGATED_FIT_V101',doc.metadata.corrugatedFitV101.invalidReason),title:'箱型尺寸不适用'});
+  const lockAudit=auditAutoLockBottomV101(doc);if(lockAudit)issues.push(...lockAudit.issues);
   const errors=issues.filter(x=>x.severity==='error'),warnings=issues.filter(x=>x.severity==='warning');return{ok:errors.length===0,errors,warnings,issues,stats:{nodes:nodes.size,edges:edges.length,panels:(doc?.panels||[]).length,cut:edges.filter(e=>e.lineType==='CUT').length,crease:edges.filter(e=>e.lineType==='CREASE').length,perf:edges.filter(e=>e.lineType==='PERF').length,glue:edges.filter(e=>e.lineType==='GLUE').length}};
 }
 

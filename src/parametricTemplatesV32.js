@@ -1,3 +1,4 @@
+import {rollEndV101} from './corrugatedTopologyV101.js';
 import { resolveMaterialV32 } from './materialsV32.js';
 
 export const PARAMETRIC_TEMPLATE_SCHEMA_V32=1;
@@ -86,6 +87,7 @@ function addRectOuterCuts(lines,p,skip={top:false,right:false,bottom:false,left:
 export function generateFefco0427V32(input={}){
   const s=baseStructure(input,'fefco-0427',{length:300,width:200,height:70,thickness:1.5,materialId:'corrugated-white',flute:'E',glue:0});
   const dims=resolveBoxDimensionsV32(s,{L:1.4,W:2.4,H:2});
+  if(input.topologyRevisionV101===1)return rollEndV101(s,dims,input);
   const {L,W,H}=dims.manufacturing,t=dims.T,margin=12,bridge=Math.max(3,2*t+0.4),ear=Math.max(16,Math.min(H*0.7,36));
   const xBase=margin+H+bridge+H;
   const yTuck=margin;

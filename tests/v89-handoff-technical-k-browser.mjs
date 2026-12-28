@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {createReadStream} from 'node:fs';
+import {mkdir,writeFile,mkdtemp,rm} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+import {tmpdir} from 'node:os';
+import puppeteer from 'puppeteer-core';
+import {nativeDownloadsV74} from './native-download-v74.mjs';
+import {verifyHandoffV86,handoffRevisionV86} from '../src/productionHandoffV86.js';
+import {readPackageZipV81} from '../src/projectPackageV81.js';
+const root=resolve('.'),out=resolve('artifacts/v89-handoff-technical-k'),temp=await mkdtemp(resolve(tmpdir(),'bs-v89-k-')),checks=[],errors=[];
+const profile=resolve('tests/fixtures/cmyk-v88-synthetic-test.icc');
+await mkdir(out,{recursive:true});
+const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.json':'application/json','.wasm':'application/wasm','.jpg':'image/jpeg'};
+const server=createServer((req,res)=>{const p=new URL(req.url,'http://local').pathname,file=resolve(root,'.'+(['/','/marks','/box'].includes(p)?'/index.html':p));if(!file.startsWith(root+'/'))return res.writeHead(403).end();res.setHeader('Content-Type',mime[extname(file)]||'application/octet-stream');createReadStream(file).on('error',()=>res.writeHead(404).end()).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+let browser,page,native;const check=(x,m)=>{assert.ok(x,m);checks.push(m);console.log('CHECK',m);};
+const ready=()=>page.waitForFunction(()=>!document.querySelector('[data-v86-refresh]')?.disabled&&['warning','error','pass'].includes(document.querySelector('[data-v86-badge]')?.dataset.tone));
+const blocked=()=>page.$eval('[data-v86-download]',x=>x.disabled);
+const checkList=()=>page.$eval('[data-v86-check-list]',x=>x.textContent);
+async function download(label,kOnly){
+ await page.locator('[data-v86-accept]').click();
+ await page.waitForSelector('[data-v86-download]:not([disabled])');
+ const zip=await native.capture('boxstudio-production-handoff.zip',()=>page.locator('[data-v86-download]').click(),120000);
+ const v=await verifyHandoffV86(zip),f=readPackageZipV81(zip),r=JSON.parse(new TextDecoder().decode(f.get('review/report.json')));
+ check(v.manifest.technicalCodesKOnly===kOnly&&r.technicalCodesKOnly===kOnly&&r.outputArtworkPdfV87.renderer.technicalCodesKOnly===kOnly,label+' actual downloaded candidate policy bound');
+ await writeFile(out+'/'+label+'.zip',zip);await writeFile(out+'/'+label+'.pdf',f.get('artwork/print.pdf'));await writeFile(out+'/'+label+'.svg',f.get('artwork/print.svg'));await writeFile(out+'/'+label+'.json',JSON.stringify(r,null,2));
+ return r;
+}
+try{
+ browser=await puppeteer.launch({executablePath:process.argv[2],headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const ctx=await browser.createBrowserContext();page=await ctx.newPage();native=await nativeDownloadsV74(browser,ctx,temp);
+ page.setDefaultTimeout(90000);page.on('pageerror',e=>errors.push(e.message));await page.setViewport({width:1440,height:960});await page.goto('http://127.0.0.1:'+server.address().port+'/box');await page.waitForFunction(()=>window.BoxStudioV86Handoff);
+ await page.evaluate(async()=>{
+   const {openNetProject}=await import('/src/dielineBenchV82.js');let s=openNetProject(window.BoxStudioEditor.getState(),{width:320,height:110,faces:[{parent:'base',side:'right',depth:20}]});
+   s.projectName='V89 单墨色技术码实际印刷校样';s.projectId='v89-k-only-browser';s.exportOptions.pdfxMode='off';
+   s.elements=[{id:'combo',type:'barcode-qr-group',group:'marks',panelId:'base',x:12,y:12,w:250,h:80,r:0,barcodeValue:'ABC123',qrValue:'BOX123',barcodeType:'CODE39',lockAspect:true},{id:'ordinary-black',type:'production-polygon',group:'artwork',panelId:'base',points:[[270,15],[300,15],[300,35],[270,35]],fillColor:'#111111'},{id:'ordinary-pure-black',type:'production-polygon',group:'artwork',panelId:'base',points:[[270,45],[300,45],[300,65],[270,65]],fillColor:'#000000'}];
+   window.BoxStudioEditor.commitState(s);window.BoxStudioEditor.navigate('editor','Design');
+ });
+ const before=await handoffRevisionV86(await page.evaluate(()=>window.BoxStudioEditor.getState()));
+ await page.evaluate(()=>window.BoxStudioV86Handoff.open());await ready();
+ await page.locator('[data-v87-artwork-pdf]').click();await ready();await page.select('[data-v88-color-mode]','cmyk');await ready();
+ check(await blocked(),'Missing local ICC blocks real CMYK download');
+ await (await page.$('[data-v88-icc]')).uploadFile(profile);await ready();
+ check(await page.$eval('[data-v86-errors]',e=>e.textContent)==='0','ICC default actual technical code proof succeeds: '+await checkList());
+ check(!(await page.$eval('[data-v89-technical-k]',e=>e.checked))&&(await checkList()).includes('多色黑'),'Default ICC policy warning is now visible in actual check list');
+ const legacy=await download('icc-default',false);
+ await page.locator('[data-v89-technical-k]').click();await ready();
+ check(await blocked()&&!(await page.$eval('[data-v86-accept]',e=>e.checked)),'Switch policy invalidates prior acceptance and stale PDF download');
+ check(await page.$eval('[data-v86-errors]',e=>e.textContent)==='0','Explicit single ink actual code proof succeeds: '+await checkList());
+ check((await page.$eval('[data-v89-technical-info]',e=>e.textContent)).includes('1 个技术码对象'),'Actual code object count shown');
+ await page.screenshot({path:out+'/k-only-ready.png'});
+ const k=await download('process-k-only',true);
+ check(k.outputArtworkPdfV87.renderer.technicalCodePolicy.objectCount===1&&k.outputArtworkPdfV87.renderer.technicalCodePolicy.placementCount===1,'Real report counts source object and placement');
+ check(k.outputArtworkPdfV87.sourceSvgSha256===legacy.outputArtworkPdfV87.sourceSvgSha256,'Both policy exports preserve byte-identical artwork SVG source');
+ check(await handoffRevisionV86(await page.evaluate(()=>window.BoxStudioEditor.getState()))===before,'The policy changes output only, not actual project content');
+ await page.select('[data-v88-color-mode]','rgb');await ready();
+ check(await blocked()&&await page.$eval('[data-v89-technical-k]',e=>e.disabled),'RGB hides/disables K-only and clears approval');
+ check(!errors.length,'No uncaught application errors '+errors.join(';'));
+ await writeFile(out+'/results.json',JSON.stringify({status:'PASS',checks,errors},null,2));console.log('PASS V89 K-only real handoff browser '+checks.length);
+}finally{await native?.dispose();await browser?.close();server.closeAllConnections();server.close();await rm(temp,{recursive:true,force:true});}

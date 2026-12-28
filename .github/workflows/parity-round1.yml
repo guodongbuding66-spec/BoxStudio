@@ -1,0 +1,108 @@
+name: Packaging and layout parity regression
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  model-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run prepare
+      - run: npm run test:parity-round1
+      - run: npm run test:parity-round2
+      - run: npm run test:parity-round3
+      - run: npm run test:parity-round4
+      - run: npm run test:parity-round5
+      - run: npm run test:parity-round6
+      - run: npm run test:parity-round7
+      - run: node tests/full-entry.mjs
+      - name: User-entry browser and actual downloads
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          node tests/dieline-bench-browser-v82.mjs "$CHROME"
+          node tests/v82-layout-browser.mjs "$CHROME"
+          node tests/v82-specimens-browser.mjs "$CHROME"
+          node tests/v82-industry-browser.mjs "$CHROME"
+          node tests/v83-workspace-layout-browser.mjs "$CHROME"
+          node tests/v83-structure-browser.mjs "$CHROME"
+          node tests/v83-mark-tools-browser.mjs "$CHROME"
+          node tests/v83-resources-browser.mjs "$CHROME"
+          node tests/v84-box-scope-browser.mjs "$CHROME"
+          node tests/v84-imposition-browser.mjs "$CHROME"
+          node tests/v84-resources-browser.mjs "$CHROME"
+          node tests/v84-template-preview-browser.mjs "$CHROME"
+          node tests/v84-premium-render-browser.mjs "$CHROME"
+          node tests/v85-contour-nesting-browser.mjs "$CHROME"
+          node tests/v85-box-groups-browser.mjs "$CHROME"
+          node tests/v85-material-optics-browser.mjs "$CHROME"
+          node tests/v85-mark-proof-browser.mjs "$CHROME"
+          node tests/v86-artwork-imposition-browser.mjs "$CHROME"
+          node tests/v86-artwork-path-browser.mjs "$CHROME"
+          node tests/v86-brand-design-browser.mjs "$CHROME"
+          node tests/v86-brand-render-browser.mjs "$CHROME"
+          node tests/v86-production-handoff-browser.mjs "$CHROME"
+          node tests/v87-complex-nesting-browser.mjs "$CHROME"
+          node tests/v87-compound-path-browser.mjs "$CHROME"
+          node tests/v87-artwork-pdf-browser.mjs "$CHROME"
+          node tests/v87-handoff-pdf-browser.mjs "$CHROME"
+          node tests/v88-workbench-browser.mjs "$CHROME"
+          node tests/v88-legacy-calibration-browser.mjs "$CHROME"
+          node tests/v88-handoff-dimensions-browser.mjs "$CHROME"
+          node tests/v88-handoff-icc-browser.mjs "$CHROME" tests/fixtures/cmyk-v88-synthetic-test.icc
+          node tests/v88-artwork-cmyk-browser.mjs "$CHROME"
+          node tests/v79-browser.mjs "$CHROME"
+      - name: Independently render actual SVG/PDF and decode printed codes
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends inkscape poppler-utils ghostscript python3-pil python3-numpy python3-pypdf liblcms2-2
+          /usr/bin/python3 tests/v87-artwork-pdf-pixels.py
+          node tests/v87-artwork-pdf-scanner.mjs
+          /usr/bin/python3 tests/v87-handoff-pdf-render.py
+          /usr/bin/python3 tests/v87-compound-ink-render.py
+          /usr/bin/python3 tests/v88-handoff-icc-verify.py
+          /usr/bin/python3 tests/v88-artwork-cmyk-verify.py
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boxstudio-parity-browser
+          path: |
+            artifacts/v82-industry/
+            artifacts/v82-specimens/
+            artifacts/v83-layout/
+            artifacts/v83-structure/
+            artifacts/v83-resources/
+            artifacts/v84-box-scope/
+            artifacts/v84-imposition/
+            artifacts/v84-resources/
+            artifacts/v84-template-preview/
+            artifacts/v85-contour-nesting/
+            artifacts/v85-box-groups/
+            artifacts/v85-optics/
+            artifacts/v85-mark-proof/
+            artifacts/v79/browser-results.json
+            artifacts/v86-artwork-imposition/
+            artifacts/v86-artwork-path/
+            artifacts/v86-brand-design/
+            artifacts/v86-handoff/
+            artifacts/v87-artwork-pdf/
+            artifacts/v87-complex-nesting/
+            artifacts/v87-compound-path/
+            artifacts/v87-compound-ink/
+            artifacts/v87-handoff-pdf/
+            artifacts/v88-legacy-calibration/
+            artifacts/v88-handoff-dimensions/
+            artifacts/v88-handoff-icc/
+            artifacts/v88-workbench/
+            artifacts/v88-artwork-cmyk/

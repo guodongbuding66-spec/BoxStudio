@@ -1,3 +1,4 @@
+import {preview37SummaryV109} from './preview37HandlingV109.js';
 import {buildProjectPackageV81,inspectProjectPackageV81,packageReferencesV81,PACKAGE_LIMIT_V81} from './projectPackageV81.js';
 import {readModelAssetV81,stageModelAssetV81} from './externalModelV80.js';
 import {readPrintFileV80,savePrintFileV80} from './printEvidenceV80.js';
@@ -8,13 +9,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const size=n=>n<1024*1024?`${Math.ceil(n/1024)} KB`:`${(n/1024/1024).toFixed(1)} MB`;
 const editor=()=>window.BoxStudioEditor;
 function current(){const kind=editor().getState().page==='mark-studio'?'marks':'box';return{kind,state:kind==='marks'?marks.getState():editor().getState()};}
-export async function restoreProjectPackageV81(bundle){
+export async function restoreProjectPackageV81(bundle,{beforeCommit=()=>{}}={}){
  // Validate all models before any persistence. Content-addressed writes may be
  // reused after a quota error; the active document is committed only at the end.
  const writes=[];
  for(const a of bundle.assets)if(a.role==='model')writes.push(await stageModelAssetV81('model-'+a.sha256,a.bytes));
  for(const write of writes)await write();
  for(const a of bundle.assets)if(a.role==='evidence')await savePrintFileV80(a.sha256,new File([a.bytes],a.name,{type:a.mime,lastModified:a.lastModified}));
+ beforeCommit();
  if(bundle.manifest.kind==='marks'){
   if(editor().getState().page!=='mark-studio')editor().navigate('mark-studio',null,()=>marks.commit(bundle.state));
   else marks.commit(bundle.state);
@@ -40,6 +42,7 @@ export function openProjectPackageV81(){
   if(f.size>PACKAGE_LIMIT_V81)throw new Error('项目包不能超过 128 MB。');
   const bundle=await inspectProjectPackageV81(await f.arrayBuffer());
   preview.innerHTML=`<h4>${esc(bundle.state.projectName)}</h4><p>${bundle.manifest.kind==='marks'?'独立唛头 · 正唛与侧唛':'纸盒设计 · 包装与场景'} · ${size(f.size)}</p><ul>${bundle.assets.map(a=>`<li><span>${a.role==='model'?'3D 模型':'校验附件'} · ${esc(a.name)}</span><small>${size(a.bytes.length)}</small></li>`).join('')||'<li>图文与材质保存在项目 JSON，无外部附件。</li>'}</ul>`;
+  const historical=preview37SummaryV109(bundle.state);if(historical.objects){const note=document.createElement('p');note.dataset.v109Preview37='';note.textContent='旧版运输标识：'+historical.objects+' 个对象，'+historical.symbols+' 种原图。按历史矢量保留，可逐个移动、改尺寸。';preview.append(note);}
   prepared=bundle;preview.hidden=false;status('完整性检查通过。点击“检查后打开项目”继续。');
  }catch(error){status(error.message,true);}finally{lock(false);}};
  d.querySelector('[data-v81-open]').onclick=async()=>{if(!prepared||busy)return;lock(true);status('正在恢复原文件并打开项目…');try{

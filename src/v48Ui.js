@@ -1,7 +1,7 @@
 import { presetsForTemplateV48, dimensionSummaryV48, previewSvgForTemplateV48, templateCountV48, V48_PRODUCT_VERSION } from './productExperienceV48.js';
 
 const esc=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=d=>`${Number(d.L).toFixed(1)} × ${Number(d.W).toFixed(1)} × ${Number(d.H).toFixed(1)} mm`;
+const fmt=d=>!d?'未校准':`${Number(d.L).toFixed(1)} × ${Number(d.W).toFixed(1)} × ${Number(d.H).toFixed(1)} mm`;
 let queued=false;
 
 function enhanceTemplateCards(){
@@ -15,7 +15,7 @@ function enhanceTemplateCards(){
 function readConfig(panel){return {length:panel.querySelector('[data-v47-l]')?.value,width:panel.querySelector('[data-v47-w]')?.value,height:panel.querySelector('[data-v47-h]')?.value,sizeType:panel.querySelector('[data-v47-size-type]')?.value,materialId:panel.querySelector('[data-v47-material]')?.value,flute:panel.querySelector('[data-v47-flute]')?.value,thickness:panel.querySelector('[data-v47-thickness]')?.value};}
 function renderSummary(panel){
   const id=panel.dataset.v47Config,target=panel.querySelector('[data-v48-summary]');if(!id||!target)return;
-  try{const s=dimensionSummaryV48(id,readConfig(panel));target.innerHTML=`<div><span>内尺寸</span><b>${fmt(s.inside)}</b></div><div><span>制造尺寸</span><b>${fmt(s.manufacturing)}</b></div><div><span>外尺寸</span><b>${fmt(s.external)}</b></div><p>材料：${esc(s.material.name)} · 厚度 ${Number(s.thickness).toFixed(2)} mm${s.material.flute?` · ${esc(s.material.flute)} 楞`:''}</p>`}catch(error){target.innerHTML=`<p class="bad">尺寸换算失败：${esc(error?.message||error)}</p>`}
+  try{const s=dimensionSummaryV48(id,readConfig(panel));target.innerHTML=`<div><span>内尺寸</span><b>${fmt(s.inside)}</b></div><div><span>${s.taperedTrayV93?'底折线 / 垂直高':'制造尺寸'}</span><b>${fmt(s.manufacturing)}</b></div><div><span>外尺寸</span><b>${fmt(s.external)}</b></div><p>材料：${esc(s.material.name)} · 厚度 ${Number(s.thickness).toFixed(2)} mm${s.material.flute?` · ${esc(s.material.flute)} 楞`:''}</p>`}catch(error){target.innerHTML=`<p class="bad">尺寸换算失败：${esc(error?.message||error)}</p>`}
 }
 function enhanceConfig(panel){
   if(panel.dataset.v48Enhanced==='true')return;const id=panel.dataset.v47Config;if(!id)return;panel.dataset.v48Enhanced='true';const foot=panel.querySelector('.v47-config-foot');if(!foot)return;

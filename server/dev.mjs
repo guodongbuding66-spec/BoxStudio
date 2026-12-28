@@ -7,6 +7,6 @@ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
 createServer(async(req,res)=>{try{
   const path=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));
   if(path!==root&&!path.startsWith(root+sep)){res.writeHead(403).end();return}
-  const file=path===root?resolve(root,'index.html'):path;
+  const file=path===root||path===resolve(root,'box')||path===resolve(root,'marks')?resolve(root,'index.html'):path;
   const data=await readFile(file);res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store'}).end(data);
 }catch{res.writeHead(404).end('Not found')}}).listen(Number(value('--port',4173)),value('--host','0.0.0.0'));

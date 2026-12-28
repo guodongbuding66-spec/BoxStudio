@@ -1,3 +1,4 @@
+import {markSafeBoundsV99} from './markTransformV99.js';
 import {orderedElements} from './objectOrder.js';
 import {barcodeLayout} from './barcode.js';
 import {qrMatrix} from './qrcode.js';
@@ -17,8 +18,12 @@ export function barcodeGroupLayoutV70(e){
 }
 export function visibleMarkArtworkV70(state){return state.hiddenGroups?.marks?[]:(state.elements||[]).filter(e=>!e.hidden&&!(e.type==='notice'&&!isPackageNoticeVisible(state.variables||{})));}
 const overlap=(a,b)=>a.x<b.x+b.w-1e-6&&a.x+a.w>b.x+1e-6&&a.y<b.y+b.h-1e-6&&a.y+a.h>b.y+1e-6;
-function bounds(e,geo){
- const r=e.type==='cross-panel-artwork'?{absX:e.x,absY:e.y}:resolveElementRect(e,geo),a=(Number(e.r)||0)*Math.PI/180,w=Math.abs(Math.cos(a))*e.w+Math.abs(Math.sin(a))*e.h,h=Math.abs(Math.cos(a))*e.h+Math.abs(Math.sin(a))*e.w;
+function bounds(e,geo,standalone=false){
+ const r=e.type==='cross-panel-artwork'?{absX:e.x,absY:e.y}:resolveElementRect(e,geo);
+ const phys=()=>{const b=markSafeBoundsV99(e);return{x:r.absX-e.x+b.x,y:r.absY-e.y+b.y,w:b.w,h:b.h};};
+ if(standalone&&Object.hasOwn(e,'outlineStrokeV100'))return phys();
+ if(standalone&&e.r){try{return phys();}catch{/* Invalid legacy rotations separately blocked by standalone preflight. */}}
+ const a=(Number(e.r)||0)*Math.PI/180,w=Math.abs(Math.cos(a))*e.w+Math.abs(Math.sin(a))*e.h,h=Math.abs(Math.cos(a))*e.h+Math.abs(Math.sin(a))*e.w;
  return{x:r.absX+(e.w-w)/2,y:r.absY+(e.h-h)/2,w,h};
 }
 export function barcodeChecksV70(state){
@@ -29,8 +34,9 @@ export function barcodeChecksV70(state){
   add(e,'BARCODE_SIZE',Boolean(barcodeSizeV70(e.w,e.h)),barcodeSizeV70(e.w,e.h)?`${e.w} × ${e.h} mm · 整体比例 3.125 : 1`:BARCODE_SIZE_MESSAGE_V70);
   add(e,'BARCODE_DIRECTION',!Number(e.r)&&e.lockAspect!==false,'条码与二维码作为一个对象，禁止旋转、拆分或非等比变形。');
   add(e,'BARCODE_SAFE',elementInsideSafeArea(e,geo),'组合及留白必须完整位于当前面的安全区。');
-  const region=bounds(e,geo),covered=elements.filter(other=>other.id!==e.id&&!((other.v61PanelFill||(other.patternIdV76&&elements.indexOf(other)<elements.indexOf(e)))&&orderedElements(elements).indexOf(other)<orderedElements(elements).indexOf(e))&&overlap(region,bounds(other,geo)));
-  add(e,'BARCODE_OVERLAP',!covered.length,covered.length?`组合留白区域与 ${covered.map(x=>x.id).join('、')} 重叠，请移动这些对象。`:'组合区域无其他对象遮挡，使用白底单色黑。');
+  try{const region=bounds(e,geo,state.schema==='boxstudio-standalone-mark'),covered=elements.filter(other=>other.id!==e.id&&!((other.v61PanelFill||(other.patternIdV76&&elements.indexOf(other)<elements.indexOf(e)))&&orderedElements(elements).indexOf(other)<orderedElements(elements).indexOf(e))&&overlap(region,bounds(other,geo,state.schema==='boxstudio-standalone-mark')));
+   add(e,'BARCODE_OVERLAP',!covered.length,covered.length?`组合留白区域与 ${covered.map(x=>x.id).join('、')} 重叠，请移动这些对象。`:'组合区域无其他对象遮挡，使用白底单色黑。');
+  }catch(error){add(e,'BARCODE_OBSTACLE_INVALID_V100',false,error.message);}
   try{
    const value=renderTemplate(e.barcodeValue,state.variables||{}).trim(),qrValue=renderTemplate(e.qrValue,state.variables||{}),type=e.barcodeType||'CODE39',g=barcodeGroupLayoutV70(e);
    if(!value||!qrValue.trim())throw new Error('请填写条码和二维码内容。');

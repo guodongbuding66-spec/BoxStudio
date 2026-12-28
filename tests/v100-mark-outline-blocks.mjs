@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {captureMarkBlockV89,placeMarkBlockV89,markBlockBoundsV89,validateMarkBlockV89,saveMarkBlockV89,exportMarkBlocksV89,importMarkBlocksV89,readMarkBlocksV89} from '../src/markBlocksV89.js';
+import {createMarkDocumentV67,setMarkArtboardV67,buildMarkSvgV67} from '../src/standaloneMarksV67.js';
+import {syncMarkFacesV74} from '../src/markFacesV74.js';
+import {markSafeBoundsV99} from '../src/markTransformV99.js';
+import {makeMarkOutlineStrokeV100} from '../src/markOutlineV100.js';
+const checks=[],check=(b,m)=>{assert.ok(b,m);checks.push(m);console.log('CHECK',m);};let serial=0;const makeId=()=>String(++serial);
+const state=()=>{const d=syncMarkFacesV74(setMarkArtboardV67(createMarkDocumentV67('blank'),160,140));d.markFacesV74.side={artboard:{width:160,height:140},elements:[],selectedId:''};return d;};
+const shape=(id,x,y,w,h,width)=>({id,type:'shape',panelId:'label',group:'marks',x,y,w,h,r:0,...(width?{outlineStrokeV100:makeMarkOutlineStrokeV100(width)}:{})});
+let source=state();source.elements=[shape('frame',20,30,40,25,2),shape('legacy',65,32,18,20)];source=syncMarkFacesV74(source);
+const old=structuredClone(source),b=captureMarkBlockV89(source,['frame','legacy'],'physical frame',{makeId});
+assert.deepEqual(old,source);assert.equal(b.elements[0].outlineStrokeV100.widthMm,2);
+check(markBlockBoundsV89(b).x===0&&markBlockBoundsV89(b).y===0&&b.elements[0].x===1&&b.elements[0].y===1,'Captured declared rectangle stays 1mm inside physical-component origin');const placed=placeMarkBlockV89(state(),b,{faces:['front','side'],mode:'exact',x:8,y:8,makeId});
+for(const f of ['front','side']){const e=placed.state.markFacesV74[f].elements[0],p=markSafeBoundsV99(e);check(p.x===8&&p.y===8&&p.w===42&&p.h===27&&e.outlineStrokeV100.widthMm===2,'True painted edge at intended safe origin on '+f);}
+const s=state(),existing=shape('obstacle',50,20,20,20,3);s.elements=[existing];const synced=syncMarkFacesV74(s),before=structuredClone(synced);
+assert.throws(()=>placeMarkBlockV89(synced,b,{mode:'exact',x:8,y:20,makeId}),/取消/);assert.deepEqual(synced,before);check(true,'Marker width inherited by physical obstacle; collision rejects atomically');
+const store=()=>{const m=new Map();return{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};};
+const a=store();saveMarkBlockV89(a,b);const json=exportMarkBlocksV89(a),o=JSON.parse(json);check(o.version===2&&o.blocks[0].elements[0].outlineStrokeV100.widthMm===2,'Backup format explicitly V2 when physical intent present');const c=store();importMarkBlocksV89(c,json,{makeId});assert.deepEqual(readMarkBlocksV89(c),readMarkBlocksV89(a));check(true,'Restored marker block has unchanged physical width');
+o.version=1;assert.throws(()=>importMarkBlocksV89(store(),JSON.stringify(o),{makeId}),/新版备份/);check(true,'Legacy backup cannot falsely label normalized stroke V1');
+const invalid=structuredClone(b);invalid.elements[0].outlineStrokeV100.widthMm='2';assert.throws(()=>validateMarkBlockV89(invalid));check(true,'Forged marker rejected');
+const invalidType=structuredClone(b);invalidType.elements[0].type='icon';invalidType.elements[0].icon='up';assert.throws(()=>validateMarkBlockV89(invalidType));check(true,'Unsupported marker type rejected, not silently dropped');
+const legacySrc=state();legacySrc.elements=[shape('legacy',20,20,25,25)];const l=captureMarkBlockV89(legacySrc,['legacy'],'old',{makeId});const st=store();saveMarkBlockV89(st,l);check(JSON.parse(exportMarkBlocksV89(st)).version===1&&!Object.hasOwn(l.elements[0],'outlineStrokeV100'),'Legacy block retains old format and no migration marker');
+check(buildMarkSvgV67(placed.state).includes('stroke-width="2"'),'Placed component actual native SVG renders explicit physical stroke');
+console.log('PASS R19 physical outline block',checks.length);

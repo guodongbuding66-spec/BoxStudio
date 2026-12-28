@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {boxNavigatorRowsV102 as nav,filterBoxNavigatorV102 as filter} from '../src/boxObjectNavigatorV102.js';
+const g={width:200,height:120,panelMap:{front:{id:'front',x:10,y:0,w:50,h:40},back:{id:'back',x:100,y:20,w:50,h:40}}};
+const obj=(id,extra={})=>({id,type:'shape',panelId:'front',group:'artwork',x:3,y:2,w:20,h:12,r:0,...extra});
+const state={variables:{packageCount:1},elements:[
+ obj('lower',{zIndex:0,name:'ＦＯＩＬ 川流',boxGroupV85:'A'}),obj('upper',{name:'川流 logo',zIndex:5,boxGroupV85:'A'}),
+ obj('sku',{panelId:'back',type:'text',template:'LOT {{sku}}',r:-30}),obj('quiet',{type:'notice',template:'SIDE {{sku}}'}),obj('locked',{locked:true}),obj('hidden',{hidden:true}),obj('wrong',{panelId:'old-face'}),obj('cross',{type:'cross-panel-artwork'}),obj('bg',{v61PanelFill:true}),obj('unknown',{type:'constructor'}),obj('dupe'),obj('dupe')]};
+const orig=structuredClone(state),rs=nav(state,g),row=id=>rs.find(e=>e.id===id);let n=0;const check=(x,t)=>{assert.ok(x,t);n++;};
+check(rs.length===12,'all native records included, duplicate ids not collapsed');check(rs[0].id==='dupe'&&rs.at(-1).id==='lower','true stable project stack descending');check(row('sku').rect.x===103&&row('sku').rect.y===22&&row('sku').rect.r===-30,'local/board origin and rotation preserved');check(row('cross').panelKey==='@board'&&row('cross').rect.x===3,'continuous geometry in artboard space');
+check(row('quiet').hidden&&row('quiet').reason,'conditional hidden notice');check(row('hidden').hidden&&row('locked').locked,'hidden and lock independent');check(row('wrong').reason&&row('wrong').rect===null&&row('bg').reason&&row('unknown').reason,'invalid face, background and unknown type read only');check(rs.filter(e=>e.id==='dupe').every(e=>e.reason),'ambiguous ids not applied');check(row('upper').groupCount===2&&!row('upper').reason,'group records remain original leaves');
+check(filter(rs,{query:'foil 川流'}).map(x=>x.id).join()==='lower','NFKC token AND');check(filter(rs,{face:'back',type:'text',query:'背面 SKU',access:'editable'}).map(x=>x.id).join()==='sku','face, kind, multi-field keywords, access intersect');check(filter(rs,{access:'hidden'}).length===2,'conditional and explicit hidden found');
+check(nav({...state,lockedGroups:{artwork:true}},g).every(e=>e.locked),'layer locks honored');const gs=structuredClone(state);gs.elements[0].locked=true;check(nav(gs,g).find(e=>e.id==='upper').reason.includes('编组'),'locked group sibling not bypassed');check(nav({...state,hiddenGroups:{marks:true}},g).every(e=>e.hidden),'whole print layer hidden');assert.deepEqual(state,orig);check(true,'read-only search leaves project byte structure unchanged');
+console.log('PASS R21 box object navigator',n,'model checks');

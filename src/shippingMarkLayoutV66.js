@@ -1,3 +1,9 @@
+import {validateBoxInkStylesV105} from './boxInkStylesV105.js';
+import {assertMasterMarkDataEditV100} from './masterMarkV100.js';
+import {markHasPhysicalBoundsV100} from './markOutlineV100.js';
+import {markSafeBoundsV99} from './markTransformV99.js';
+import {personalHandlingElementV96} from './personalHandlingIconsV96.js';
+import {handlingParamsV72} from './handlingSymbolsV72.js';
 import {BARCODE_SIZES_V70,BARCODE_SIZE_MESSAGE_V70} from './barcodeGroupV70.js';
 import { cloneState } from './model.js';
 import { generateGeometry } from './geometry.js';
@@ -28,6 +34,7 @@ export function validateMarkDataV66(vars) {
 }
 
 export function applyMarkDataV66(state,patch,{syncDimensions=state.syncDimensions}={}) {
+  assertMasterMarkDataEditV100(state,patch,{syncDimensions});
   const next=cloneState(state),keys=new Set(MARK_FIELDS_V66.map(x=>x[0]));
   for(const [key,value] of Object.entries(patch||{}))if(keys.has(key))next.variables[key]=String(value).trim();
   next.syncDimensions=Boolean(syncDimensions);
@@ -68,7 +75,7 @@ export function addMarkPresetV66(state,presetId,{panelId=null}={}){
   const scale=e.type==='barcode-qr-group'?1:Math.min(1,maxW/e.w,maxH/e.h);
   e.w*=scale;e.h*=scale;
   if(e.fontSize)e.fontSize*=scale;
-  const occupied=(state.elements||[]).filter(x=>x.panelId===panel.id&&!x.hidden&&!x.v61PanelFill&&!(x.type==='notice'&&!isPackageNoticeVisible(state.variables))).map(rotatedBounds);
+  const occupied=(state.elements||[]).filter(x=>x.panelId===panel.id&&!x.hidden&&!x.v61PanelFill&&!(x.type==='notice'&&!isPackageNoticeVisible(state.variables))).map(x=>state.schema==='boxstudio-standalone-mark'&&markHasPhysicalBoundsV100(x)?markSafeBoundsV99(x):rotatedBounds(x));
   const xs=[safe,...occupied.map(r=>r.x+r.w+gap)].sort((a,b)=>a-b),ys=[safe,...occupied.map(r=>r.y+r.h+gap)].sort((a,b)=>a-b);
   const polygon=panel.points?.length>=3?panel.points:null;
   let placement=null;
@@ -88,15 +95,24 @@ export function addMarkPresetV66(state,presetId,{panelId=null}={}){
   return result;
 }
 
+// Reuse the existing safe native icon placer; the temporary preset supplies
+// only its dimensions/placement, never its art or public-library identity.
+export function addPersonalHandlingV96(state,record,{panelId=null}={}){
+ const attrs=personalHandlingElementV96(record),result=addMarkPresetV66(state,'up',{panelId});
+ Object.assign(result.element,attrs);return result;
+}
+
 export function validateProjectStateV66(state){
   if(!state||!state.structure||!Array.isArray(state.elements)||!state.variables||typeof state.variables!=='object')throw new Error('项目文件缺少结构、图文或唛头数据。');
   if(['length','width','height','thickness'].some(k=>!Number.isFinite(Number(state.structure[k]))||Number(state.structure[k])<=0))throw new Error('项目结构尺寸或纸厚无效。');
+  validateBoxInkStylesV105(state);
   const geo=generateGeometry(state.structure);
   if(!Number.isFinite(geo.width)||!Number.isFinite(geo.height)||geo.width<=0||geo.height<=0)throw new Error('项目刀版尺寸无效。');
   for(const e of state.elements){
     if(!e||!e.id||!geo.panelMap[e.panelId])throw new Error(`对象 ${e?.id||'未命名'} 的目标面不存在。`);
     const badSize=e.type==='line'?Number(e.w)<0||Number(e.h)<0||(Number(e.w)===0&&Number(e.h)===0):Number(e.w)<=0||Number(e.h)<=0;
     if(['x','y','w','h','r'].some(k=>!Number.isFinite(Number(e[k]??0)))||badSize)throw new Error(`对象 ${e.id} 的位置或尺寸无效。`);
+    if(e.type==='icon')handlingParamsV72(e);
   }
   return true;
 }

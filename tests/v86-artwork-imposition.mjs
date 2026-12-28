@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {deflateSync} from 'node:zlib';
+import {defaultState} from '../src/model.js';
+import {openNetProject} from '../src/dielineBenchV82.js';
+import {generateGeometry} from '../src/geometry.js';
+import {continuousColorV84} from '../src/boxEditingV84.js';
+import {registerFontV74} from '../src/fontSystemV74.js';
+import {textStyleV76} from '../src/textLayoutV76.js';
+import {createArtworkPathV86,pathCornerV86} from '../src/artworkPathV86.js';
+import {buildArtworkSourceV86,buildSingleArtworkSvgV86,buildImposedArtworkV86,rasterHeaderV86,artworkRegistrationV86} from '../src/imposedArtworkV86.js';
+import {imposedDocumentV84,planImpositionV84,measureDielineV84} from '../src/impositionV84.js';
+let checks=0;const eq=(a,b,m)=>{assert.deepEqual(a,b,m);checks++;},ok=(a,m)=>{assert.ok(a,m);checks++;},throws=(fn,re)=>{assert.throws(fn,re);checks++;};
+const png=(w,h)=>{const crc32=buf=>{let c=0xffffffff;for(const b of buf){c^=b;for(let i=0;i<8;i++)c=c&1?0xedb88320^(c>>>1):c>>>1;}return(c^0xffffffff)>>>0;},chunk=(name,data)=>{const head=Buffer.alloc(4),t=Buffer.from(name);head.writeUInt32BE(data.length);const tail=Buffer.alloc(4);tail.writeUInt32BE(crc32(Buffer.concat([t,data])));return Buffer.concat([head,t,data,tail]);},header=Buffer.alloc(13);header.writeUInt32BE(w);header.writeUInt32BE(h,4);header[8]=8;header[9]=6;const raw=Buffer.alloc(h*(1+w*4));for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*(1+w*4)+1+x*4;raw[i]=255;raw[i+1]=120;raw[i+2]=30;raw[i+3]=x<w/2?128:255;}return 'data:image/png;base64,'+Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]).toString('base64');};
+let state=openNetProject(defaultState,{width:30,height:30,faces:[{parent:'base',side:'right',depth:70},{parent:'base',side:'bottom',depth:70}]});const doc=state.dielineV38,geo=generateGeometry(state.structure);
+state=continuousColorV84(state,geo,'#c4e3f2',{makeId:()=> 'whole-cross'});
+const bytes=await readFile(new URL('../assets/fonts-v74/lato-400.ttf',import.meta.url));registerFontV74('lato',400,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
+const image=png(128,128);
+state.elements.push({id:'word',type:'text',group:'artwork',panelId:'base',x:4,y:4,w:22,h:10,r:0,fontSize:4,template:'BOX',fontIdV74:'lato'},
+ {id:'picture',type:'image',group:'artwork',panelId:'face-1',x:10,y:8,w:12,h:12,r:17,src:image,mime:'image/png',pixelWidth:128,pixelHeight:128,fit:'contain',opacity:.8},
+ {id:'authored-bleed',type:'production-polygon',group:'artwork',panelId:'base',points:[[-2,-2],[8,-2],[8,8],[-2,8]],fillColor:'#cc2233',printFinishV79:{type:'none',depth:.15}});
+state=createArtworkPathV86(state,geo,'face-2',[pathCornerV86([5,5]),{kind:'smooth',p:[10,14],in:[8,12],out:[12,16]},pathCornerV86([22,5])],{closed:true,id:'native-path',style:{fill:'#35a765',stroke:'#145534',strokeWidth:.5}});
+const before=structuredClone(state),reg=artworkRegistrationV86(state,doc);eq(reg.verified,true);eq(reg.panelCount,3);
+const m=rasterHeaderV86(image);eq([m.width,m.height],[128,128]);
+const source=buildArtworkSourceV86(state,{doc,bleed:0});eq(source.ok,true,JSON.stringify(source.errors));eq(source.report.objects.length,5);eq(source.report.clipping,'verified-cut-trim');ok(source.defs.includes('data-v86-outlined'));ok(source.defs.includes('data-v86-ink'));ok(source.defs.includes('C '),'native cubic remains path command');ok(source.defs.includes(image),'original embedded transparent pixels');ok(!/<text\b|<script|<foreignObject/i.test(source.defs+source.body),'no browser-dependent text or active markup');
+const single=buildSingleArtworkSvgV86(state,{doc,bleed:0});ok(single.svg.includes('width="110mm" height="110mm"'));ok(!single.svg.includes('layer-CUT'));eq(single.report.objects.find(e=>e.id==='picture').image.width,128);
+const settings={width:160,height:160,margin:5,gripper:3,bleed:1,gap:2,orientation:'original',quantity:1000,method:'contour'};
+for(const orientation of ['original','rotate','mixed']){
+ const s={...settings,orientation},out=buildImposedArtworkV86(state,doc,s,{actualBleed:1}),actual=imposedDocumentV84(doc,s);
+ eq(out.plan.count,2);eq(out.report.count,2);eq(out.report.placements.map(p=>p.matrix),actual.plan.placements.map(p=>p.matrix),'identical rigid matrices on both layers');eq(out.report.actualBleedMm,1);eq(out.report.clipping,'verified-cut-with-authored-bleed');ok(out.svg.includes('v86-outside-trim'));ok(out.svg.includes('clip-rule="evenodd"'));ok(out.svg.includes('<circle '),'true vector outer bleed dilation');eq((out.svg.match(/data-v86-print-copy=/g)||[]).length,2);ok(out.svg.includes('data-boxstudio-layer="print-artwork-only"'));ok(!out.svg.includes('v86-proof-layer-CUT'));ok(out.proof.includes('registration-proof-not-print')&&out.proof.includes('v86-proof-layer-CUT'));eq(out.report.sameRigidMatrices,true);
+ for(const p of out.plan.placements)ok(out.svg.includes('matrix('+p.matrix.join(' ')+')'),'matrix in actual SVG');
+ if(orientation==='original')ok(out.report.placements.every(p=>!p.rotation));if(orientation==='rotate')ok(out.report.placements.every(p=>p.rotation===90));
+}
+throws(()=>buildImposedArtworkV86(state,doc,settings,{actualBleed:2}),/真实印刷出血大于/);
+const badDoc=structuredClone(doc);badDoc.nodes[0].x+=1;ok(!buildArtworkSourceV86(state,{doc:badDoc}).ok);throws(()=>artworkRegistrationV86(state,badDoc),/CAD 草稿/);
+const badPanel=structuredClone(doc);badPanel.panels[0].points[0][0]+=1;throws(()=>artworkRegistrationV86(state,badPanel),/CAD 面板/);
+const bad=(fn,re)=>{const badState=structuredClone(state);fn(badState);const out=buildArtworkSourceV86(badState,{doc});eq(out.ok,false);ok(out.errors.some(e=>re.test(e.message)),JSON.stringify(out.errors));eq(out.defs,'');};
+bad(s=>{s.elements.find(e=>e.id==='word').fontIdV74='';},/系统字体/);
+bad(s=>{s.elements.find(e=>e.id==='word').x=29;},/关键文字/);
+bad(s=>{s.elements.find(e=>e.id==='picture').pixelWidth=129;},/实际像素/);
+bad(s=>{s.elements.find(e=>e.id==='picture').src='https://example.com/a.png';},/内嵌/);
+bad(s=>{s.elements.find(e=>e.id==='picture').w=100;s.elements.find(e=>e.id==='picture').h=100;},/DPI/);
+bad(s=>{s.elements.find(e=>e.id==='word').panelId='missing';},/印刷面/);
+bad(s=>{s.elements.find(e=>e.id==='authored-bleed').printFinishV79={type:'gold',depth:.15};},/工艺版/);
+const finish=structuredClone(state);finish.elements.find(e=>e.id==='authored-bleed').printFinishV79={type:'gold',depth:.15};const separate=buildSingleArtworkSvgV86(finish,{doc,separateFinishes:true});ok(separate.svg.includes('#cc2233'));eq(separate.report.objects.find(e=>e.id==='authored-bleed').separateFinish,'gold');ok(separate.report.warnings.some(e=>e.code==='SEPARATE_FINISH_REQUIRED'));
+const hidden=structuredClone(state);hidden.elements.push({id:'bad-hidden',hidden:true,type:'unsupported'});eq(buildArtworkSourceV86(hidden,{doc}).ok,true);
+const simple=structuredClone(defaultState);simple.elements=[{id:'fill',type:'shape',group:'artwork',panelId:'front',x:10,y:10,w:30,h:15,r:0,fill:'#cc0000'}];const complex=buildArtworkSourceV86(simple);eq(complex.ok,true,JSON.stringify(complex.errors));ok(complex.report.clipping==='mapped-panels-cut-bounds'||complex.report.clipping==='verified-cut-trim');if(complex.report.clipping==='mapped-panels-cut-bounds')ok(!buildArtworkSourceV86(simple,{bleed:1}).ok);
+const rich=structuredClone(state);rich.elements=rich.elements.filter(e=>e.id==='word');Object.assign(rich.elements[0],{template:'A{{sku}}Z',fontSize:4,textStyleV76:textStyleV76({color:'#112233'}),textRunsV77:[{start:1,end:8,fontId:'lato',fontWeightV79:400,fontSize:4,color:'#cc1188',bold:false,italic:false,underline:false,strike:false}]});rich.variables.sku='BC';
+const richSource=buildArtworkSourceV86(rich,{doc});eq(richSource.ok,true,JSON.stringify(richSource.errors));ok(richSource.defs.includes('#112233')&&richSource.defs.includes('#cc1188'),'mixed rich variable text real paint runs');
+const code=structuredClone(defaultState);code.elements=[{id:'bar',type:'barcode-qr-group',group:'marks',panelId:'front',x:15,y:15,w:250,h:80,r:0,barcodeValue:'ABC123',qrValue:'BOX123',barcodeType:'CODE39',lockAspect:true}];const codeSource=buildArtworkSourceV86(code);eq(codeSource.ok,true,JSON.stringify(codeSource.errors));ok(codeSource.defs.includes('data-v86-code-label="lato-outlined"')&&!/<text\b/.test(codeSource.defs),'real barcode modules with fixed outlined label');ok(codeSource.report.warnings.some(w=>w.code==='CODE_LABEL_FONT'));
+eq(state,before,'source project remains unchanged');
+console.log('PASS V86 registered artwork imposition:',checks,'checks; native fonts/cubic/cross/embedded image, 0/90/mixed actual registered print + separate knife, bleed and fail closed');

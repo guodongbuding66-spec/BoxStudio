@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';import {createReadStream} from 'node:fs';import {mkdir,writeFile,mkdtemp,rm} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';import {tmpdir} from 'node:os';
+import puppeteer from 'puppeteer-core';import {nativeDownloadsV74} from './native-download-v74.mjs';
+import {verifyHandoffV86} from '../src/productionHandoffV86.js';import {readPackageZipV81} from '../src/projectPackageV81.js';
+const root=resolve('.'),out=resolve('artifacts/v89-handoff-window'),temp=await mkdtemp(resolve(tmpdir(),'bs-v89-window-')),checks=[],errors=[];
+await mkdir(out,{recursive:true});const mime={'.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.wasm':'application/wasm','.json':'application/json'};
+const server=createServer((req,res)=>{const p=new URL(req.url,'http://local').pathname,file=resolve(root,'.'+(['/','/box'].includes(p)?'/index.html':p));if(!file.startsWith(root+'/'))return res.writeHead(403).end();res.setHeader('Content-Type',mime[extname(file)]||'application/octet-stream');createReadStream(file).on('error',()=>res.writeHead(404).end()).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+let browser,page,native;const check=(x,m)=>{assert.ok(x,m);checks.push(m);console.log('CHECK',m);};
+const ready=()=>page.waitForFunction(()=>!document.querySelector('[data-v86-refresh]')?.disabled&&['warning','error','pass'].includes(document.querySelector('[data-v86-badge]')?.dataset.tone));
+try{
+ browser=await puppeteer.launch({executablePath:process.argv[2],headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const ctx=await browser.createBrowserContext();page=await ctx.newPage();native=await nativeDownloadsV74(browser,ctx,temp);page.setDefaultTimeout(90000);page.on('pageerror',e=>errors.push(e.message));await page.setViewport({width:1440,height:960});await page.goto('http://127.0.0.1:'+server.address().port+'/box');await page.waitForFunction(()=>window.BoxStudioV86Handoff);
+ await page.evaluate(async()=>{const {generateGeometry,defaultsForTemplate}=await import('/src/geometry.js'),{defaultWindowV89}=await import('/src/physicalWindowV89.js');let s=window.BoxStudioEditor.getState();s.structure=defaultsForTemplate('straight-tuck-end');s.dielineV38=null;s.projectName='实际开窗候选';s.elements=[];s.structure.windowV89=defaultWindowV89(generateGeometry(s.structure));window.BoxStudioEditor.commitState(s);window.BoxStudioEditor.navigate('editor','Design');});
+ await page.evaluate(()=>window.BoxStudioV86Handoff.open());await ready();
+ check(await page.$eval('[data-v86-download]',e=>e.disabled)&&(await page.$eval('[data-v86-check-list]',e=>e.textContent)).includes('开窗'),'Design handoff with physical window blocks actual artwork export and explains limit');
+ await page.select('.v86-handoff select[data-v86-mode]','structure');await ready();
+ const msg=await page.$eval('[data-v86-check-list]',e=>e.textContent);
+ check(await page.$eval('[data-v86-errors]',e=>e.textContent)==='0'&&msg.includes('真实结构开窗'),'Structural only permits actual hole and warns without factory claims: '+msg);
+ check((await page.$eval('[data-v86-summary]',e=>e.textContent)).includes('实际开窗'),'Actual structural window dimensions displayed');
+ await page.screenshot({path:out+'/window-structure-handoff.png'});
+ await page.locator('[data-v86-editable]').click();await ready();await page.locator('[data-v86-accept]').click();await page.waitForSelector('[data-v86-download]:not([disabled])');
+ const zip=await native.capture('boxstudio-production-handoff.zip',()=>page.locator('[data-v86-download]').click(),120000),v=await verifyHandoffV86(zip),f=readPackageZipV81(zip);
+ check(v.manifest.review.physicalWindowV89.status==='valid'&&!f.has('artwork/print.svg')&&f.has('editable/project.zip'),'Real downloaded ZIP verifies, includes window metadata and optional editable state, no unsupported artwork');
+ const svg=new TextDecoder().decode(f.get('structure/dieline.svg'));
+ check((svg.match(/data-curve="arc"/g)||[]).length>=4,'Real downloaded structural SVG contains native arc knife segments');
+ for(const [n,p] of [['handoff.zip',zip],['window.svg',f.get('structure/dieline.svg')],['window.pdf',f.get('structure/dieline.pdf')],['window.dxf',f.get('structure/dieline.dxf')],['report.json',f.get('review/report.json')]])await writeFile(out+'/'+n,p);
+ await page.locator('.v86-handoff [data-close]').click();
+ await page.evaluate(()=>{const e=window.BoxStudioEditor,s=e.getState();s.structure.windowV89.x=0;e.commitState(s)});
+ await page.evaluate(()=>window.BoxStudioV86Handoff.open());await ready();
+ await page.select('.v86-handoff select[data-v86-mode]','structure');await ready();
+ check(await page.$eval('[data-v86-download]',e=>e.disabled)&&Number(await page.$eval('[data-v86-errors]',e=>e.textContent))>0,'Invalid window refuses structural candidate; no silent uncut carton');
+ check(!errors.length,'No uncaught application errors '+errors.join(';'));
+ await writeFile(out+'/results.json',JSON.stringify({status:'PASS',checks,errors},null,2));console.log('PASS actual v89 physical window handoff browser',checks.length);
+}finally{await native?.dispose();await browser?.close();server.closeAllConnections();server.close();await rm(temp,{recursive:true,force:true});}

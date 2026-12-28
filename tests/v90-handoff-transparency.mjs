@@ -1,0 +1,32 @@
+// Integration-only renderer stubs; real CMYK PDF is separately rendered and inspected.
+import assert from 'node:assert/strict';
+import {defaultState} from '../src/model.js';
+import {openNetProject} from '../src/dielineBenchV82.js';
+import {prepareHandoffV86,buildHandoffV86,verifyHandoffV86} from '../src/productionHandoffV86.js';
+import {packageShaV81,readPackageZipV81} from '../src/projectPackageV81.js';
+import {zipStoredV74} from '../src/zipStoredV74.js';
+const enc=new TextEncoder(),dec=new TextDecoder(),checks=[];
+const check=(x,m)=>{assert.ok(x,m);checks.push(m);console.log('CHECK',m);};
+const s=openNetProject(defaultState,{width:80,height:60,faces:[{parent:'base',side:'right',depth:30}]});
+s.elements.push({id:'contract-alpha',type:'production-polygon',group:'artwork',panelId:'base',points:[[5,5],[45,5],[40,30],[5,30]],fillColor:'#9846ae'});
+const profile=new Uint8Array(128);profile[1]=9;
+const opts={mode:'design',includeArtworkPdf:true,artworkPdfColorMode:'cmyk',iccProfile:{name:'fixture.icc',bytes:profile},nativeCmykTransparency:true};
+let call=null;
+const stub={artworkPdfFromSvgV88:async(result,p)=>{call={result,p};const sha=await packageShaV81(p.profileBytes),enabled=p.nativeCmykTransparency;
+ return{bytes:enc.encode('%PDF-1.7\n% integration contract only'),report:{colorSpace:'CMYK',iccBased:true,pdfX:false,outputIntent:false,profileName:p.profileName,profileSha256:sha,renderingIntent:p.renderingIntent,blackPointCompensation:p.blackPointCompensation,nativeCmykTransparency:enabled,cmykTransparencyPolicy:{enabled,blendSpace:enabled?'ICCBased-CMYK':null,profileSha256:sha,sourceIsolated:enabled,pageIsolated:enabled,normalBlendOnly:enabled,used:false,mode:enabled?'native-icc-cmyk-normal':'opaque-only',groupKnockout:false,flattened:false,defaultCmykRemappedToProfile:enabled,transparentImagePlacements:0,constantAlphaPaints:0,softMaskImages:0,softMaskGradients:0,isolatedObjectGroups:0,limitations:[]}}};}};
+const deps={artworkPdfCmyk:stub};
+const p=await prepareHandoffV86(s,opts,deps);
+check(p.ok&&call.p.nativeCmykTransparency===true&&p.artworkPdfReport.nativeCmykTransparency===true,'Explicit alpha selection reaches actual handoff renderer adapter');
+check(p.warnings.some(w=>w.code==='ARTWORK_CMYK_TRANSPARENCY_V90'),'Original CMYK alpha warning reaches real confirmation gate');
+const zip=await buildHandoffV86(p,{acceptWarnings:true}),v=await verifyHandoffV86(zip.bytes),f=readPackageZipV81(zip.bytes);
+const report=JSON.parse(dec.decode(f.get('review/report.json')));
+check(v.manifest.nativeCmykTransparency&&report.nativeCmykTransparency&&report.outputArtworkPdfV87.renderer.cmykTransparencyPolicy.profileSha256===v.manifest.colorProfile.sha256,'ICC alpha policy is bound to PDF, source and manifest');
+check(dec.decode(f.get('README.txt')).includes('原生 CMYK 隔离透明组'),'Candidate instructions label actual opt-in');
+const changed=structuredClone(p);changed.options.nativeCmykTransparency=false;
+await assert.rejects(buildHandoffV86(changed,{acceptWarnings:true}),/透明/);check(true,'Changing output alpha without new proof blocks export');
+for(const [key,val] of [['profileSha256','0'.repeat(64)],['blendSpace','DeviceRGB'],['sourceIsolated',false],['softMaskImages',-1],['flattened',true],['defaultCmykRemappedToProfile',false]]){const bad={artworkPdfFromSvgV88:async(r,p)=>{const a=await stub.artworkPdfFromSvgV88(r,p);a.report.cmykTransparencyPolicy[key]=val;return a;}};const denied=await prepareHandoffV86(s,opts,{artworkPdfCmyk:bad});check(!denied.ok&&!denied.artworkPdf,'Invalid alpha renderer metadata rejected: '+key);}
+const m=new Map(f),manifest=JSON.parse(dec.decode(m.get('manifest.json')));manifest.nativeCmykTransparency=false;const b=enc.encode(JSON.stringify(manifest));m.set('manifest.json',b);m.set('manifest.sha256',enc.encode(await packageShaV81(b)+'  manifest.json\n'));await assert.rejects(verifyHandoffV86(zipStoredV74([...m].map(([name,bytes])=>({name,bytes})))),/透明/);check(true,'Rehashed forged alpha flag fails cross-binding');
+const old=await prepareHandoffV86(s,{...opts,nativeCmykTransparency:false},deps);check(old.ok&&call.p.nativeCmykTransparency===false,'Default remains old opaque behavior');
+const structural=await prepareHandoffV86(s,{...opts,mode:'structure'},deps);check(structural.ok&&!structural.options.nativeCmykTransparency,'Only CMYK PDF supports alpha opt-in');
+await assert.rejects(prepareHandoffV86(s,{...opts,nativeCmykTransparency:'true'},deps),/透明/);check(true,'Invalid policy type rejected explicitly');
+console.log('PASS V90 handoff alpha contract',checks.length);

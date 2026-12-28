@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {registerFontV74} from '../src/fontSystemV74.js';
+import {qrFixture,intruder} from './v106-generated-qr-fixture.mjs';
+import {cartonQrContext112,cartonQrPlan112} from '../src/cartonQrV112.js';
+import {defaultsForTemplate} from '../src/geometry.js';
+import {buildProjectPackageV81,inspectProjectPackageV81} from '../src/projectPackageV81.js';
+let checks=0;const ok=(v)=>{assert.ok(v);checks++},base=qrFixture();base.elements=[];
+const q={id:'qr-A',face:'front',x:24,y:24,side:29,value:'R31-A-1234'},ref=structuredClone(base);let a=cartonQrPlan112(base,q);ok(a.grid===21&&a.layout.quietModules===4&&a.layout.module===1);assert.deepEqual(base,ref);checks++;let b=cartonQrPlan112(a.next,{...q,id:'qr-B',face:'back',x:38,y:32,value:'R31-B-9876'});ok(b.next.elements.length===2&&b.next.elements[0].codeValue===q.value);
+const edited=cartonQrPlan112(b.next,{...q,editId:'qr-A',id:'unused',x:8,y:10,value:'NEW-A'}).next;ok(edited.elements[0].id==='qr-A'&&edited.elements[0].x===8&&edited.elements[1].codeValue==='R31-B-9876');
+const bytes=(await buildProjectPackageV81('box',b.next,()=>null)).bytes;const recovered=await inspectProjectPackageV81(bytes);assert.deepEqual(recovered.state.elements,b.next.elements);checks++;
+for(const template of ['straight-tuck-end','side-seal-rsc','mailer-150010']){const s={...base,structure:defaultsForTemplate(template)};for(const face of cartonQrContext112(s).panels){for(const side of [12,21,29]){const r=cartonQrPlan112(s,{...q,face:face.id,x:5,y:5,side});ok(r.grid===21&&Math.abs(r.layout.module-side/29)<1e-8);}}}
+const deny=(s,args,rx)=>{const before=structuredClone(s);assert.throws(()=>cartonQrPlan112(s,args),rx);assert.deepEqual(s,before);checks+=2};
+for(const [k,v] of [['x',-1],['x',NaN],['y',Infinity],['side',7],['side',1510],['face','glue'],['value','{{sku}}'],['value',''],['value','x'.repeat(513)],['value','A\nB'],['side',8],['x',160]])deny(base,{...q,[k]:v});
+for(const [k,v] of [['dielineV38',{lines:[]}],['topologyV39',{}],['markTemplateId','master'],['lockedVariables',['sku']],['hiddenGroups',{marks:true}],['lockedGroups',{marks:true}],['activeProductionJobId','job']])deny({...base,[k]:v},q);
+deny({...base,structure:{...base.structure,windowV89:{}}},q);deny({...base,elements:[intruder]},q,/stroke-near-A/);
+deny({...base,elements:[{...intruder,type:'cross-panel-artwork',panelId:'all'}]},q);
+deny(a.next,q,/冲突/);deny(a.next,{...q,id:'B'},/重叠/);deny({...a.next,elements:[...a.next.elements,...a.next.elements]},q);
+for(const fields of [{locked:true},{hidden:true},{codeValue:'{{sku}}'},{r:90},{codeType:'datamatrix'},{boxGroupV85:'g'}])deny({...a.next,elements:[{...a.el,...fields}]},{...q,editId:'qr-A'});
+ok(cartonQrPlan112({...base,elements:[{...intruder,hidden:true}]},q).grid===21);
+registerFontV74('lato',400,await readFile('assets/fonts-v74/lato-400.ttf'));
+const sample=(await inspectProjectPackageV81(await readFile('assets/examples-v111/Field-Notes-150010.boxstudio.zip'))).state,existing=sample.elements.find(e=>e.id==='batch-qr');
+const imported=cartonQrPlan112(sample,{...q,editId:existing.id,face:'lid',x:existing.x,y:existing.y,side:29,value:'R31-DEMO'}).next;
+ok(imported.elements.find(e=>e.id==='batch-qr').group==='artwork');ok(imported.elements.find(e=>e.id==='batch-qr').codeValue==='R31-DEMO');ok(sample.elements.find(e=>e.id==='batch-qr').codeValue==='FN-0030');
+deny({...sample,lockedGroups:{artwork:true}},{...q,editId:existing.id,face:'lid'});
+console.log('PASS carton QR model checks:',checks);

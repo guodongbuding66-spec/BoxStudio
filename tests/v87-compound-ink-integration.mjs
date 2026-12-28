@@ -1,0 +1,36 @@
+// Independent cross-workstream fixture: real live Boolean -> strict artwork
+// SVG -> native single/sheet PDF -> verified production handoff.
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {defaultState} from '../src/model.js';
+import {openNetProject} from '../src/dielineBenchV82.js';
+import {generateGeometry} from '../src/geometry.js';
+import {createArtworkPathV86} from '../src/artworkPathV86.js';
+import {createCompoundV87,rectangleNodesV87,ellipseNodesV87,compoundResultV87} from '../src/compoundPathV87.js';
+import {buildImposedArtworkV86} from '../src/imposedArtworkV86.js';
+import {artworkPdfFromSvgV87} from '../src/artworkPdfV87.js';
+import {prepareHandoffV86,buildHandoffV86,verifyHandoffV86} from '../src/productionHandoffV86.js';
+import {readPackageZipV81} from '../src/projectPackageV81.js';
+const out='artifacts/v87-compound-ink';await mkdir(out,{recursive:true});
+const checks=[];const check=(ok,label)=>{assert.ok(ok,label);checks.push(label);console.log('CHECK',label);};
+let s=openNetProject(defaultState,{width:100,height:80,faces:[{parent:'base',side:'right',depth:20}]});const doc=s.dielineV38,g=generateGeometry(s.structure),panel=g.panelMap.base;
+s.elements=[{id:'purple-underlay',type:'production-polygon',group:'artwork',panelId:'base',points:[[5,5],[95,5],[95,75],[5,75]],fillColor:'#7541a3',zIndex:0}];
+const add=(id,nodes,color)=>{s=createArtworkPathV86(s,g,'base',nodes,{closed:true,id,style:{fill:color,stroke:'none',strokeWidth:.1}});};
+add('base-badge',rectangleNodesV87(10,10,80,60),'#e25639');
+add('hole-left',ellipseNodesV87(32,40,8),'#111111');add('hole-right',ellipseNodesV87(68,40,8),'#111111');
+s=createCompoundV87(s,g,['base-badge','hole-left','hole-right'],{operation:'subtract',baseId:'base-badge',makeId:()=> 'ink-integration'});
+const compound=s.elements.find(e=>e.id===s.selectedId),result=compoundResultV87(compound);
+check(compound.compoundOperandsV87.length===3&&result.contours.length===3&&result.stats.approximated===0,'Original three editable operands, exact nested cubic contours');
+const p=await prepareHandoffV86(s,{mode:'design',includeArtworkPdf:true});if(!p.ok)console.error(p.errors);
+check(p.ok&&p.artwork.includes('fill-rule="evenodd"')&&p.artwork.includes('data-artwork-compound-v87'),'Strict production source retains actual compound evenodd geometry');
+const archive=await buildHandoffV86(p,{acceptWarnings:true}),verified=await verifyHandoffV86(archive.bytes),f=readPackageZipV81(archive.bytes);
+check(verified.manifest.includesArtworkPdf&&f.has('artwork/print.pdf'),'Actual compound included in verified production PDF handoff');
+await writeFile(out+'/single.svg',f.get('artwork/print.svg'));await writeFile(out+'/single.pdf',f.get('artwork/print.pdf'));await writeFile(out+'/compound-handoff.zip',archive.bytes);
+const samples=[{name:'left-hole',x:panel.x+32,y:panel.y+40,rgb:[117,65,163]},{name:'right-hole',x:panel.x+68,y:panel.y+40,rgb:[117,65,163]},{name:'mid-band',x:panel.x+50,y:panel.y+40,rgb:[226,86,57]},{name:'unpainted',x:panel.x+98,y:panel.y+77,rgb:[255,255,255]}];
+const settings={width:190,height:270,margin:5,gripper:3,bleed:0,gap:2,orientation:'rotate',quantity:100,method:'rectangular'};
+const sheet=buildImposedArtworkV86(s,doc,settings),pdf=await artworkPdfFromSvgV87(sheet);
+check(sheet.plan.count>=2&&sheet.plan.placements.every(p=>p.rotation===90)&&pdf.report.resources.formInstances===sheet.plan.count,'Multiple rotated impressions of same exact compound Form');
+const multi=sheet.plan.placements.flatMap(q=>samples.map(p=>{const a=q.matrix;return{...p,name:q.number+'-'+p.name,x:a[0]*p.x+a[2]*p.y+a[4],y:a[1]*p.x+a[3]*p.y+a[5]};}));
+await writeFile(out+'/rotated.svg',sheet.svg);await writeFile(out+'/rotated.pdf',pdf.bytes);
+await writeFile(out+'/points.json',JSON.stringify({single:samples,rotated:multi},null,2));
+await writeFile(out+'/results.json',JSON.stringify({status:'PASS',checks,stats:result.stats,placements:pdf.report.placements},null,2));console.log('PASS compound native PDF + handoff cross-integration',checks.length);

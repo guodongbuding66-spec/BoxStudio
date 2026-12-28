@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {defaultState,cloneState} from '../src/model.js';
+import {defaultsForTemplate,generateGeometry} from '../src/geometry.js';
+import {PATH_TYPE_V86,pathCornerV86,createArtworkPathV86,pathNodesPanelV86,pathInsidePanelV86,artworkPathCommandsV86,artworkPathSvgV86,artworkPathPdfV86,moveArtworkPathPointV86,editArtworkPathNodeV86,insertArtworkPathNodeV86,removeArtworkPathNodeV86,setArtworkPathClosedV86,setArtworkPathPaintV86,setArtworkPathNodeKindV86,transformArtworkPathV86,pathProductionIssuesV86} from '../src/artworkPathV86.js';
+import {buildProductionPdf,buildMultiPagePdf} from '../src/export.js';
+import {buildProductionPdfV23} from '../src/productionPdfV23.js';
+import {buildArtworkAtlas} from '../src/panelArtwork.js';
+import {runPreflight} from '../src/preflight.js';
+import {captureBoxClipboardV84,pasteBoxClipboardV84} from '../src/boxEditingV84.js';
+import {groupSelectionV85,transformSelectionV85,captureSelectionV85,pasteSelectionV85} from '../src/boxGroupsV85.js';
+const s=cloneState(defaultState);s.structure=defaultsForTemplate('straight-tuck-end');s.elements=[];s.selectedId=null;s.packagingRuleProfileId='artwork';s.customerProfileId='artwork';s.markTemplateId=null;s.lockedVariables=[];s.exportOptions.pdfxMode='off';
+const g=generateGeometry(s.structure),front=g.panelMap.front;
+const nodes=[pathCornerV86([15,24]),{p:[60,25],in:[48,10],out:[72,40],kind:'smooth'},pathCornerV86([81,70]),pathCornerV86([20,75])],style={fill:'#3c84c7',stroke:'#154e62',strokeWidth:1.2};
+const made=createArtworkPathV86(s,g,'front',nodes,{id:'native-path',closed:true,style}),e=made.elements[0];assert.equal(e.type,PATH_TYPE_V86);assert.equal(e.pathClosedV86,true);assert.ok(pathInsidePanelV86(e,g));assert.equal(s.elements.length,0);
+const ops=artworkPathCommandsV86(e,g,{space:'panel'});assert.equal(ops[0].op,'M');assert.equal(ops[1].op,'C');assert.equal(ops[2].op,'C');assert.equal(ops.at(-1).op,'Z');
+const svg=artworkPathSvgV86(e,g);assert.match(svg,/fill="#3c84c7"/);assert.match(svg,/stroke="#154e62"/);assert.match(svg,/stroke-width="1.2"/);assert.match(svg,/<path[^>]+d="M [^"]+ C [^"]+ Z"/);assert.ok(!svg.includes('ui-only'));
+const pdfOps=artworkPathPdfV86(e,g);assert.ok(pdfOps.some(x=>x.endsWith(' c'))&&pdfOps.includes('B*')&&pdfOps.includes('h'));
+const atlas=buildArtworkAtlas(made,g),cmd=atlas.plans.find(x=>x.panelId==='front').commands.find(x=>x.source==='native-path');assert.deepEqual(cmd.path,ops);assert.deepEqual(cmd.paint,style);assert.ok(atlas.outside.length===0);
+for(const pdf of [buildProductionPdf(made),buildProductionPdfV23(made),buildMultiPagePdf([made,made])]){const text=new TextDecoder().decode(pdf),native=text.match(/% BoxStudio V86 native artwork path native-path[\s\S]+?\nQ/)[0];assert.match(native,/\b[\d.]+ [\d.]+ [\d.]+ [\d.]+ [\d.]+ [\d.]+ c/);assert.match(native,/B\*/);assert.ok(native.includes('1 J 1 j [] 0 d'));}
+const split=insertArtworkPathNodeV86(made,g,e.id,0,.5),splitOps=artworkPathCommandsV86(split.elements[0],g,{space:'panel'});assert.equal(split.elements[0].pathNodesV86.length,5);assert.equal(splitOps[1].op,'C');assert.equal(splitOps[2].op,'C');
+const bez=(a,b,c,d,t)=>[0,1].map(i=>(1-t)**3*a[i]+3*(1-t)**2*t*b[i]+3*(1-t)*t*t*c[i]+t**3*d[i]);
+for(let i=0;i<=40;i++){const t=i/40,original=bez(ops[0].p,ops[1].c1,ops[1].c2,ops[1].p,t),q=t<=.5?bez(splitOps[0].p,splitOps[1].c1,splitOps[1].c2,splitOps[1].p,t*2):bez(splitOps[1].p,splitOps[2].c1,splitOps[2].c2,splitOps[2].p,(t-.5)*2);assert.ok(Math.hypot(original[0]-q[0],original[1]-q[1])<.00001);}
+const before=JSON.stringify(made),changed=moveArtworkPathPointV86(made,g,e.id,1,'p',[62,29]),b=pathNodesPanelV86(changed.elements[0])[1];assert.ok(Math.hypot(b.p[0]-62,b.p[1]-29)<1e-5);assert.ok(Math.hypot(b.in[0]-50,b.in[1]-14)<1e-5);
+assert.equal(JSON.stringify(made),before);assert.throws(()=>moveArtworkPathPointV86(made,g,e.id,1,'p',[999,30]),/越出/);assert.equal(JSON.stringify(made),before);
+const mirrored=moveArtworkPathPointV86(made,g,e.id,1,'out',[67,32]);const m=pathNodesPanelV86(mirrored.elements[0])[1];assert.ok(Math.hypot(m.in[0]-(2*m.p[0]-m.out[0]),m.in[1]-(2*m.p[1]-m.out[1]))<1e-5);
+const smooth=setArtworkPathNodeKindV86(made,g,e.id,2,'smooth');assert.equal(smooth.elements[0].pathNodesV86[2].kind,'smooth');const corner=setArtworkPathNodeKindV86(smooth,g,e.id,2,'corner');assert.deepEqual(corner.elements[0].pathNodesV86[2].out,corner.elements[0].pathNodesV86[2].p);
+const deleted=removeArtworkPathNodeV86(split,g,e.id,1);assert.equal(deleted.elements[0].pathNodesV86.length,4);
+const opened=setArtworkPathClosedV86(made,g,e.id,false);assert.ok(!artworkPathCommandsV86(opened.elements[0],g).some(x=>x.op==='Z'));assert.match(artworkPathSvgV86(opened.elements[0],g),/fill="none"/);assert.equal(artworkPathPdfV86(opened.elements[0],g).at(-2),'S');
+const painted=setArtworkPathPaintV86(made,g,e.id,{fill:'#e2ac26',stroke:'none',strokeWidth:.6});assert.equal(artworkPathPdfV86(painted.elements[0],g).at(-2),'f*');assert.throws(()=>setArtworkPathPaintV86(opened,g,e.id,{stroke:'none'}),/开放路径/);
+const transformed=transformArtworkPathV86(made,g,e.id,{x:e.x+4,y:e.y+5,r:7,scale:1.1});assert.deepEqual(transformed.elements[0].pathNodesV86,e.pathNodesV86);assert.ok(Math.abs(transformed.elements[0].pathPaintV86.strokeWidth-1.32)<1e-7);assert.ok(artworkPathCommandsV86(transformed.elements[0],g).some(c=>c.op==='C'));const repainted=setArtworkPathPaintV86(transformed,g,e.id,{strokeWidth:1.3});assert.equal(repainted.elements[0].r,7);const tnodes=pathNodesPanelV86(transformed.elements[0]),rnodes=pathNodesPanelV86(repainted.elements[0]);for(let i=0;i<tnodes.length;i++)assert.ok(Math.hypot(tnodes[i].p[0]-rnodes[i].p[0],tnodes[i].p[1]-rnodes[i].p[1])<.00001);
+const text={id:'t',type:'text',group:'marks',panelId:'front',x:18,y:88,w:30,h:14,r:0,fontSize:4,template:'SKU: {{sku}}'},withText={...cloneState(made),elements:[e,text]},group=groupSelectionV85(withText,g,['native-path','t'],{makeId:()=> 'one'}),scaled=transformSelectionV85(group,g,['native-path'],{scale:1.02,angle:5});
+assert.deepEqual(scaled.elements[0].pathNodesV86,e.pathNodesV86);assert.ok(Math.abs(scaled.elements[0].pathPaintV86.strokeWidth-1.224)<.0001);assert.equal(scaled.elements[1].template,text.template);
+let j=0;const clip=captureBoxClipboardV84(made,e.id),copied=pasteBoxClipboardV84(made,g,clip,['back'],{makeId:()=>String(++j)}).elements.at(-1);assert.deepEqual(copied.pathNodesV86,e.pathNodesV86);assert.equal(copied.pathPaintV86.strokeWidth,style.strokeWidth);assert.equal(copied.w,e.w);assert.notEqual(copied.id,e.id);assert.equal(copied.panelId,'back');
+const pasted=pasteSelectionV85(group,g,captureSelectionV85(group,g,[e.id]),['back'],{makeId:()=>String(++j)});assert.equal(pasted.ids.length,2);assert.deepEqual(pasted.state.elements.at(-2).pathNodesV86,e.pathNodesV86);
+const locked=cloneState(made);locked.lockedGroups.marks=true;assert.throws(()=>removeArtworkPathNodeV86(locked,g,e.id,0),/锁定/);
+const invalid=cloneState(made);invalid.elements[0].pathNodesV86[0].p=[99,99];assert.equal(pathProductionIssuesV86(invalid,g).issues.length,1);assert.throws(()=>buildProductionPdf(invalid),/印刷路径预检失败/);assert.equal(runPreflight(invalid).find(x=>x.title==='原生印刷路径').severity,'error');assert.equal(runPreflight(made).find(x=>x.title==='原生印刷路径').severity,'pass');
+const badClip=JSON.parse(clip);badClip.object.pathPaintV86.stroke='url(https://fake.example)';assert.throws(()=>pasteBoxClipboardV84(made,g,JSON.stringify(badClip),['back'],{makeId:()=>String(++j)}),/填充\/描边/);
+console.log('PASS V86 native artwork paths: normalized nodes, exact 41-sample Bézier split, SVG/regular+advanced+batch PDF, 3D plan, stroke/fill, locks, bounds, grouping and clipboard, preflight');
