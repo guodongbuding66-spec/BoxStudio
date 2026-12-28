@@ -142,3 +142,18 @@ body[data-v77] .v58-mini3d-card .v58-mini3d-foot{padding:4px 10px 6px;margin:0;f
  body[data-v77][data-v67=true] .workspace [data-v83-pane=preview][data-v83-open=true] .v58-mini3d-card{display:block!important}
  body[data-v77][data-v67=true] .workspace [data-v83-pane=preview][data-v83-open=true] .v58-mini3d-host{height:220px;min-height:0}
 }
+
+/* R34: a direct editable percent readout keeps the whole slider width and
+   does not add another transport row. The integer output remains for older
+   integration hooks, while the labelled field displays the real 0.1% position. */
+.v94-fold-player .v78-fold-heading{align-items:center}
+.v94-fold-player .v78-fold-heading [data-v78-percent]{position:absolute;width:1px;height:1px;min-width:0;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.v94-fold-player .v115-fold-value{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px;flex:0 0 76px;min-width:0;margin:0;color:var(--fold-accent);border:1px solid var(--bs94-control,#7d8998);background:var(--fold-paper);border-radius:var(--bs94-radius-control,6px)}
+body .v94-fold-player .v115-fold-value input[type=number]{appearance:textfield;-moz-appearance:textfield;height:30px;min-height:30px!important;width:100%;min-width:0;max-width:100%;margin:0;padding:3px 0 3px 4px;border:0!important;background:transparent;box-shadow:none;outline:0!important;text-align:right;color:var(--fold-accent);font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.v94-fold-player .v115-fold-value input::-webkit-inner-spin-button,.v94-fold-player .v115-fold-value input::-webkit-outer-spin-button{appearance:none;margin:0}
+.v94-fold-player .v115-fold-value small{font-size:12px;line-height:18px;padding:0 5px 0 0;color:var(--fold-muted)}
+.v94-fold-player .v115-fold-value:focus-within{outline:2px solid var(--fold-accent);outline-offset:2px}
+.v94-fold-player .v115-fold-value:has(input[aria-invalid=true]){border-color:#b42318;outline:1px solid #b42318}
+.v94-fold-player .v115-fold-status{grid-column:1/-1;font-size:12px;line-height:18px;color:#b42318;background:#fff3f1;border-left:2px solid #b42318;margin:0;padding:5px 8px;overflow-wrap:anywhere}
+.v94-fold-player .v115-fold-status[hidden]{display:none!important}
+@media(max-width:760px){body .v94-fold-player .v115-fold-value input[type=number]{height:44px;min-height:44px!important;font-size:16px}.v94-fold-player .v115-fold-value{flex-basis:82px}.v94-fold-player .v94-fold-scrub input{height:44px;min-height:44px}}

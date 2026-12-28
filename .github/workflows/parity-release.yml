@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for round in $(seq 1 33); do npm run "test:parity-round${round}"; done
+          for round in $(seq 1 34); do npm run "test:parity-round${round}"; done
       - run: node tests/full-entry.mjs
       - run: npm run build
       - name: Actual user-entry browsers
@@ -30,6 +30,9 @@ jobs:
           CHROME="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
           node tests/v112-public-release-browser.mjs "$CHROME" dist
           node tests/v114-gallery-search-browser.mjs "$CHROME" dist
+          node tests/r34-gallery-ime-browser.mjs "$CHROME" dist
+          node tests/r34-mark-placement-browser.mjs "$CHROME" dist
+          node tests/v115-mark-template-save-browser.mjs "$CHROME" dist
           node tests/v114-dieline-legend-browser.mjs "$CHROME" dist
           node tests/v114-perf-legend.mjs "$CHROME" dist
           node tests/v114-receiver-legacy-browser.mjs "$CHROME" dist
@@ -37,6 +40,7 @@ jobs:
           node tests/v112-preglue-browser.mjs "$CHROME" dist
           node tests/v113-preglue-font-fallback.mjs "$CHROME" dist
           node tests/r32-fold-world-bounds-browser.mjs "$CHROME" dist
+          node tests/v115-fold-precision-browser.mjs "$CHROME" dist
           node tests/v112-carton-qr-browser.mjs "$CHROME" dist
           node tests/v112-carton-qr-portable.mjs "$CHROME" dist
           node tests/v112-anchor-image-browser.mjs "$CHROME" dist
@@ -47,7 +51,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends inkscape python3-venv
           python3 -m venv /tmp/boxstudio-proof-venv
-          /tmp/boxstudio-proof-venv/bin/pip install PyMuPDF==1.26.6 numpy==2.3.5 Pillow==13.0.0 CairoSVG==2.8.2
+          /tmp/boxstudio-proof-venv/bin/pip install PyMuPDF==1.26.6 numpy==2.3.5 Pillow==13.0.0 CairoSVG==2.8.2 zxing-cpp==3.1.1
           /tmp/boxstudio-proof-venv/bin/python tests/v112-carton-qr-native.py artifacts/v112-carton-qr
           /tmp/boxstudio-proof-venv/bin/python tests/v112-anchor-image-proof.py
           /tmp/boxstudio-proof-venv/bin/python tests/v61-receiver-registered.py
@@ -55,10 +59,12 @@ jobs:
           /tmp/boxstudio-proof-venv/bin/python tests/v113-sheet-grid-proof.py
           /tmp/boxstudio-proof-venv/bin/python tests/v113-0427-template-artwork-independent.py
           /tmp/boxstudio-proof-venv/bin/python tests/v114-receiver-legacy-native.py
+          /tmp/boxstudio-proof-venv/bin/python tests/v115-mark-template-save-native.py
+          /tmp/boxstudio-proof-venv/bin/python tests/r34-mark-placement-native.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: boxstudio-release-browser-r33
+          name: boxstudio-release-browser-r34
           path: |
             artifacts/v112-*/
             artifacts/v113-*/
@@ -66,3 +72,6 @@ jobs:
             artifacts/v77/file-results.json
             artifacts/v77/proofs/
             artifacts/v114-*/
+            artifacts/r34-*/
+            artifacts/v115-*/
+            artifacts/r32-fold-world-bounds/

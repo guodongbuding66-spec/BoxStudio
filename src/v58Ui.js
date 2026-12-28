@@ -10,7 +10,7 @@ import { addMarkPresetV66,addPersonalHandlingV96 } from './shippingMarkLayoutV66
 import {dropBoxSymbolV73} from './symbolPlacementV73.js';
 
 const esc=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let queued=false,miniProof=null,miniHost=null;
+let queued=false,miniProof=null,miniHost=null,autoMarkNoticeV114=null;
 const v64Runtime=window.BoxStudioUiRuntimeV64;
 const legacyNavRetired=()=>v64Runtime?.policy?.suppressLegacyNavigation===true;
 
@@ -54,13 +54,26 @@ function mountMiniPreview(){
 }
 
 function markButton(id){const p=V58_MARK_PRESETS[id];return `<button data-v58-mark="${esc(id)}"><span>${p.kind==='icon'?`<svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">${handlingSvgV72({icon:p.icon,w:40,h:40})}</svg>`:iconV67(p.kind==='barcode-qr-group'?'barcode':'text',20)}</span><b>${esc(p.label)}</b></button>`}
+// Automatic mark insertion has already solved physical clearance on one
+// explicitly selected print face. Do not run the independent artwork scope
+// or smart-guide edge solver a second time: it can consume the 3 mm gap.
+function markNoticeV114(s){
+ const n=autoMarkNoticeV114,e=n&&s.elements.find(e=>e.id===n.id);
+ if(!e||s.selectedId!==n.id||e.panelId!==n.panelId||['x','y','w','h','r'].some(k=>Number(e[k]||0)!==n[k]))return '';
+ return n.text;
+}
+function showMarkPlacementV114(result){
+ const {element:e,panel:p}=result,mm=n=>Number(Number(n).toFixed(3));
+ autoMarkNoticeV114={id:e.id,panelId:e.panelId,...Object.fromEntries(['x','y','w','h','r'].map(k=>[k,Number(e[k]||0)])),text:'已放置 · '+p.label+' · X '+mm(e.x)+' / Y '+mm(e.y)+' mm · 自动占位间隔 ≥ 3 mm'};
+ const node=document.querySelector('[data-v58-placement-status]');if(node)node.textContent=markNoticeV114(readState());
+}
 function marksPalette(){
   const s=readState(),panels=markPanelOptionsV58(s),selected=s.markEditorPanelId||s.linkedV49?.selectedPanelId||panels[0]?.id||'';
-  return `<section class="v58-marks-studio" data-v58-marks-studio><div class="v58-marks-head"><div><span>SHIPPING MARK STUDIO</span><b>唛头组件</b><small>选择面板后，一键插入运输信息、条码 / QR 与搬运标识</small></div><label>目标面<select data-v58-mark-panel>${panels.map(p=>`<option value="${esc(p.id)}" ${p.id===selected?'selected':''}>${esc(p.label)} · ${esc(p.role)}</option>`).join('')}</select></label></div><div class="v58-mark-groups">${V58_MARK_GROUPS.map(g=>g.id==='handling'?'<div data-v73-box-symbols></div>':`<div class="v58-mark-group"><strong>${esc(g.label)}</strong><div>${g.items.map(markButton).join('')}</div></div>`).join('')}</div><details class="v58-print-note"><summary>印前检查提示</summary>${V58_PRINT_ADVISORIES.map(x=>`<p>✓ ${esc(x.label)}</p>`).join('')}</details><button class="v58-batch-focus" data-v58-batch-focus>批量唛头 · Excel / CSV 字段映射 →</button></section>`
+  return `<section class="v58-marks-studio" data-v58-marks-studio><div class="v58-marks-head"><div><span>SHIPPING MARK STUDIO</span><b>唛头组件</b><small>选择目标面，单击自动找空位 · 保留已有对象 3 mm 占位间隔</small></div><label>目标面<select data-v58-mark-panel>${panels.map(p=>`<option value="${esc(p.id)}" ${p.id===selected?'selected':''}>${esc(p.label)} · ${esc(p.role)}</option>`).join('')}</select></label></div><p data-v58-placement-status role="status" aria-live="polite">${esc(markNoticeV114(s))}</p><div class="v58-mark-groups">${V58_MARK_GROUPS.map(g=>g.id==='handling'?'<div data-v73-box-symbols></div>':`<div class="v58-mark-group"><strong>${esc(g.label)}</strong><div>${g.items.map(markButton).join('')}</div></div>`).join('')}</div><details class="v58-print-note"><summary>印前检查提示</summary>${V58_PRINT_ADVISORIES.map(x=>`<p>✓ ${esc(x.label)}</p>`).join('')}</details><button class="v58-batch-focus" data-v58-batch-focus>批量唛头 · Excel / CSV 字段映射 →</button></section>`
 }
 function enhanceMarks(){
   const main=document.querySelector('.workspace .main');if(!main||currentTab()!=='Marks'||document.querySelector('[data-v58-marks-studio]'))return;const canvas=main.querySelector('.canvas-shell');if(!canvas)return;canvas.insertAdjacentHTML('beforebegin',marksPalette());const studio=main.querySelector('[data-v58-marks-studio]'),panel=studio.querySelector('[data-v58-mark-panel]');
-  studio.querySelectorAll('[data-v58-mark]').forEach(b=>b.onclick=()=>{try{const result=addMarkPresetV66(readState(),b.dataset.v58Mark,{panelId:panel.value});if(window.BoxStudioEditor?.commitState)window.BoxStudioEditor.commitState(result.state,{snapInsertion:true});else{saveState(result.state);location.reload()}}catch(error){let message=studio.querySelector('[data-mark-error]');if(!message){message=document.createElement('p');message.dataset.markError='true';message.setAttribute('role','alert');studio.appendChild(message)}message.textContent=error?.message||String(error);studio.dataset.error=message.textContent}});
+  studio.querySelectorAll('[data-v58-mark]').forEach(b=>b.onclick=()=>{try{const result=addMarkPresetV66(readState(),b.dataset.v58Mark,{panelId:panel.value});if(window.BoxStudioEditor?.commitState){window.BoxStudioEditor.commitState(result.state);showMarkPlacementV114(result);}else{saveState(result.state);location.reload()}}catch(error){autoMarkNoticeV114=null;const status=studio.querySelector('[data-v58-placement-status]');if(status)status.textContent='';let message=studio.querySelector('[data-mark-error]');if(!message){message=document.createElement('p');message.dataset.markError='true';message.setAttribute('role','alert');studio.appendChild(message)}message.textContent=error?.message||String(error);studio.dataset.error=message.textContent}});
   const symbolTargetLabel=()=>panel.selectedOptions[0]?.textContent||'当前印刷面';
   const insertSymbol=(id,params,targetId=panel.value)=>{
    const current=readState();if(current.page!=='editor'||current.editorTab!=='Marks'||!markPanelOptionsV58(current).some(p=>p.id===targetId))throw new Error('目标印刷面已改变，请重新选择。');

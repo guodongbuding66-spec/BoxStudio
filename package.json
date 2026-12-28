@@ -1,6 +1,6 @@
 {
   "name": "boxstudio-v0.81",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -80,7 +80,8 @@
     "test:parity-round30": "node tests/v111-structure-compare.mjs && node tests/v111-anchored-resize.mjs && node tests/v111-backdrop-frame.mjs",
     "test:parity-round31": "node tests/v112-preglue-study.mjs && node tests/v112-anchor-image.mjs && node tests/v112-carton-qr.mjs",
     "test:parity-round32": "node tests/v113-release-version.mjs && node tests/v113-sheet-grid.mjs && node tests/r32-rich-font-compat.mjs && node tests/v61.mjs && node tests/v77.mjs && node tests/v71.mjs && node tests/v113-0427-template-artwork.mjs",
-    "test:parity-round33": "node tests/v114-gallery-search.mjs && node tests/v49.mjs && node tests/v59.mjs && node tests/v60.mjs && node tests/v61.mjs && node tests/v77.mjs && node tests/v113-release-version.mjs"
+    "test:parity-round33": "node tests/v114-gallery-search.mjs && node tests/v49.mjs && node tests/v59.mjs && node tests/v60.mjs && node tests/v61.mjs && node tests/v77.mjs && node tests/v113-release-version.mjs",
+    "test:parity-round34": "node tests/v66.mjs && node tests/v67.mjs && node tests/v74.mjs && node tests/v78.mjs && node tests/v79.mjs && node tests/v80.mjs && node tests/v114-gallery-search.mjs"
   },
   "dependencies": {
     "@bwip-js/generic": "4.11.4",
