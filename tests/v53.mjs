@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState, stateForTemplate } from '../src/model.js';
@@ -16,5 +17,5 @@ const geometry=assistant.repairs.find(r=>r.risk==='geometry');if(geometry){const
 const acceptance=collisionRepairAcceptanceV53(state,graph,geo,report);assert.equal(acceptance.ok,true,JSON.stringify(acceptance.errors));assert.ok(acceptance.summary.repairs>0);
 const ui=await readFile(new URL('../src/v53Ui.js',import.meta.url),'utf8');assert.ok(ui.includes('冲突定位 / 修复试算 / Before-After 对比 / 确认后应用'));assert.ok(ui.includes('试算预览'));assert.ok(ui.includes('确认应用'));
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v53Ui.css'));assert.ok(index.includes('v53Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')),version=Number(pkg.version.split('.').slice(0,2).join('.'));assert.ok(version>=0.53,'V0.53 regression must remain valid on forward versions.');assert.equal(pkg.scripts['test:v53'],'node tests/v53.mjs');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.53.0'),'V0.53 regression must remain valid on forward versions.');assert.equal(pkg.scripts['test:v53'],'node tests/v53.mjs');
 console.log(`BoxStudio V0.53 repair assistant passed: event=${assistant.event.id} repairs=${assistant.repairs.length} improved=${assistant.repairs.filter(r=>r.improved).length} removedTarget=${assistant.repairs.filter(r=>r.removedTargetEvent).length}`);

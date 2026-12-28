@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState, stateForTemplate } from '../src/model.js';
@@ -20,5 +21,5 @@ const TEMPLATE_IDS=['side-seal-rsc','mailer-150010','fefco-0427','reverse-tuck-e
 const ui=await readFile(new URL('../src/v57Ui.js',import.meta.url),'utf8');assert.ok(ui.includes('V0.57 FACTORY JOB ROUTING / AUTO FACTORY SELECTION'));assert.ok(ui.includes('PRIMARY FACTORY'));assert.ok(ui.includes('BACKUP FACTORY'));assert.ok(ui.includes('Manufacturing Job Ticket'));
 const preflight=await readFile(new URL('../src/preflightV57.js',import.meta.url),'utf8');assert.ok(preflight.includes('boxstudio-preflight-v57'));assert.ok(preflight.includes('routingBlocking'));
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v57Ui.css'));assert.ok(index.includes('v57Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));const [major,minor]=pkg.version.split('.').map(Number);assert.ok(major>0||minor>=57,`Expected package version >= 0.57.0, got ${pkg.version}`);assert.equal(pkg.scripts['test:v57'],'node tests/v57.mjs');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.57.0'),`Expected package version >= 0.57.0, got ${pkg.version}`);assert.equal(pkg.scripts['test:v57'],'node tests/v57.mjs');
 console.log(`BoxStudio V0.57 factory routing passed: factories=${route.factoryCount} primary=${route.primary.factoryId} backup=${route.backup.factoryId} compatible=${route.summary.compatible} conditional=${route.summary.conditional} incompatible=${route.summary.incompatible} routeableTemplates=${routeableCount} package=${pkg.version}`);

@@ -121,3 +121,9 @@
 .v84-resource-manager .v84-res-thumb{display:block;width:100%;height:34px;object-fit:contain;margin-bottom:4px;border-radius:3px}
 
 .v92-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.v92-type-grid label{min-width:0}.v92-type-grid input{min-width:0;width:100%;box-sizing:border-box}.v92-rich-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}.v92-rich-presets button{min-width:0;font-size:12px;padding:6px;min-height:34px}@media(max-width:760px){.v92-rich-presets button{min-height:40px}}
+/* Touch users must be able to favorite, preview or remove a specimen without
+   relying on a tiny star/delete hit area. Keep desktop card density unchanged. */
+@media(max-width:760px){
+ body[data-v67=true][data-v94-system] .v83-specimen-shelf .v83-card-actions button,
+ body[data-v67=true][data-v94-system] dialog.v83-specimen-shelf[data-v94-dialog] .v83-card-actions button[data-v94-control]{min-width:44px;min-height:44px}
+}

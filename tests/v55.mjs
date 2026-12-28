@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState, stateForTemplate } from '../src/model.js';
@@ -19,5 +20,5 @@ const paperboard=makeTemplate('straight-tuck-end').bundle.context;assert.equal(p
 const ui=await readFile(new URL('../src/v55Ui.js',import.meta.url),'utf8');assert.ok(ui.includes('V0.55 MANUFACTURING INTELLIGENCE'));assert.ok(ui.includes('工厂实测厚度'));assert.ok(ui.includes('Safe / Machine / Manual'));assert.ok(ui.includes('不用于跨 Profile 简单排名'));
 const preflight=await readFile(new URL('../src/preflightV55.js',import.meta.url),'utf8');assert.ok(preflight.includes('manufacturingBlocking=false'));assert.ok(preflight.includes('manufacturingPreflightChecksV55'));
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v55Ui.css'));assert.ok(index.includes('v55Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));const [maj,min]=String(pkg.version).split('.').map(Number);assert.equal(maj,0);assert.ok(min>=55,`Expected package version >=0.55, got ${pkg.version}`);assert.equal(pkg.scripts['test:v55'],'node tests/v55.mjs');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.55.0'),`Expected package version >=0.55, got ${pkg.version}`);assert.equal(pkg.scripts['test:v55'],'node tests/v55.mjs');
 console.log(`BoxStudio V0.55 manufacturing intelligence passed: material=${bundle.context.material.materialId}/${bundle.context.material.flute} T=${bundle.context.material.thicknessMm} safe=${safe.score} machine=${machine.score} manual=${manual.score} overlaps=${bundle.context.overlapCount} templates=${matrix.length} package=${pkg.version}`);

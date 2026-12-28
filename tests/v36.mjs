@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState } from '../src/model.js';
@@ -62,6 +63,6 @@ try{
   await operator.logout();await assert.rejects(()=>operator.session(),error=>error?.status===401);
 }finally{await runtime.close();}
 
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));const [major,minor]=pkg.version.split('.').map(Number);assert.equal(major,0);assert.ok(minor>=36);
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.36.0'));
 const httpSourceText=await readFile(new URL('../server/httpV36.mjs',import.meta.url),'utf8');assert.ok(httpSourceText.includes('BOXSTUDIO_USERS_JSON'));assert.ok(httpSourceText.includes("'if-match'"));
 console.log('BoxStudio V0.36 hosted backend/auth/RBAC/immutable revision/audit tests passed');

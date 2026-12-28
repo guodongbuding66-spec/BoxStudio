@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import puppeteer from 'puppeteer-core';
+import {createPreviewServer} from '../scripts/local-preview/serve-preview.mjs';
+const srv=createPreviewServer(resolve(process.argv[3]||'.'));await new Promise(r=>srv.listen(0,'127.0.0.1',r));
+const browser=await puppeteer.launch({headless:true,executablePath:process.argv[2]||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const out='artifacts/r32-fold-world-bounds';await mkdir(out,{recursive:true});
+try{
+ const p=await browser.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(45000);await p.setViewport({width:1440,height:960});await p.goto('http://127.0.0.1:'+srv.address().port+'/box');await p.waitForFunction(()=>window.BoxStudioEditor&&window.BoxStudioV80);
+ await p.evaluate(async()=>{const {createArtworkProjectV71}=await import('/src/designTemplatesV71.js');const s=createArtworkProjectV71(window.BoxStudioEditor.getState(),'series-v80-3-2',{templateId:'straight-tuck-end'});s.foldProgress=35;window.BoxStudioEditor.commitState(s);window.BoxStudioEditor.setFoldViewProgress(35);window.BoxStudioEditor.navigate('editor','Structure');});
+ const sel='[data-v78-player="sidebar"] [data-v78-progress]';
+ await p.waitForSelector(sel,{visible:true});await p.waitForFunction(()=>document.querySelector('[data-v58-mini3d-host] canvas')?.dataset.renderer==='physical-webgl'&&document.querySelector('[data-v58-mini3d-host] canvas')?.dataset.fold==='35');
+ const take=()=>p.evaluate(async()=>{const{physicalDebugV79}=await import('/src/studioLightingV74.js'),d=physicalDebugV79(),c=document.querySelector('[data-v58-mini3d-host] canvas');return{render:c?.dataset.renderer,fold:c?.dataset.fold,range:document.querySelector('[data-v78-player="sidebar"] [data-v78-progress]')?.value,actual:d.progress,deltaY:d.bounds.max[1]-d.bounds.min[1],broadY:d.conservativeBounds.max[1]-d.conservativeBounds.min[1],thickness:d.thicknessMm/d.span,model:window.BoxStudioEditor.getState().foldProgress};});
+ const before=await take();assert.equal(before.model,35);assert.ok(before.deltaY>.1,'Initial rendered state really is a partially folded mesh');
+ await p.$eval(sel,e=>{e.value='0';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));});
+ await p.waitForFunction(async()=>{const {physicalDebugV79}=await import('/src/studioLightingV74.js'),d=physicalDebugV79();return d?.progress===0&&document.querySelector('[data-v58-mini3d-host] canvas')?.dataset.fold==='0'&&document.querySelector('[data-v78-player="sidebar"] [data-v78-progress]')?.value==='0'&&window.BoxStudioEditor.getState().foldProgress===0;});
+ const flat=await take();assert.equal(flat.render,'physical-webgl');assert.equal(flat.fold,'0');assert.equal(flat.range,'0');assert.equal(flat.model,0);assert.ok(Math.abs(flat.deltaY-flat.thickness)<1e-6,JSON.stringify(flat));assert.ok(flat.broadY>flat.thickness+.05,'Rotated local AABB genuinely overestimates exact flat world bounds in this scenario');
+ const proof=await p.evaluate(async()=>{const [{generateGeometry},{buildFoldGraph},{foldedMeshesV71},{physicalDebugV79}]=await Promise.all([import('/src/geometry.js'),import('/src/foldgraph.js'),import('/src/threeExportV71.js'),import('/src/studioLightingV74.js')]),s=window.BoxStudioEditor.getState(),g=generateGeometry(s.structure),m=foldedMeshesV71(s,g,buildFoldGraph(g),{progress:0}),d=physicalDebugV79();const errors=d.frontTriangles.flatMap(t=>{const p=m.panels.find(p=>p.nodeId===t.id);return p.uvMap.triangles[0].map((i,k)=>{const q=p.points[i].map((v,j)=>(v-d.center[j]+p.normal[j]*d.thicknessMm/2)/d.span),world=d.upAxis==='Z'?[q[0],-q[2]+d.primaryLift,q[1]]:[q[0],q[1]+d.primaryLift,q[2]];return Math.hypot(...world.map((v,j)=>v-t.positions[k][j]));});});return{panels:m.panels.length,vertices:errors.length,maxError:Math.max(...errors)};});
+ assert.equal(proof.vertices,proof.panels*3);assert.equal(proof.panels,13);assert.ok(proof.maxError<2e-6,JSON.stringify(proof));assert.deepEqual(errors,[]);
+ await p.screenshot({path:out+'/flat.png'});await writeFile(out+'/report.json',JSON.stringify({before,flat,proof,errors},null,2));console.log('PASS precise world-vertex flat bounds',JSON.stringify({before,flat,proof}));
+}finally{await browser.close();srv.closeAllConnections();await new Promise(r=>srv.close(r));}

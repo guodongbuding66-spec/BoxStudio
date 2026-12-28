@@ -59,9 +59,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node -e "if(Number(require('./package.json').version.split('.')[1])<65)process.exit(1)"
+          node tests/release-version-gate.mjs 0.65.0
           grep -Fq '"test:v65"' package.json
-          grep -Eq 'BoxStudio V0\.[0-9]+' index.html
           grep -Fq 'runtimeV65.js' src/v65Ui.js
           grep -Fq "v64Runtime.register('v55'" src/v55Ui.js
           grep -Fq "v64Runtime.register('v56'" src/v56Ui.js

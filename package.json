@@ -1,6 +1,6 @@
 {
   "name": "boxstudio-v0.81",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -78,7 +78,8 @@
     "test:parity-round28": "node tests/v109-dimension-basis.mjs && node tests/v109-preview37.mjs && node tests/v109-scene-coating.mjs",
     "test:parity-round29": "node tests/v110-faceted-sleeve.mjs && node tests/v110-studio-sheet.mjs && node tests/v110-operation-stamps.mjs",
     "test:parity-round30": "node tests/v111-structure-compare.mjs && node tests/v111-anchored-resize.mjs && node tests/v111-backdrop-frame.mjs",
-    "test:parity-round31": "node tests/v112-preglue-study.mjs && node tests/v112-anchor-image.mjs && node tests/v112-carton-qr.mjs"
+    "test:parity-round31": "node tests/v112-preglue-study.mjs && node tests/v112-anchor-image.mjs && node tests/v112-carton-qr.mjs",
+    "test:parity-round32": "node tests/v113-release-version.mjs && node tests/v113-sheet-grid.mjs && node tests/r32-rich-font-compat.mjs && node tests/v61.mjs && node tests/v77.mjs && node tests/v71.mjs && node tests/v113-0427-template-artwork.mjs"
   },
   "dependencies": {
     "@bwip-js/generic": "4.11.4",

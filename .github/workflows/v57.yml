@@ -38,7 +38,7 @@ jobs:
         run: node tests/v39.mjs
       - name: V0.57 wiring
         run: |
-          node -e "const p=require('./package.json'); const [M,m]=p.version.split('.').map(Number); if(!(M>0||m>=57)) process.exit(1)"
+          node tests/release-version-gate.mjs 0.57.0
           grep -q '"test:v57"' package.json
           grep -q 'v57Ui.css' index.html
           grep -q 'v57Ui.js' index.html

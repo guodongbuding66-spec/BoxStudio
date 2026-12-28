@@ -1,3 +1,4 @@
+import {atLeastRelease,assertReleaseTitle} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { V65_PRODUCT_VERSION,V65_SHARED_OBSERVER_MODULES,V65_MANUFACTURING_CHAIN,V65_VISUAL_SURFACES,V65_PRESERVED_CAPABILITIES,runtimeAcceptanceV65 } from '../src/runtimeV65.js';
@@ -17,7 +18,7 @@ const index=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const runtimePos=index.indexOf('uiRuntimeV64.js'),v55Pos=index.indexOf('v55Ui.js'),v65Pos=index.indexOf('v65Ui.js');
 assert.ok(runtimePos>0&&runtimePos<v55Pos,'Shared runtime must load before V55');
 assert.ok(v65Pos>index.indexOf('v64Ui.js'),'V65 shell must load after V64');
-assert.ok(index.includes(`<title>BoxStudio V${pkg.version.replace(/\.0$/,'')}</title>`),'Shell title must match the package version');assert.ok(index.includes('v65Ui.css'));
+assertReleaseTitle(index,'0.65.0',pkg.version);assert.ok(index.includes('v65Ui.css'));
 const shell=await readFile(new URL('../src/v65Ui.js',import.meta.url),'utf8');for(const token of ['data-v65-version','runtimeAcceptanceV65','getRuntimeStats'])assert.ok(shell.includes(token),`V65 shell missing ${token}`);
-assert.ok(Number(pkg.version.split('.')[1])>=65);assert.equal(pkg.scripts['test:v65'],'node tests/v65.mjs');
+assert.ok(atLeastRelease(pkg.version,'0.65.0'));assert.equal(pkg.scripts['test:v65'],'node tests/v65.mjs');
 console.log(`BoxStudio V0.65 manufacturing runtime consolidation passed: shared=${V65_SHARED_OBSERVER_MODULES.length} manufacturing=${V65_MANUFACTURING_CHAIN.length} visual=${V65_VISUAL_SURFACES.length} package=${pkg.version}`);

@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState } from '../src/model.js';
@@ -67,5 +68,5 @@ const allCatalogs=catalogsV34(templated);assert.ok(allCatalogs.blocks['saved-sku
 
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v34Ui.css'));assert.ok(index.includes('v34Ui.js'));
 const ui=await readFile(new URL('../src/v34Ui.js',import.meta.url),'utf8');assert.ok(ui.includes('Marks Studio'));assert.ok(ui.includes('Reusable Blocks'));assert.ok(ui.includes('Rules / Debug'));assert.ok(ui.includes('Drop components onto the panel'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')),parts=String(pkg.version).split('.').map(Number);assert.ok(parts[0]>0||parts[1]>=34,'current package version must retain V0.34 or later capability');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.34.0'),'current package version must retain V0.34 or later capability');
 console.log('BoxStudio V0.34 Marks Studio tests passed');

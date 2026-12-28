@@ -3,6 +3,7 @@ import { STORAGE_KEY, defaultState } from './model.js';
 import { generateGeometry } from './geometry.js';
 import { mountThreePreview } from './threePreview.js';
 import { openReview } from './v35Ui.js';
+import { dimensionsSummaryV83,editStructureV83,commitStructureDraftV83 } from './structureControlsV83.js';
 import { openDielineCadV38 } from './v38Ui.js';
 
 const VERSION='V0.40';
@@ -61,10 +62,14 @@ function mirrorInput(key,label,value,{type='number',step='0.1'}={}){
 }
 function modeMarkup(tab,state){
   const s=state.structure||{};
-  if(tab==='Structure')return `<div class="v40-mode-head"><div><b>Structure</b><span>Parametric box controls</span></div><button data-v40-open-cad>CAD</button></div>
-    <section><h4>Finished size · mm</h4>${mirrorInput('length','L / Length',s.length)}${mirrorInput('width','W / Width',s.width)}${mirrorInput('height','H / Height',s.height)}${mirrorInput('thickness','Thickness',s.thickness,{step:'0.05'})}
-    <label class="v40-field"><span>Flute</span><select data-v40-structure="flute">${['F','E','B','C','EB','BC','AA'].map(v=>`<option ${s.flute===v?'selected':''}>${v}</option>`).join('')}</select></label></section>
+  if(tab==='Structure'){
+    let display=s,mode='Current input size';
+    try{const info=dimensionsSummaryV83(s);if(info.legacy){const d=info.measurement.display;display={...s,length:d.L,width:d.W,height:d.H};mode=info.measurement.calibration.active?'Calibrated input size':'Design / crease input';}else if(info.mode==='manufacturing')mode='Manufacturing input';}catch{}
+    return `<div class="v40-mode-head"><div><b>Structure</b><span>Parametric box controls</span></div><button data-v40-open-cad>CAD</button></div>
+    <section><h4>${esc(mode)} · mm</h4>${mirrorInput('length','L / Length',display.length)}${mirrorInput('width','W / Width',display.width)}${mirrorInput('height','H / Height',display.height)}${mirrorInput('thickness','Thickness',s.thickness,{step:'0.05'})}
+    <label class="v40-field"><span>Flute</span><select data-v40-structure="flute">${['F','E','B','C','EB','BC','AA'].map(v=>`<option ${s.flute===v?'selected':''}>${v}</option>`).join('')}</select></label><p data-v40-structure-status role="status" aria-live="polite"></p></section>
     <section><h4>Workflow</h4><button data-v40-tab="Design">Online Design</button><button data-v40-view-review>2D ↔ 3D Review</button><button data-v40-tab="Preflight">Preflight</button><button data-v40-tab="Export" class="primary">Export</button></section>`;
+  }
   if(tab==='Marks')return `<div class="v40-mode-head"><div><b>Marks</b><span>Structured shipping marks</span></div></div><section class="v40-component-grid">${[['mark','Shipping Mark'],['barcode','Barcode + QR'],['qr','QR'],['var','Variable'],['text','Text']].map(([k,l])=>`<button data-v40-tool="${k}">${l}</button>`).join('')}</section><section><p>SKU / N.W. / G.W. / MEAS / CRN / Contract / Origin / Package X/Y remain free, including Excel/CSV batch.</p></section>`;
   if(tab==='Export')return `<div class="v40-mode-head"><div><b>Export</b><span>Free production output</span></div></div><section><div class="v40-free-card"><b>No paywall · No approval gate</b><p>Production PDF / SVG / DXF remain available to anonymous users. Preflight errors may block unsafe output; warnings do not.</p></div><button data-v40-production-pdf class="primary">Full Production PDF</button><button data-v40-tab="Preflight">Run Preflight first</button></section>`;
   if(tab==='Preflight')return `<div class="v40-mode-head"><div><b>Preflight</b><span>Quality check, not approval</span></div></div><section><p>Errors indicate production problems. There is no approver role required to continue.</p><button data-v40-tab="Export" class="primary">Go to Export</button></section>`;
@@ -78,8 +83,19 @@ function bindMode(panel){
   panel.querySelectorAll('[data-v40-open-cad]').forEach(b=>b.onclick=()=>openDielineCadV38());
   panel.querySelectorAll('[data-v40-view-review]').forEach(b=>b.onclick=()=>openReview());
   panel.querySelectorAll('[data-v40-structure]').forEach(input=>input.onchange=()=>{
-    const target=document.querySelector(`.v40-inspector-content [data-structure="${input.dataset.v40Structure}"]`)||document.querySelector(`.rightpanel [data-structure="${input.dataset.v40Structure}"]`);
-    if(target){target.value=input.value;target.dispatchEvent(new Event('change',{bubbles:true}))}
+    const key=input.dataset.v40Structure,status=panel.querySelector('[data-v40-structure-status]');
+    try{
+      if(['length','width','height','thickness'].includes(key)){
+        const editor=window.BoxStudioEditor;if(!editor)throw Error('Structure editor is not ready.');
+        const current=editor.getState(),draft=editStructureV83(current.structure,key,input.value);
+        editor.commitState(commitStructureDraftV83(current,draft));
+      }else{
+        const target=document.querySelector('.v40-inspector-content [data-structure="'+key+'"]')||document.querySelector('.rightpanel [data-structure="'+key+'"]');
+        if(!target)throw Error('Structure control unavailable.');
+        target.value=input.value;target.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+    }catch(e){input.setAttribute('aria-invalid','true');if(status)status.textContent=e.message;}
+
   });
   const pdf=panel.querySelector('[data-v40-production-pdf]');if(pdf)pdf.onclick=()=>{
     const result=window.BoxStudioV39?.buildFullProductionPdf?.({download:true});

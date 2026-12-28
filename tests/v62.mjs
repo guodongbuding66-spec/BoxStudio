@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState,stateForTemplate } from '../src/model.js';
@@ -40,7 +41,7 @@ const css=await readFile(new URL('../src/v62Ui.css',import.meta.url),'utf8');
 for(const token of ['v62-readiness','v62-bleed-zone','v62-safe-zone','@media(max-width:760px)'])assert.ok(css.includes(token),`V0.62 CSS missing ${token}`);
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');
 assert.ok(index.includes('v62Ui.css'));assert.ok(index.includes('v62Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')),parts=String(pkg.version).split('.').map(Number);
-assert.ok(parts[0]>0||parts[1]>=62,`Expected package version >=0.62, got ${pkg.version}`);assert.equal(pkg.scripts['test:v62'],'node tests/v62.mjs');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
+assert.ok(atLeastRelease(pkg.version,'0.62.0'),`Expected package version >=0.62, got ${pkg.version}`);assert.equal(pkg.scripts['test:v62'],'node tests/v62.mjs');
 
 console.log(`BoxStudio V0.62 print readiness passed: templates=${routed} panels=${totalPanels} package=${pkg.version}`);

@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState } from '../src/model.js';
@@ -71,5 +72,5 @@ const focus=panelFocusV33(defaultState,'front');assert.equal(focus.panel.id,'fro
 // V0.33 must remain present after later releases, but the shell/package version is allowed to advance.
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v33Ui.css'));assert.ok(index.includes('v33Ui.js'));
 const ui=await readFile(new URL('../src/v33Ui.js',import.meta.url),'utf8');assert.ok(ui.includes('Professional 2D'));assert.ok(ui.includes('Image SVG'));assert.ok(ui.includes('Table'));assert.ok(ui.includes('Panel Focus'));assert.ok(ui.includes("key==='c'"));assert.ok(ui.includes("key==='v'"));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));const [major,minor]=String(pkg.version||'0.0.0').split('.').map(Number);assert.ok(major>0||(major===0&&minor>=33),`Expected package version >= 0.33.0; got ${pkg.version}`);
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.33.0'),`Expected package version >= 0.33.0; got ${pkg.version}`);
 console.log('BoxStudio V0.33 professional 2D editor tests passed');

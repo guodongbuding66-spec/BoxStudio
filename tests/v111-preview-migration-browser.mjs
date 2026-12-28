@@ -42,7 +42,7 @@ const markState=async p=>p.evaluate(async()=>{
 });
 try{
  server=await startPreview({root:oldRoot});
- const oldIdentity=await(await fetch(PREVIEW_URL+'/release.json')).json();check(oldIdentity.candidateRound===Number(process.env.BOXSTUDIO_OLD_ROUND||29),'Actual previous candidate application served');
+ const oldIdentity=await(await fetch(PREVIEW_URL+'/release.json')).json();check((process.env.BOXSTUDIO_OLD_VERSION?oldIdentity.version===process.env.BOXSTUDIO_OLD_VERSION&&oldIdentity.commit===process.env.BOXSTUDIO_OLD_COMMIT:oldIdentity.candidateRound===Number(process.env.BOXSTUDIO_OLD_ROUND||29)),'Actual previous version application served');
  browser=await puppeteer.launch({executablePath:process.argv[2],headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const ca=await browser.createBrowserContext();native=await nativeDownloadsV74(browser,ca,temp+'/old');
  let p=await tab(ca,'/box');

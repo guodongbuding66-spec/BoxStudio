@@ -1,3 +1,4 @@
+import {atLeastRelease,assertReleaseTitle} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { TEMPLATE_DEFAULTS, defaultsForTemplate, generateGeometry, manufacturingDimensions } from '../src/geometry.js';
@@ -83,9 +84,9 @@ assert.ok(preview.includes('class="crease"'));
 assert.equal(STORAGE_KEY,'boxstudio-mvp-v32');
 assert.ok(LEGACY_STORAGE_KEYS.includes('boxstudio-mvp-v31'));
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');
-assert.ok(/BoxStudio V0\.(?:3[2-9]|[4-9]\d)/.test(index),'V0.32 or later shell required');
+assertReleaseTitle(index,'0.32.0');
 assert.ok(index.includes('v32Ui.css'));
 assert.ok(index.includes('v32Ui.js'));
 const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
-assert.ok(Number(pkg.version.split('.')[1])>=32,'current package must be V0.32 or later');
+assert.ok(atLeastRelease(pkg.version,'0.32.0'),'current package must be V0.32 or later');
 console.log('BoxStudio V0.32 parametric template core tests passed');

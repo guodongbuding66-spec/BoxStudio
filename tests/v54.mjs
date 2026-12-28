@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState, stateForTemplate } from '../src/model.js';
@@ -14,5 +15,5 @@ const changed=bundle.plans.find(p=>p.changed);if(changed){const applied=applyRep
 const acceptance=repairPlanAcceptanceV54(state,graph,geo,report);assert.equal(acceptance.ok,true,JSON.stringify(acceptance.errors));assert.equal(acceptance.summary.plans,3);
 const ui=await readFile(new URL('../src/v54Ui.js',import.meta.url),'utf8');assert.ok(ui.includes('Safe / Balanced / Aggressive'));assert.ok(ui.includes('整套预览'));assert.ok(ui.includes('撤销上次 Repair Plan'));
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v54Ui.css'));assert.ok(index.includes('v54Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')),version=Number(pkg.version.split('.').slice(0,2).join('.'));assert.ok(version>=.54,'V0.54 regression must allow forward product versions.');assert.equal(pkg.scripts['test:v54'],'node tests/v54.mjs');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.54.0'),'V0.54 regression must allow forward product versions.');assert.equal(pkg.scripts['test:v54'],'node tests/v54.mjs');
 console.log(`BoxStudio V0.54 repair plans passed: evaluated=${bundle.evaluated} safeActions=${safe.actions.length} balancedActions=${balanced.actions.length} aggressiveActions=${aggressive.actions.length} improved=${bundle.plans.filter(p=>p.improved).length}`);

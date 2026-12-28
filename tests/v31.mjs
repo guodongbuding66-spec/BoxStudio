@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import './v31-hardening.mjs';
@@ -41,5 +42,5 @@ assert.ok(STORAGE_KEY==='boxstudio-mvp-v31'||LEGACY_STORAGE_KEYS.includes('boxst
 assert.ok(LEGACY_STORAGE_KEYS.includes('boxstudio-mvp-v30'));
 assert.equal(defaultState.exportOptions.v31RequiredChecks,true);assert.equal(defaultState.exportOptions.geometryToleranceMm,.2);assert.equal(defaultState.exportOptions.productionSerializer,'v0.27-native-cubic-production');
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v31Ui.css'));assert.ok(index.includes('v31Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(Number(pkg.version.split('.')[1])>=31,'current package must be V0.31 or later');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.31.0'),'current package must be V0.31 or later');
 console.log('BoxStudio V0.31 tests passed');

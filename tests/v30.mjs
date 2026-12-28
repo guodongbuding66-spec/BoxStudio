@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState, STORAGE_KEY, LEGACY_STORAGE_KEYS } from '../src/model.js';
@@ -35,5 +36,5 @@ const parts=failedRowsXlsxPartsV30(state,{preflightSummary:fakeSummary});assert.
 
 assert.ok(STORAGE_KEY==='boxstudio-mvp-v30'||LEGACY_STORAGE_KEYS.includes('boxstudio-mvp-v30'),'V0.30 storage must remain current or a migration source');assert.ok(LEGACY_STORAGE_KEYS.includes('boxstudio-mvp-v29'));assert.equal(defaultState.exportOptions.productionSerializer,'v0.27-native-cubic-production');
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v30Ui.css'));assert.ok(index.includes('v30Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(Number(pkg.version.split('.')[1])>=30,'current package must be V0.30 or later');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.30.0'),'current package must be V0.30 or later');
 console.log('BoxStudio V0.30 tests passed');

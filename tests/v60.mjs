@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { defaultState,stateForTemplate } from '../src/model.js';
@@ -22,5 +23,5 @@ const css=await readFile(new URL('../src/v60Ui.css',import.meta.url),'utf8');ass
 const panelArtwork=await readFile(new URL('../src/panelArtwork.js',import.meta.url),'utf8');assert.ok(panelArtwork.includes("type:'image'"));assert.ok(panelArtwork.includes('drawRaster'));
 const exporter=await readFile(new URL('../src/export.js',import.meta.url),'utf8');assert.ok(exporter.includes('/Subtype /Image'));assert.ok(exporter.includes('imagePdfSourceV60'));
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v60Ui.css'));assert.ok(index.includes('v60Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')),parts=String(pkg.version).split('.').map(Number);assert.ok(parts[0]>0||parts[1]>=60,`Expected package version >=0.60, got ${pkg.version}`);assert.equal(pkg.scripts['test:v60'],'node tests/v60.mjs');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.60.0'),`Expected package version >=0.60, got ${pkg.version}`);assert.equal(pkg.scripts['test:v60'],'node tests/v60.mjs');
 console.log(`BoxStudio V0.60 artwork image passed: images=${atlas.imageCommands} dpi=${imageEffectiveDpiV60(image)} pdf=${pdf.length} checks=${checks.length} package=${pkg.version}`);

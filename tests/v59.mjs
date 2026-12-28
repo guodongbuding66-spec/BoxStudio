@@ -1,3 +1,4 @@
+import {atLeastRelease} from './release-version-gate.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { V59_PRODUCT_VERSION,V59_UI_MODES,V59_GUIDED_FLOW,V59_SIZE_MODES,V59_OUTPUT_FORMATS,V59_REFERENCE_PRINCIPLES,normalizeUiModeV59,templateStudioDataV59,productAcceptanceV59 } from '../src/productExperienceV59.js';
@@ -21,5 +22,5 @@ const ui=await readFile(new URL('../src/v59Ui.js',import.meta.url),'utf8');asser
 const css=await readFile(new URL('../src/v59Ui.css',import.meta.url),'utf8');assert.ok(css.includes('v59-template-layout'));assert.ok(css.includes('grid-template-columns:330px'));assert.ok(css.includes('data-v59-mode="simple"'));assert.ok(css.includes('@media(max-width:760px)'));
 const doc=await readFile(new URL('../docs/V0.59-reference-deep-dive.md',import.meta.url),'utf8');for(const needle of ['Pacdora','Packform','live step-by-step browser automation','Real artwork image upload'])assert.ok(doc.includes(needle),`Reference deep dive missing ${needle}`);
 const index=await readFile(new URL('../index.html',import.meta.url),'utf8');assert.ok(index.includes('v59Ui.css'));assert.ok(index.includes('v59Ui.js'));
-const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));const [major,minor]=pkg.version.split('.').map(Number);assert.ok(major>0||minor>=59,`Expected package version >= 0.59.0, got ${pkg.version}`);assert.equal(pkg.scripts['test:v59'],'node tests/v59.mjs');
+const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.ok(atLeastRelease(pkg.version,'0.59.0'),`Expected package version >= 0.59.0, got ${pkg.version}`);assert.equal(pkg.scripts['test:v59'],'node tests/v59.mjs');
 console.log(`BoxStudio V0.59 reference UX convergence passed: templates=${acceptance.templates} flow=${V59_GUIDED_FLOW.length} outputs=${V59_OUTPUT_FORMATS.length} references=${V59_REFERENCE_PRINCIPLES.length} package=${pkg.version}`);
